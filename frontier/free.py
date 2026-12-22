@@ -120,7 +120,8 @@ def run(path, seed):
 
 if __name__ == "__main__":
     from pathlib import Path
-    import sys, json
+    import sys
+    import json
 
     seed = Path(sys.argv[2]).read_text().strip()
     for record in run(sys.argv[1], seed):

@@ -39,3 +39,11 @@ def test_lean_scores_alternatives_and_isolates_invalid_terms():
         True,
         False,
     ]
+
+
+def test_free_contest_requires_all_paired_ablations():
+    from frontier.free_report import report
+    import pytest
+
+    with pytest.raises(ValueError, match="missing"):
+        report("seed", [])

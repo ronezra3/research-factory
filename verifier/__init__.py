@@ -11,7 +11,36 @@ from protocol import ordered
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = Path(__file__).with_name("Audit.lean")
+VARIABLES = "abckmnxyz"
 ALLOWED = {
+    *VARIABLES,
+    "Nat.mul_add",
+    "Nat.add_mul",
+    "Nat.pow_two",
+    "Nat.pow_succ",
+    "Nat.le_add_right",
+    "Nat.le_add_left",
+    "Nat.lt_succ_self",
+    "Nat.le_succ",
+    "Nat.succ_lt_succ",
+    "Nat.add_le_add",
+    "Nat.le_trans",
+    "Nat.lt_trans",
+    "Nat.sub_add_cancel",
+    "Nat.add_sub_cancel",
+    "Nat.zero_le",
+    "Nat.succ",
+    "Nat.mul_zero",
+    "Nat.zero_mul",
+    "Nat.one_pow",
+    "Nat.pow_one",
+    "Nat.pow_zero",
+    "congrArg",
+    "fun",
+    "t",
+    "=>",
+    "^",
+    "-",
     "Nat.add_comm",
     "Nat.mul_comm",
     "Nat.add_zero",
@@ -52,21 +81,21 @@ def render(u):
                 raise ValueError("term budget")
         if depth:
             raise ValueError("unbalanced parentheses")
-    if not re.fullmatch(r"[0-9n +*()]+=[0-9n +*()]+", u.statement):
+    side = r"[0-9abckmnxyz +*^()\-]+"
+    match = re.fullmatch(f"({side})(<=|≤|<|=)({side})", u.statement)
+    if not match or "--" in u.statement or "--" in u.proof:
         raise ValueError("unsupported statement")
-    if not re.fullmatch(r"[A-Za-z0-9_. +*()]+", u.proof):
+    if not re.fullmatch(r"[A-Za-z0-9_. +*()^=>-]+", u.proof):
         raise ValueError("unsupported proof")
     for t in u.proof.replace("(", " ( ").replace(")", " ) ").split():
         if t not in ALLOWED and not re.fullmatch(r"RF\.[a-z][A-Za-z0-9_]*|[0-9]+", t):
             raise ValueError("unsupported term")
-    left, right = u.statement.replace(" ", "").split("=")
-    if left == right:
+    left, relation, right = match.groups()
+    if left.replace(" ", "") == right.replace(" ", ""):
         raise ValueError("vacuous identity")
-    binder = "(n : Nat)" if "n" in u.statement else ""
-    return (
-        f"theorem RF.{u.name} {binder} : ({u.statement}) := ({u.proof})\n"
-        f"run_cmd Lean.Elab.Command.liftTermElabM do auditRF `RF.{u.name}\n"
-    )
+    variables = " ".join(v for v in VARIABLES if v in u.statement)
+    binder = f"({variables} : Nat)" if variables else ""
+    return f"theorem RF.{u.name} {binder} : ({u.statement}) := ({u.proof})\n"
 
 
 def run(source, seconds):
@@ -155,6 +184,8 @@ def run(source, seconds):
 def verify(units, seconds=30):
     batch = ordered(units)
     source = HEADER.read_text() + "\n" + "".join(map(render, batch))
+    names = ", ".join("`RF." + u.name for u in batch)
+    source += f"run_cmd Lean.Elab.Command.liftTermElabM do auditRF #[{names}]\n"
     output = run(source, seconds)
     records = [json.loads(s[3:]) for s in output.splitlines() if s.startswith("RF:")]
     results = {}

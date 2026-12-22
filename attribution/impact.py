@@ -94,3 +94,33 @@ def measure(ids, utility, repeats):
     return Impact(
         tuple(units), delta, sum(map(len, tables)), interactions, tuple(tables)
     )
+
+
+def lineage_impact(base: Impact, graph):
+    """Replay a fixed-proof availability model. No search for alternative proofs."""
+    from graphlib import TopologicalSorter
+
+    needed = {}
+    for unit in base.units:
+        pending = [unit.uid]
+        closure = set()
+        while pending:
+            uid = pending.pop()
+            if uid in closure:
+                continue
+            if uid not in graph or len(closure) >= 8:
+                raise ValueError("missing or oversized proof lineage")
+            closure.add(uid)
+            pending.extend(graph[uid])
+        needed[unit.uid] = closure
+    ids = sorted(set.union(*needed.values()))
+    tuple(TopologicalSorter({u: graph[u] for u in ids}).static_order())
+
+    def replay(seed, available):
+        usable = frozenset(u for u, required in needed.items() if required <= available)
+        return base.tables[seed][usable]
+
+    result = measure(ids, replay, len(base.tables))
+    if result.delta != base.delta:
+        raise ArithmeticError("lineage replay changed total uplift")
+    return result

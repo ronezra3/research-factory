@@ -31,3 +31,20 @@ def test_variation_and_no_positive_credit_for_uncertainty():
     assert r.weights() == {}
     with pytest.raises(ValueError):
         measure(["x", "x"], lambda *_: 1, 8)
+
+
+def test_lineage_replay_shares_joint_value_across_required_proofs():
+    from attribution.impact import lineage_impact
+
+    base = measure(("x", "y"), lambda seed, s: 6 * ("x" in s) + 3 * ("y" in s), 2)
+    result = lineage_impact(
+        base, {"x": ("b", "a"), "b": ("a",), "a": (), "y": ("a",), "other": ()}
+    )
+    assert {u.uid: u.shapley for u in result.units} == {
+        "a": Fraction(7, 2),
+        "b": 2,
+        "x": 2,
+        "y": Fraction(3, 2),
+    }
+    assert result.delta == base.delta
+    assert result.evaluations == 32

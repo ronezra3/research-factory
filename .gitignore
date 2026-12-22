@@ -26,3 +26,5 @@ __pycache__/
 !docs/citations.he.html
 !results/language-impact.json
 !results/proof-lm-v5.json
+!results/proof-lm-v6.json
+!docs/unit-impact.he.html

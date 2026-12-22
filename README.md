@@ -4,6 +4,10 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Individual knowledge impact
+
+Read the [four-example study](docs/unit-study.md) and download the [interactive Hebrew report](docs/unit-impact.he.html). Two Transformer runs changed exact completion by +0.29 and +0.83 percentage points. Every individual accuracy interval includes zero. A separate [signed private simulation](tests/test_individual_worker.py) verifies submitted examples and keeps per-unit attribution inside the worker.
+
 ## Local language experiments
 
 [Study design and measured results](docs/language-study.md) · [First experiment](results/proof-lm-v1.json) · [Independent follow-up](results/proof-lm-v2.json)

@@ -14,6 +14,6 @@ Phases 3–7 are proposed. See SPEC.md for full requirements.
 
 ## Local baseline
 
-Phase 1 has an executable single-process simulator. Phase 2 verifies a restricted Lean fragment and compares proof dependencies and imported theorem types. Both phases remain open for the gates above. The local macOS run passed 27 tests and a two-unit demo. The [first hosted macOS run](https://github.com/ronezra3/Reaserch-Factory/actions/runs/50945248799) passed the suite and demo on commit 4d713ea.
+Phase 1 has an executable single-process simulator. Phase 2 verifies a restricted Lean fragment and compares proof dependencies and imported theorem types. Both phases remain open for the gates above. The local macOS run passed 27 tests and a two-unit demo. The [first hosted macOS run](https://github.com/ronezra3/research-factory/actions/runs/50945248799) passed the suite and demo on commit 4d713ea.
 
 [Task breakdown and acceptance criteria](docs/issues.md)

@@ -33,3 +33,9 @@ python confirmation.py > /tmp/rf-second.json
 ```
 
 The integration test in tests/test_lm_worker.py runs a separate signed class. A private epoch seed determines its number split. The worker checks the submitted templates, each reference proof and each instantiated application in Lean. For exact integer accounting it encodes counts and two-player marginals in half-example units summed across four paired runs. The standard error is in thousandths of a correct answer per run. The receipt exposes no raw proof. This class always withholds rewards.
+
+## Position transfer test
+
+Protocol rf.proof-lm.v3 uses Nat.add_assoc with one four-digit numeral and two variables. Eight disjoint 80-number blocks use shuffle seed 301727. For each block train one Transformer reference on 24 numbers over 200 steps. Adapt on 24 more numbers for 80 steps in each of three arms. Fix 35,840 next-token targets per arm. Compare alternating first and last numeral positions against the mean of the first-only and last-only controls. Alternate by number and hold variable order frequencies fixed.
+
+The primary endpoint is complete greedy proof match for 32 prompts per block with the numeral in the middle, a position never present in fitting. The secondary endpoint uses 64 prompts per block in the two familiar positions. No number overlaps the splits. Use two-sided paired t intervals over eight block differences. A zero-variance difference does not establish equivalence. This is a new task and has no direct accuracy comparison to the two earlier studies. Run `python transfer_study.py` on CPU.

@@ -96,9 +96,9 @@ class ProofLM(nn.Module):
 
 
 class Transformer(nn.Module):
-    def __init__(self):
+    def __init__(self, vocab_size=len(VOCAB)):
         super().__init__()
-        self.embed = nn.Embedding(len(VOCAB), 48)
+        self.embed = nn.Embedding(vocab_size, 48)
         self.position = nn.Embedding(32, 48)
         self.layers = nn.ModuleList(
             [
@@ -108,7 +108,7 @@ class Transformer(nn.Module):
                 for _ in range(2)
             ]
         )
-        self.head = nn.Sequential(nn.LayerNorm(48), nn.Linear(48, len(VOCAB)))
+        self.head = nn.Sequential(nn.LayerNorm(48), nn.Linear(48, vocab_size))
 
     def forward(self, x, state=None):
         if state is not None:

@@ -129,12 +129,12 @@ class ProfitBook:
     def reconcile(self, order):
         with closing(sqlite3.connect(self.path)) as db:
             sale = db.execute(
-                "SELECT profit,reserve,event,allocation,issuer_sig,worker_sig FROM sales WHERE id=?",
+                "SELECT currency,profit,reserve,event,allocation,issuer_sig,worker_sig FROM sales WHERE id=?",
                 (order,),
             ).fetchone()
             if not sale:
                 raise KeyError(order)
-            profit, reserve, event, allocation, issuer_sig, worker_sig = sale
+            currency, profit, reserve, event, allocation, issuer_sig, worker_sig = sale
             import json
             from royalties.citations import Credit, Distribution
 
@@ -154,8 +154,9 @@ class ProfitBook:
                     (order,),
                 )
             )
-            if (order, profit, reserve, lines) != (
+            if (order, currency, profit, reserve, lines) != (
                 terms.order,
+                terms.currency,
                 recorded.budget,
                 recorded.reserve,
                 recorded.lines,

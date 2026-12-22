@@ -42,3 +42,17 @@ def test_two_sales_same_epoch_and_no_replayed_profit(tmp_path):
         reopen().post(replace(a, cost=1), issuer.sign(a.message()), None)
     with pytest.raises(ValueError):
         post(replace(a, cost=12000))
+
+
+def test_wrong_currency_in_projection_detected(tmp_path):
+    import sqlite3
+
+    a, b = Key.generate(), Key.generate()
+    ledger = ProfitBook(tmp_path / "book", a.public_key(), b.public_key())
+    event = ProfitEvent("invoice", "USD", 125, 25, "d" * 64, 3000)
+    dist = distribute(100, {"u": 1}, {"u": ()}, {"u": "lab"})
+    ledger.post(event, a.sign(event.message()), settle(event, dist, b))
+    with sqlite3.connect(tmp_path / "book") as db:
+        db.execute("UPDATE sales SET currency='EUR'")
+    with pytest.raises(ValueError, match="ledger mismatch"):
+        ledger.reconcile("invoice")

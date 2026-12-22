@@ -12,4 +12,8 @@ def auditRF (nm : Name) : MetaM Unit := do
   unless axioms.isEmpty do throwError "unapproved axiom"
   let cs := info.value.getUsedConstants.map toString
   let statement := toString (← PrettyPrinter.ppExpr info.type)
-  IO.println ("RF:" ++ (toJson (toString nm, cs, statement)).compress)
+  let mut hits : Array String := #[]
+  for (name, decl) in (← getEnv).constants do
+    if decl.isTheorem && !(`RF).isPrefixOf name && decl.type == info.type then
+      hits := hits.push name.toString
+  IO.println ("RF:" ++ (toJson (toString nm, cs, statement, hits.qsort (· < ·))).compress)

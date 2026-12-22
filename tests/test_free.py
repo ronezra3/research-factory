@@ -14,3 +14,28 @@ def test_free_prompt_never_sees_hidden_solution_or_menu():
         assert text == prompt(row.unit, submissions()[:4])
         assert "SENTINEL" not in text and "Answer:" not in text
         assert text.endswith(":=")
+
+
+def test_lean_scores_alternatives_and_isolates_invalid_terms():
+    from frontier.judge import accepted
+    from protocol import Unit
+
+    u = Unit("target", "n + 3 = 3 + n", "Nat.add_comm n 3", "fixture")
+    terms = [
+        "by exact Eq.symm (Nat.add_comm 3 n)",
+        "Nat.add_comm n 4",
+        "sorry",
+        "rfl",
+        "RF.target n",
+        "Nat.add_comm n 3",
+        "by exact Nat.add_comm n 3\n#eval 1",
+    ]
+    assert accepted([(u, s) for s in terms]) == [
+        True,
+        False,
+        False,
+        False,
+        False,
+        True,
+        False,
+    ]

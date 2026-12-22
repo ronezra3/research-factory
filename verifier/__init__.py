@@ -132,6 +132,8 @@ def render(u):
         base, step = map(term, fields[1:])
         index = "k" if "k" in step.replace("(", " ").replace(")", " ").split() else "_k"
         proof = f"Nat.rec (motive := fun {v} => {goal}) ({base}) (fun {index} ih => {step}) {v}"
+    elif re.match(r"by[ \n]", u.proof):
+        proof = tactics(u.proof[2:].strip())
     else:
         proof = term(u.proof)
     return f"theorem RF.{u.name} {binder} {premise} : ({goal}) := ({proof})\n"
@@ -289,3 +291,33 @@ class Registry:
         self.units = all_units
         self.statements.update(keys)
         return additions
+
+
+def tactics(text):
+    """Rebuild a short linear tactic script from checked tokens only."""
+    steps = re.split(r"[;\n]", text)
+    if not 1 <= len(steps) <= 8:
+        raise ValueError("tactic budget")
+    checked = []
+    for step in steps:
+        step = step.strip()
+        if step in {"constructor", "assumption", "rfl", "symm"}:
+            checked.append(step)
+        elif m := re.fullmatch(r"(exact|apply) +(.+)", step):
+            checked.append(m[1] + " " + term(m[2]))
+        elif m := re.fullmatch(r"rw *\[([^\[\]]+)\]", step):
+            rules = m[1].split(",")
+            if len(rules) > 4:
+                raise ValueError("rewrite budget")
+            refs = []
+            for rule in rules:
+                value = rule.strip()
+                left = value.startswith("←")
+                body = value.removeprefix("←").strip()
+                if not body:
+                    raise ValueError("empty rewrite")
+                refs.append(("← " if left else "") + term(body))
+            checked.append("rw [" + ", ".join(refs) + "]")
+        else:
+            raise ValueError("unsupported tactic")
+    return "by " + "; ".join(checked)

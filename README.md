@@ -33,3 +33,13 @@ The demo submits two public equalities. Expect two verified units, two matching 
 Run `python study.py` with the environment above. Each split requires 32 small model fits. A positive number means lower mean squared error than the matched control. The model learns two coefficients for addition. Results say nothing about language-model reasoning, scientific originality or commercial pricing. Each execution uses a new secret for the synthetic splits. Pass a fixed private seed to `study(secret, epoch)` to reproduce an experiment locally.
 
 Read [protocol details](docs/protocol.md) and [the SN120 review](docs/affine.md). See [remaining deployment requirements](ROADMAP.md) before using any external service.
+
+## Run a complete local epoch
+
+```sh
+python simulate.py
+```
+
+Two independent test keys submit public arithmetic examples. The script creates temporary private databases, constructs offline Bittensor commitments, retries a submission, reopens the queue, checks proofs, fits the models and verifies worker receipts. Expect two verified units and 32 fits. The unreviewed novelty flag keeps credits at zero. The temporary databases are removed when the command exits. No wallet or cloud account is required.
+
+For the separate customer workflow, run `python -m pytest -q tests/test_market.py`. A test signing key supplies a synthetic payment confirmation. A training-only grant must reject download attempts and return only aggregate metrics. No money changes hands.

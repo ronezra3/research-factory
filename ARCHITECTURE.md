@@ -9,3 +9,11 @@
 ## Decisions
 
 Use Python for orchestration and Lean for proof checking. Prefer a narrow grammar to arbitrary Lean uploads. Expand coverage only with regression tests. A standalone Rust key broker could reduce the trusted runtime compared with putting Python inside an enclave. Evaluate that choice against managed attestation and KMS before handling secrets.
+
+## Reference implementation boundaries
+
+The signed path enters protocol.inbox.Inbox and storage.disk.DiskVault. The private pilot evaluates the admitted manifest and exposes a signed verification receipt. Model diagnostics and review records stay inside the worker. The basic demo retains a smaller ephemeral path. The S3 adapter is separate from DiskVault.
+
+The local catalog accepts an approved SKU with frozen terms and a signed processor receipt. It issues an expiring customer grant. The broker checks the requested operation before decryption. In training mode the client gets a fit count and aggregate error change. Download mode exposes plaintext by design. Local Python objects share an address space, so this is an API contract only. An untrusted customer must never be given direct access to that process.
+
+See the [external validation plan](docs/deployment.md) for the required trust boundaries and rehearsal sequence.

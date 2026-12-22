@@ -39,3 +39,25 @@ def test_certify_tactic_chains_and_dependencies():
 def test_tactic_boundary(body):
     with pytest.raises(ValueError):
         render(Unit("bad", "n + m = m + n", "by " + body, "bad"))
+
+
+def test_tactic_batch_isolates_unfinished_wrong_and_invalid_scripts():
+    from frontier.judge import accepted
+
+    u = Unit("q", "(n + 3) + m = (3 + n) + m", "by rw [Nat.add_comm n 3]", "demo")
+    scripts = [
+        "by rw [Nat.add_comm n 3]",
+        "by rw [Nat.add_comm n 9]",
+        "by apply congrArg",
+        "by sorry",
+        "by rw [Nat.add_comm n 3]; rfl",
+        "by exact congrArg (fun t => t + m) (Nat.add_comm n 3)",
+    ]
+    assert accepted([(u, s) for s in scripts]) == [
+        True,
+        False,
+        False,
+        False,
+        False,
+        True,
+    ]

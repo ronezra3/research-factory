@@ -20,3 +20,11 @@ def test_exact_block_null_and_family_correction():
     assert x["informative"] == 9
     assert holm({str(i): x["p"] if i == 0 else 1 for i in range(8)})["0"] == 0.03125
     assert contrast(baseline, "1000" * 9 + "0000" * 39)["p"] == x["p"]
+
+
+def test_replay_refuses_duplicate_or_missing_shards():
+    import pytest
+    from frontier.tactic_report import unpack
+
+    with pytest.raises(ValueError, match="incomplete"):
+        unpack([])

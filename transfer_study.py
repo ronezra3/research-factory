@@ -20,7 +20,7 @@ def summary(trials, endpoint):
         name: [pct(t["arms"][name][endpoint]) for t in trials]
         for name in ("first", "last", "balanced")
     }
-    diffs = [b - (f + l) / 2 for f, l, b in zip(*counts.values(), strict=True)]
+    diffs = [b - (f + last) / 2 for f, last, b in zip(*counts.values(), strict=True)]
     delta = mean(diffs)
     radius = 2.364624 * stdev(diffs) / sqrt(8)
     return {

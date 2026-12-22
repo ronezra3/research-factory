@@ -73,6 +73,7 @@ class Queue:
         self.policy = policy
         self.pending = deque()
         self.miners = set()
+        self.seen = set()
         self.lock = Lock()
 
     def submit(self, package):
@@ -82,6 +83,10 @@ class Queue:
             if len(self.pending) >= self.policy.capacity:
                 raise ValueError("queue full")
             validate(package, self.policy, self.known)
+            ids = {u.uid for u in package.units}
+            if ids.intersection(self.seen):
+                raise ValueError("duplicate unit")
+            self.seen.update(ids)
             self.miners.add(package.miner)
             self.pending.append(package)
 

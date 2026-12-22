@@ -42,3 +42,14 @@ def test_invalid_does_not_consume_quota(bad):
     with pytest.raises(ValueError):
         q.submit(bad)
     q.submit(pkg)
+
+
+def test_duplicates_across_miners_and_capacity():
+    small = replace(p, capacity=1)
+    q = Queue(small, small.sign(key), key.public_key())
+    q.submit(pkg)
+    with pytest.raises(ValueError, match="full"):
+        q.submit(replace(pkg, miner="bob"))
+    q.take()
+    with pytest.raises(ValueError, match="duplicate"):
+        q.submit(replace(pkg, miner="bob"))

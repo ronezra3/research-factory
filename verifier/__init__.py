@@ -1,7 +1,6 @@
 """Restricted natural-number equalities, checked by a pinned Lean subprocess."""
 
 import json
-import os
 import re
 import subprocess
 import sys

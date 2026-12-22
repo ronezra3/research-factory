@@ -38,3 +38,44 @@ def test_challenge_and_license():
     clock[0] = 125
     with pytest.raises(ValueError):
         b.access(*late)
+
+
+def test_revocation_and_query_budget_survive_restart(tmp_path):
+    from confidential_worker.access import AccessLog
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from tests.test_protocol import pkg
+    from miner import submit
+    from storage import Vault
+
+    v = Vault({})
+    cust, signer, attester = [Ed25519PrivateKey.generate() for _ in range(3)]
+    grant = Grant(
+        cust.public_key().public_bytes_raw().hex(), submit(v, pkg), 200, "download"
+    )
+
+    def make():
+        return Broker(
+            v,
+            attester.public_key(),
+            signer.public_key(),
+            "measured",
+            lambda: 100,
+            log=AccessLog(tmp_path / "access", limit=1),
+        )
+
+    def request(b):
+        q = Quote(b.challenge(), "measured", 100, grant)
+        return b.access(
+            q,
+            attester.sign(q.message()),
+            signer.sign(grant.message()),
+            cust.sign(q.message()),
+        )
+
+    assert request(make())
+    with pytest.raises(ValueError, match="budget"):
+        request(make())
+    make().revoke(grant)
+    with pytest.raises(ValueError, match="revoked"):
+        request(make())
+    assert make().log.stats() == {"granted": 1, "denied": 2}

@@ -34,7 +34,8 @@ class Quote:
 
 
 class Broker:
-    def __init__(self, vault, attester, issuer, measurement, clock=time):
+    def __init__(self, vault, attester, issuer, measurement, clock=time, *, log=None):
+        self.log = log
         self.vault = vault
         self.attester = attester
         self.issuer = issuer
@@ -56,6 +57,8 @@ class Broker:
 
     def revoke(self, grant):
         with self.lock:
+            if self.log is not None:
+                self.log.revoke(grant)
             self.revoked.add(grant)
 
     def access(self, q, verdict, license_signature, proof):
@@ -108,4 +111,57 @@ class Broker:
                 or g in self.revoked
             ):
                 raise ValueError("denied")
+            if self.log is not None:
+                self.log.reserve(g)
             return self.vault.read(g.manifest)
+
+
+class AccessLog:
+    """Per-customer dataset limits independent of grant reissue. Private DB."""
+
+    def __init__(self, path, limit):
+        import sqlite3
+        from contextlib import closing
+
+        if type(limit) is not int or limit < 1:
+            raise ValueError("invalid query budget")
+        self.path, self.limit = path, limit
+        with closing(sqlite3.connect(path)) as db:
+            db.execute("""CREATE TABLE IF NOT EXISTS access_log(id BLOB PRIMARY KEY,
+                used INTEGER DEFAULT 0, denied INTEGER DEFAULT 0, revoked INTEGER DEFAULT 0)""")
+
+    def _record(self, grant, revoke):
+        import sqlite3
+        from hashlib import sha256
+        from contextlib import closing
+
+        uid = sha256(bytes.fromhex(grant.customer) + encode(grant.manifest)).digest()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR IGNORE INTO access_log(id) VALUES(?)", (uid,))
+            if revoke:
+                db.execute("UPDATE access_log SET revoked=1 WHERE id=?", (uid,))
+                return
+            used, blocked = db.execute(
+                "SELECT used,revoked FROM access_log WHERE id=?", (uid,)
+            ).fetchone()
+            if blocked or used >= self.limit:
+                db.execute("UPDATE access_log SET denied=denied+1 WHERE id=?", (uid,))
+                db.commit()
+                raise ValueError("revoked" if blocked else "query budget exhausted")
+            db.execute("UPDATE access_log SET used=used+1 WHERE id=?", (uid,))
+
+    def revoke(self, grant):
+        self._record(grant, True)
+
+    def reserve(self, grant):
+        self._record(grant, False)
+
+    def stats(self):
+        import sqlite3
+        from contextlib import closing
+
+        with closing(sqlite3.connect(self.path)) as db:
+            used, denied = db.execute(
+                "SELECT sum(used),sum(denied) FROM access_log"
+            ).fetchone()
+            return {"granted": used or 0, "denied": denied or 0}

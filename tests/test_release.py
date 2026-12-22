@@ -69,3 +69,37 @@ def test_independent_bundle_verification():
     ):
         with pytest.raises(ValueError):
             verify_bundle(bundle | change, *args)
+
+
+def test_durable_release_independent_approval_and_local_export(tmp_path):
+    from release.journal import Journal, inspect_export
+    from storage.disk import DiskVault
+    from secrets import token_bytes
+
+    now = [123]
+    authority, a, b = [Ed25519PrivateKey.generate() for _ in range(3)]
+    signers = [k.public_key() for k in (a, b)]
+
+    def open_store():
+        return Journal(tmp_path / "release", authority, signers, 2, lambda: now[0])
+
+    v = DiskVault(tmp_path / "v", token_bytes(32))
+    obj = submit(v, pkg)
+    store = open_store()
+    store.freeze("batch", [obj])
+    with pytest.raises(ValueError):
+        store.request("batch")
+    now[0] += 90 * 86400
+    proposal = store.request("batch")
+    open_store().approve("batch", a.sign(proposal))
+    path = tmp_path / "public.json"
+    with pytest.raises(ValueError):
+        open_store().export("batch", v, path)
+    assert not path.exists()
+    store.approve("batch", b.sign(proposal))
+    open_store().export("batch", v, path)
+    assert inspect_export(path, authority.public_key(), signers, 2, "batch", now[0])
+    with pytest.raises(ValueError):
+        open_store().export("batch", v, tmp_path / "second")
+    with pytest.raises(ValueError):
+        open_store().freeze("batch", [obj])

@@ -1,0 +1,13 @@
+# Delivery gates
+
+| Phase | Exit evidence still required |
+|---|---|
+| 1 Protocol | Persistent replay protection across concurrent workers, signed identity binding, calibrated budgets |
+| 2 Verification | Isolated hostile-input trials, larger Mathlib corpus, semantic and literature comparison |
+| 3 Utility | Freeze model and tokenizer, match control compute, rotate verified hidden holdouts, estimate uncertainty and compare permutation estimates to exact Shapley |
+| 4 Confidentiality | Attest CPU and GPU measurements, deny stale key requests, demonstrate key rotation and log redaction |
+| 5 Release | Freeze signed inventory, enforce 90-day default embargo and threshold approvals, test replay and partial publication failures |
+| 6 Testnet | Review Affine SN120 history and current code, pin Bittensor SDK, replay signed results and test Sybil incentives before deployment |
+| 7 Commercial | Enforce licensed access, settle inactive authors, audit monitoring and irreversible public releases |
+
+Phases 3–7 are proposed. See SPEC.md for full requirements.

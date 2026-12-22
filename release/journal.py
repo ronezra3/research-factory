@@ -145,3 +145,14 @@ class Journal:
                     os.link(f.name, path)
                 finally:
                     os.unlink(f.name)
+
+    def freeze_decision(self, decision, votes, validators, threshold, manifests):
+        """The validator set must be pinned independently of the release signers."""
+        from validator.epoch import quorum
+        from protocol.epoch import fingerprint
+
+        quorum(decision, votes, validators, threshold)
+        manifests = tuple(manifests)
+        if tuple(sorted(map(fingerprint, manifests))) != decision.accepted:
+            raise ValueError("accepted inventory mismatch")
+        return self.freeze(f"epoch-{decision.epoch}", manifests)

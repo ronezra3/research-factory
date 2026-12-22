@@ -102,3 +102,53 @@ def test_replay_requires_exact_coverage_and_independent_agreement(tmp_path):
         quorum(expected, [votes[0], votes[0]], keys, 2)
     with pytest.raises(InvalidSignature):
         quorum(run([signed(0, 6), records[1]]), votes, keys, 2)
+
+
+def test_freeze_requires_all_and_only_accepted_manifests(tmp_path):
+    from protocol.epoch import Verdict, fingerprint
+    from validator.epoch import replay, endorse
+    from release.journal import Journal
+
+    connect, items, _ = prepare(tmp_path / "q")
+    boundary = connect().close(key)
+    worker = Key.generate()
+    validators = [Key.generate(), Key.generate()]
+    keys = [k.public_key() for k in validators]
+    rows = []
+    for i, item in enumerate(items[:2]):
+        v = Verdict(
+            fingerprint(boundary[0]),
+            fingerprint(item.manifest),
+            i == 0,
+            i == 0,
+            0,
+            0,
+            False,
+        )
+        rows.append((v, worker.sign(v.message())))
+    decision = replay(
+        p, boundary, key.public_key(), worker.public_key(), rows, {"alice": 4, "bob": 8}
+    )
+    assert not decision.shares()
+    votes = [endorse(decision, k) for k in validators]
+    release = Journal(
+        tmp_path / "journal",
+        Key.generate(),
+        [Key.generate().public_key() for _ in range(2)],
+        2,
+    )
+
+    def freeze(selection):
+        return release.freeze_decision(decision, votes, keys, 2, selection)
+
+    for invalid in (
+        [],
+        [items[1].manifest],
+        [items[0].manifest] * 2,
+        [s.manifest for s in items],
+    ):
+        with pytest.raises(ValueError):
+            freeze(invalid)
+    assert freeze([items[0].manifest]).objects == (items[0].manifest,)
+    with pytest.raises(ValueError):
+        freeze([items[0].manifest])

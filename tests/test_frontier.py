@@ -23,3 +23,13 @@ def test_simulation_keeps_holdout_out_of_training_and_baseline_unchanged():
     before = adapt(x, logits, labels, 1)
     labels[3] = 0
     assert torch.equal(before, adapt(x, logits, labels, 1))
+
+
+def test_frontier_counts_new_solutions_separately_from_regressions():
+    from frontier.report import contrast
+
+    base = [1, 0, 0, 1] * 16
+    after = [0, 1, 1, 1] * 16
+    result = contrast(after, base)
+    assert (result["new"], result["lost"], result["net"]) == (32, 16, 16)
+    assert result["pp"] == 25

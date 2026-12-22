@@ -28,3 +28,6 @@ __pycache__/
 !results/proof-lm-v5.json
 !results/proof-lm-v6.json
 !docs/unit-impact.he.html
+
+!results/frontier-predictions.json
+!results/frontier.json

@@ -1,40 +1,55 @@
+from dataclasses import replace
 import pytest
-from protocol import Unit
-from verifier import verify
 
-a = Unit("first","n + 1 = 1 + n","Nat.add_comm n 1","example")
-b = Unit("second","1 + n = n + 1","Eq.symm (RF.first n)","next",("first",))
+from protocol import Unit
+from verifier import Registry, verify
+
+a = Unit("first", "n + 1 = 1 + n", "Nat.add_comm n 1", "example")
+b = Unit("second", "1 + n = n + 1", "Eq.symm (RF.first n)", "next", ("first",))
+
 
 def test_elaborated_dependencies():
-    results = verify((b,a))
+    results = verify((b, a))
     assert results["second"].dependencies == ("first",)
     assert results["second"].bonus
     assert "Nat.add_comm" in results["first"].constants
     assert results["first"].axioms == ()
 
-from dataclasses import replace
-from verifier import Registry
 
 def test_registry():
     reg = Registry()
     reg.accept((a,))
-    with pytest.raises(ValueError,match="duplicate"):
-        reg.accept((replace(a,name="copy",statement="n+1=1+n"),))
-    result = reg.accept((replace(b,dependencies=()),))
+    with pytest.raises(ValueError, match="duplicate"):
+        reg.accept((replace(a, name="copy", statement="n+1=1+n"),))
+    result = reg.accept((replace(b, dependencies=()),))
     assert not result["second"].bonus
     assert result["second"].dependencies == ("first",)
-    fake = Unit("fake","2 + 2 = 4","rfl","data",("first",))
+    fake = Unit("fake", "2 + 2 = 4", "rfl", "data", ("first",))
     assert not reg.accept((fake,))["fake"].bonus
 
-@pytest.mark.parametrize("term",["sorry","admit","axiom foo","rfl\n#eval 1","unsafe","import Lean","by exact rfl"])
+
+@pytest.mark.parametrize(
+    "term",
+    [
+        "sorry",
+        "admit",
+        "axiom foo",
+        "rfl\n#eval 1",
+        "unsafe",
+        "import Lean",
+        "by exact rfl",
+    ],
+)
 def test_invalid_syntax(term):
     with pytest.raises(ValueError):
-        verify((replace(a,proof=term),))
+        verify((replace(a, proof=term),))
+
 
 def test_wrong_proposition():
-    with pytest.raises(ValueError,match="Lean rejected"):
-        verify((replace(a,statement="n + 1 = 2 + n"),))
+    with pytest.raises(ValueError, match="Lean rejected"):
+        verify((replace(a, statement="n + 1 = 2 + n"),))
+
 
 def test_vacuous():
     with pytest.raises(ValueError):
-        verify((replace(a,statement="n = n",proof="rfl"),))
+        verify((replace(a, statement="n = n", proof="rfl"),))

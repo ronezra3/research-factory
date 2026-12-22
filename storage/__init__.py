@@ -1,7 +1,9 @@
 """Single-process envelope encryption. Keep this vault out of validators."""
+
 from dataclasses import dataclass
 from hashlib import sha256
 from secrets import token_bytes
+
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 
@@ -33,27 +35,34 @@ class Vault:
             raise ValueError("immutable object")
         key, salt = token_bytes(32), token_bytes(32)
         blob = seal(AESGCM(key), salt + data, uid)
-        manifest = Manifest(uid, sha256(salt+data).hexdigest(), sha256(blob).hexdigest())
+        manifest = Manifest(
+            uid, sha256(salt + data).hexdigest(), sha256(blob).hexdigest()
+        )
         self.objects[uid] = blob
-        self._keys[uid] = seal(self._master,key,uid)
+        self._keys[uid] = seal(self._master, key, uid)
         self._inventory[uid] = manifest
         return manifest
 
     def read(self, manifest):
         uid = manifest.uid
         blob = self.objects[uid]
-        if self._inventory[uid] != manifest or sha256(blob).hexdigest() != manifest.digest:
+        if (
+            self._inventory[uid] != manifest
+            or sha256(blob).hexdigest() != manifest.digest
+        ):
             raise ValueError("manifest mismatch")
-        key = unseal(self._master,self._keys[uid],uid)
-        payload = unseal(AESGCM(key),blob,uid)
+        key = unseal(self._master, self._keys[uid], uid)
+        payload = unseal(AESGCM(key), blob, uid)
         if sha256(payload).hexdigest() != manifest.commitment:
             raise ValueError("commitment mismatch")
         return payload[32:]
 
     def rotate(self):
         new = AESGCM(token_bytes(32))
-        self._keys = {uid:seal(new,unseal(self._master,blob,uid),uid)
-                      for uid,blob in self._keys.items()}
+        self._keys = {
+            uid: seal(new, unseal(self._master, blob, uid), uid)
+            for uid, blob in self._keys.items()
+        }
         self._master = new
 
     def revoke(self, uid):

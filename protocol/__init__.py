@@ -1,13 +1,14 @@
 import json
-from dataclasses import dataclass, asdict
-from hashlib import sha256
 from collections import deque
+from dataclasses import asdict, dataclass
+from hashlib import sha256
 from threading import Lock
 
 
 def encode(value):
-    return json.dumps(asdict(value), sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False).encode()
+    return json.dumps(
+        asdict(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode()
 
 
 @dataclass(frozen=True)
@@ -58,9 +59,15 @@ class Package:
 class Queue:
     def __init__(self, policy, signature, authority, known=()):
         authority.verify(signature, policy.message())
-        if (policy.version != 1 or policy.royalty_bps > 10000 or
-                any(type(v) != int or v < (0 if k in ("epoch","royalty_bps","edges") else 1)
-                    for k,v in asdict(policy).items())):
+        if (
+            policy.version != 1
+            or policy.royalty_bps > 10000
+            or any(
+                type(v) is not int
+                or v < (0 if k in ("epoch", "royalty_bps", "edges") else 1)
+                for k, v in asdict(policy).items()
+            )
+        ):
             raise ValueError("invalid policy")
         self.known = tuple(known)
         self.policy = policy
@@ -84,8 +91,9 @@ class Queue:
 
 
 def ordered(units, known=()):
-    from graphlib import TopologicalSorter
     import re
+    from graphlib import TopologicalSorter
+
     index = {u.name: u for u in units}
     names = set(index) | set(known)
     if len(index) != len(units) or set(index).intersection(known):
@@ -94,26 +102,69 @@ def ordered(units, known=()):
     for u in units:
         if not re.fullmatch("[a-z][A-Za-z0-9_]{0,63}", u.name):
             raise ValueError("identifier")
-        if len(set(u.dependencies)) != len(u.dependencies) or not names.issuperset(u.dependencies):
+        if len(set(u.dependencies)) != len(u.dependencies) or not names.issuperset(
+            u.dependencies
+        ):
             raise ValueError("dependency")
         graph.add(u.name, *u.dependencies)
     return tuple(index[n] for n in graph.static_order() if n in index)
 
 
 def validate(package, policy, known=()):
-    if (type(package.epoch) != int or package.epoch != policy.epoch or
-            type(package.version) != int or package.version != 1 or
-            type(package.units) != tuple or not 1 <= len(package.units) <= policy.units):
+    if (
+        type(package.epoch) is not int
+        or package.epoch != policy.epoch
+        or type(package.version) is not int
+        or package.version != 1
+        or type(package.units) is not tuple
+        or not 1 <= len(package.units) <= policy.units
+    ):
         raise ValueError("schema or epoch")
     fields = [package.author, package.miner, package.license]
     for u in package.units:
-        if type(u) != Unit or type(u.dependencies) != tuple or type(u.inspiration) != tuple:
+        if (
+            type(u) is not Unit
+            or type(u.dependencies) is not tuple
+            or type(u.inspiration) is not tuple
+        ):
             raise ValueError("unit schema")
-        fields.extend((u.name, u.statement, u.proof, u.training, *u.dependencies, *u.inspiration))
-    if any(type(s) != str or not s.strip() for s in fields):
+        fields.extend(
+            (u.name, u.statement, u.proof, u.training, *u.dependencies, *u.inspiration)
+        )
+    if any(type(s) is not str or not s.strip() for s in fields):
         raise ValueError("required text")
-    if (len(encode(package)) > policy.size or
-            sum(len(u.training.encode()) for u in package.units) > policy.tokens or
-            sum(len(u.dependencies)+len(u.inspiration) for u in package.units) > policy.edges):
+    if (
+        len(encode(package)) > policy.size
+        or sum(len(u.training.encode()) for u in package.units) > policy.tokens
+        or sum(len(u.dependencies) + len(u.inspiration) for u in package.units)
+        > policy.edges
+    ):
         raise ValueError("budget")
     return ordered(package.units, known)
+
+
+def decode(data):
+    obj = json.loads(data)
+    units = obj.pop("units")
+    for u in units:
+        for field in ("dependencies", "inspiration"):
+            if not isinstance(u[field], list):
+                raise ValueError("invalid edges")
+            u[field] = tuple(u[field])
+    package = Package(**obj, units=tuple(Unit(**u) for u in units))
+    if encode(package) != data:
+        raise ValueError("noncanonical")
+    return package
+
+
+@dataclass(frozen=True)
+class Receipt:
+    policy_hash: str
+    manifest_hash: str
+    verified: int
+    matching_graphs: int
+    library_matches: int
+    version: int = 1
+
+    def message(self):
+        return b"rf.verification.v1|" + encode(self)

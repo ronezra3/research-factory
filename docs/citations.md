@@ -13,3 +13,7 @@ By default 30% of each eligible unit's share goes equally to distinct previous b
 ## Language models
 
 Run `python impact_report.py` to replay all four matched arms of the first GRU and Transformer experiments and check the original per-seed values. The two players here are changes to the training representation for addition and multiplication. All four paired 95% intervals include zero. See [measured effects](../results/language-impact.json). Exact arithmetic on the observed utility table does not eliminate sampling uncertainty.
+
+## Beneficiary identity
+
+The v2 sale assessment requires an authority-signed, epoch-specific alias snapshot. The worker first checks submissions against their original miner identities, then resolves the graph to beneficiaries before splitting profit. It binds the authority and snapshot hashes into the assessment. The authority must be configured independently of the submitting miner. The local fixture creates a disposable signing key. Deployment needs a trusted registry and a single published snapshot commitment for each epoch.

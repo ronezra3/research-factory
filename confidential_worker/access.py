@@ -3,6 +3,7 @@ This module cannot validate a hardware quote or protect a compromised host.
 """
 
 from dataclasses import dataclass
+from hashlib import sha256
 from secrets import token_hex
 from time import time
 from threading import Lock
@@ -41,6 +42,11 @@ class Broker:
         self.issuer = issuer
         self.measurement = measurement
         self.clock = clock
+        self.scope = sha256(
+            attester.public_bytes_raw()
+            + issuer.public_bytes_raw()
+            + measurement.encode()
+        ).digest()
         self.pending = {}
         self.lock = Lock()
         self.revoked = set()
@@ -48,6 +54,8 @@ class Broker:
     def challenge(self):
         with self.lock:
             now = self.clock()
+            if self.log is not None:
+                return self.log.challenge(self.scope, now)
             self.pending = {k: v for k, v in self.pending.items() if now - v < 60}
             if len(self.pending) >= 1000:
                 raise ValueError("busy")
@@ -99,7 +107,11 @@ class Broker:
         )
         with self.lock:
             now = self.clock()
-            start = self.pending.pop(q.nonce, None)
+            start = (
+                self.pending.pop(q.nonce, None)
+                if self.log is None
+                else self.log.consume(self.scope, q.nonce)
+            )
             if (
                 start is None
                 or q.measurement != self.measurement
@@ -127,12 +139,50 @@ class AccessLog:
             raise ValueError("invalid query budget")
         self.path, self.limit = path, limit
         with closing(sqlite3.connect(path)) as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS challenges(scope BLOB,nonce TEXT PRIMARY KEY,started REAL NOT NULL)"
+            )
             db.execute("""CREATE TABLE IF NOT EXISTS access_log(id BLOB PRIMARY KEY,
                 used INTEGER DEFAULT 0, denied INTEGER DEFAULT 0, revoked INTEGER DEFAULT 0)""")
 
+    def challenge(self, scope, now):
+        import sqlite3
+        from contextlib import closing
+
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute(
+                "DELETE FROM challenges WHERE scope=? AND started<=?", (scope, now - 60)
+            )
+            if (
+                db.execute(
+                    "SELECT count(*) FROM challenges WHERE scope=?", (scope,)
+                ).fetchone()[0]
+                >= 1000
+            ):
+                raise ValueError("busy")
+            nonce = token_hex(32)
+            db.execute("INSERT INTO challenges VALUES(?,?,?)", (scope, nonce, now))
+            return nonce
+
+    def consume(self, scope, nonce):
+        import sqlite3
+        from contextlib import closing
+
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute(
+                "SELECT started FROM challenges WHERE nonce=? AND scope=?",
+                (nonce, scope),
+            ).fetchone()
+            if row:
+                db.execute(
+                    "DELETE FROM challenges WHERE nonce=? AND scope=?", (nonce, scope)
+                )
+                return row[0]
+            return None
+
     def _record(self, grant, revoke):
         import sqlite3
-        from hashlib import sha256
         from contextlib import closing
 
         uid = sha256(bytes.fromhex(grant.customer) + encode(grant.manifest)).digest()

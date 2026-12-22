@@ -79,3 +79,43 @@ def test_revocation_and_query_budget_survive_restart(tmp_path):
     with pytest.raises(ValueError, match="revoked"):
         request(make())
     assert make().log.stats() == {"granted": 1, "denied": 2}
+
+
+def test_shared_brokers_consume_challenge_once_across_restarts(tmp_path):
+    from confidential_worker.access import AccessLog
+    from concurrent.futures import ThreadPoolExecutor
+
+    cust, issuer, attester = [Ed25519PrivateKey.generate() for _ in range(3)]
+    v = Vault({})
+    grant = Grant(
+        cust.public_key().public_bytes_raw().hex(), submit(v, pkg), 200, "download"
+    )
+
+    def start():
+        return Broker(
+            v,
+            attester.public_key(),
+            issuer.public_key(),
+            "lab",
+            lambda: 100,
+            log=AccessLog(tmp_path / "requests", limit=5),
+        )
+
+    q = Quote(start().challenge(), "lab", 100, grant)
+    args = (
+        q,
+        attester.sign(q.message()),
+        issuer.sign(grant.message()),
+        cust.sign(q.message()),
+    )
+
+    def attempt(_):
+        try:
+            return start().access(*args)
+        except ValueError:
+            return None
+
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(attempt, range(2)))
+    assert results.count(encode(pkg)) == 1 and results.count(None) == 1
+    assert start().log.stats()["granted"] == 1

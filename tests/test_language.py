@@ -44,3 +44,13 @@ def test_no_future_token_access():
     assert (
         run_trial(build(4), 2, 2, 2, "transformer")["arms"]["both"]["examples"] == 120
     )
+
+
+def test_three_digit_confirmation():
+    from training.language import balanced_trial
+
+    data = build(222, digits=3)
+    assert min(r.number for r in data["final"]) >= 100
+    result = balanced_trial(data, 9, steps=1, warmup=1)
+    assert {arm["tokens"] for arm in result["arms"].values()} == {16 * 18}
+    assert set(result["arms"]) == {"forward", "reverse", "balanced"}

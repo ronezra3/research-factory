@@ -61,9 +61,12 @@ class Row:
         return [TOKEN[w] for w in ("<bos>", *pieces, "<end>")]
 
 
-def build(seed):
-    numbers = list(range(10, 100))
+def build(seed, digits=2, block=0):
+    if digits not in (2, 3) or not 0 <= block < 10 ** (digits - 2):
+        raise ValueError("split")
+    numbers = list(range(10 ** (digits - 1), 10**digits))
     Random(seed).shuffle(numbers)
+    numbers = numbers[block * 90 : (block + 1) * 90]
     data = {}
     for split, values in (
         ("base", numbers[:24]),
@@ -135,19 +138,20 @@ def train(model, rows, steps, seed):
 @torch.no_grad()
 def score(model, rows):
     batch = torch.tensor([r.tokens() for r in rows])
-    prompt = batch[:, :-5]
-    target = batch[:, -5:]
+    width = len(str(rows[0].number)) + 3
+    prompt = batch[:, :-width]
+    target = batch[:, -width:]
     assert torch.all(prompt[:, -1] == TOKEN[":="])
     logits, state = model(prompt)
     predictions = []
-    for _ in range(5):
+    for _ in range(width):
         token = logits[:, -1].argmax(-1, keepdim=True)
         predictions.append(token)
         logits, state = model(token, state)
     pred = torch.cat(predictions, 1)
     matches = (pred == target).all(dim=1)
     full, _ = model(batch[:, :-1])
-    nll = nn.functional.cross_entropy(full[:, -5:].transpose(1, 2), target).item()
+    nll = nn.functional.cross_entropy(full[:, -width:].transpose(1, 2), target).item()
     return {
         "correct": int(matches.sum()),
         "examples": len(rows),
@@ -158,13 +162,17 @@ def score(model, rows):
     }
 
 
-def run_trial(data, seed, steps=80, warmup=200, architecture="gru"):
+def validate(data):
     seen = set()
     for rows in data.values():
         numbers = {r.number for r in rows}
         if seen & numbers or len(set(rows)) != len(rows):
             raise ValueError("data overlap")
         seen.update(numbers)
+
+
+def run_trial(data, seed, steps=80, warmup=200, architecture="gru"):
+    validate(data)
     torch.set_num_threads(1)
     torch.manual_seed(1729)
     model = {"gru": ProofLM, "transformer": Transformer}[architecture]()
@@ -211,3 +219,24 @@ def certify(data):
     if len(checked) != len(units):
         raise ValueError("missing references")
     return len(checked)
+
+
+def balanced_trial(data, seed, steps=80, warmup=200):
+    validate(data)
+    torch.set_num_threads(1)
+    torch.manual_seed(seed)
+    model = Transformer()
+    train(model, data["base"], warmup, seed)
+    frozen = {k: v.detach().clone() for k, v in model.state_dict().items()}
+    digest = sha256(b"".join(t.numpy().tobytes() for t in frozen.values())).hexdigest()
+    results = {}
+    for label, reverse in (("forward", False), ("reverse", True), ("balanced", None)):
+        model.load_state_dict(frozen)
+        rows = [
+            r
+            for j, r in enumerate(data["train"])
+            if r.reverse == (j // 4 % 4 >= 2 if reverse is None else reverse)
+        ]
+        tokens = train(model, rows, steps, seed + 1000)
+        results[label] = dict(score(model, data["final"]), tokens=tokens)
+    return dict(seed=seed, arms=results, reference=digest)

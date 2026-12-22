@@ -20,6 +20,7 @@ jobs:
           tests/test_storage.py tests/test_release.py tests/test_utility.py
           tests/test_sdk.py tests/test_rewards.py tests/test_private.py
           tests/test_ledger.py tests/test_limits.py tests/test_novelty.py
+          tests/test_epoch.py tests/test_profit.py tests/test_impact.py
   proofs:
     runs-on: macos-15
     timeout-minutes: 30

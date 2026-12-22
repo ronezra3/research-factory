@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="he" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Factory · השפעת יחידות ידע ותמלוגים</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ee;color:#173239;font:17px/1.6 Arial,sans-serif}main{max-width:970px;margin:auto;padding:26px}header,section{padding:30px;border-radius:20px;margin:16px 0;background:white}header{background:#12383d;color:#fff}h1,h2,p{margin:0 0 10px}h1{line-height:1.15;font-size:clamp(27px,4vw,44px)}header small{color:#98ede1;letter-spacing:2px}bdi,td,output{font-variant-numeric:tabular-nums}article{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px;border-bottom:1px solid #dfe8e4;white-space:nowrap}th{background:#f0f6f4;font-size:14px}td:not(:first-child),output{direction:ltr;unicode-bidi:isolate}td:nth-child(4){color:#006e62;font-weight:bold}.path,.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.path div{padding:16px;background:#e8f2ef;border-radius:12px;border-top:4px solid #688d91}.path div:first-child{background:#d3f8e7;border-color:#009078}output{display:block;color:#005949;font-size:clamp(21px,3vw,32px);font-weight:bold;overflow-wrap:anywhere}.controls{margin:22px 0}label{display:grid;font-size:15px;font-weight:bold}input{min-width:0;width:100%;background:#fafbf9;border:1px solid #b9c9c7;border-radius:8px;padding:8px;font:inherit;direction:ltr;text-align:right;accent-color:#037669}small{color:#4d6868}#summary{margin:14px 0;font-weight:bold}code{display:inline-block;direction:ltr;background:#eef4f1;border-radius:6px;padding:2px 6px}button{font:inherit;border:0;border-radius:8px;background:#16494b;color:white;cursor:pointer;padding:6px 16px}button:hover{background:#016559}details{margin-top:12px}summary{font-weight:bold;cursor:pointer}@media(max-width:620px){main{padding:8px}section,header{padding:18px}.controls,.path{grid-template-columns:1fr;gap:8px}.path div{padding:10px}output{display:inline-block;margin-right:14px}th,td{padding:7px}body{font-size:16px}}
+</style>
+<main>
+<header><small>RESEARCH FACTORY　/　LOCAL STUDY</small>
+<h1>איזו יחידה שיפרה את המודל, ומי מקבל תמלוגים?</h1>
+<p>ניסוי מקומי עם שתי יחידות ידע, שלושה מחזורי מחקר ומכירה מדומה. כל הסכומים בדולרים. לא בוצע תשלום.</p></header>
+<section><h2>חלוקת הרווח לפי ציטוטים מאומתים</h2>
+<p>Lean זיהה שההוכחה של קרול משתמשת במשפט של בוב. המשפט של בוב מסתמך על אליס. מחצית ממאגר התמלוגים מגיעה לכל אחד משני המחברים הקודמים, גם אם כבר אינם פעילים.</p>
+<form id="calc">
+<div class="controls">
+<label>הכנסה ($)<input id="gross" type="number" min="0" max="100000000" step=".01" value="120"></label>
+<label>הוצאות ($)<input id="cost" type="number" min="0" max="100000000" step=".01" value="20"></label>
+<label><span>שיעור תמלוגים <bdi id="rate">30%</bdi></span><input id="bps" type="range" min="0" max="100" step="1" value="30"></label>
+</div>
+<div class="path">
+<div>קרול · יוצרת היחידה<output id="creator">$70.00</output><small>מחזור 3 · יחידה ב׳</small></div>
+<div>בוב · מקור ישיר<output id="direct">$15.00</output><small>מחזור 2 · צעד אחד לאחור</small></div>
+<div>אליס · מקור עקיף<output id="prior">$15.00</output><small>מחזור 1 · שני צעדים לאחור</small></div></div>
+<p id="summary" role="status"></p>
+<button type="reset">חזרה לדוגמה המקורית</button>
+</form>
+<details><summary>איך נקבעה החלוקה?</summary>
+<p>מחשבים את הרווח אחרי הוצאות בסנטים שלמים. כאשר יש מחברים קודמים זכאים, מקצים להם את השיעור הנבחר, בעיגול כלפי מטה. כל מחבר נספר פעם אחת, וציטוט עצמי לא מזכה בתמלוג. סנטים שלא מתחלקים שווה בשווה נשארים כרזרבה. בהיעדר מחברים קודמים זכאים מלוא הסכום נשאר ליוצר.</p>
+<p>ההוכחה של קרול ל־<code>7 + 3 = 10</code> משתמשת ב־<code>a + 3 = 3 + a</code> של בוב, שמסתמך על <code>a + b = b + a</code> של אליס. התרומה הכספית ההיסטורית נקבעת לפי התלות הפורמלית. בניסוי לא אימנו את המודל ישירות על המשפטים של בוב ואליס.</p></details></section>
+<section><h2>מה קורה אם מקור חסר?</h2>
+<p>בניסוי נוסף השתמשנו באותן תוצאות אימון. בכל אחד מ־16 הצירופים של ארבע היחידות החלפנו דוגמה בביקורת אם חסרה אחת ההוכחות שהיא צריכה. החישוב מניח שאין הוכחה חלופית.</p>
+<article><table><tr><th>יחידת ידע</th><th>תרומת Shapley</th><th>שגיאת תקן</th></tr>
+<tr><td>אליס · משפט המקור</td><td>+0.780</td><td>1.006</td></tr>
+<tr><td>בוב · מקרה פרטי</td><td>+15.398</td><td>1.143</td></tr>
+<tr><td>קרול · יחידה א׳</td><td>−6.336</td><td>0.400</td></tr>
+<tr><td>קרול · יחידה ב׳</td><td>+15.398</td><td>1.143</td></tr></table></article>
+<p>גם כאן הירידה הכוללת בשגיאה הריבועית הממוצעת היא 25.239 לפני עיגול רכיבי הטבלה. זו חלוקה אחרת של אותו שיפור. שיעור התמלוגים נקבע בנפרד במדיניות.</p></section>
+<section><h2>תרומת כל יחידה למודל החיבור</h2>
+<p>מדדנו את הירידה בשגיאה הריבועית הממוצעת מול ביקורת באותו תקציב. ערך חיובי מציין שיפור. חישוב Shapley משתמש בכל ארבעת הצירופים של שתי היחידות, בשמונה חזרות לכל צירוף.</p>
+<article><table><tr><th>יחידה</th><th>לבד</th><th>כתוספת לאחרת</th><th>Shapley</th><th>שגיאת תקן</th></tr>
+<tr><td>א׳ · <code>2 + 8 = 10</code></td><td>−29.235</td><td>+3.889</td><td>−12.673</td><td>0.800</td></tr>
+<tr><td>ב׳ · <code>7 + 3 = 10</code></td><td>+21.349</td><td>+54.474</td><td>+37.911</td><td>3.578</td></tr></table></article>
+<p><strong>השיפור הכולל הוא 25.239.</strong> רק יחידה ב׳ קיבלה משקל חיובי לאחר הפחתת שתי שגיאות תקן. לכן כל הרווח בדוגמה שויך לה לפני חישוב התמלוגים. זהו ניסוי חשבונאי, ללא אישור חדשנות.</p></section>
+<section><h2>ניסוי נפרד · ייחוס במודלי השפה</h2>
+<p>כאן היחידות הן שינוי סדר הארגומנטים בדוגמאות חיבור וכפל. המספרים הם שינויים בנקודות אחוז בדיוק השלמת ההוכחה. רווחי הסמך מתייחסים לשינוי בסדר דגימות האימון, באותה חלוקת נתונים.</p>
+<article><table><tr><th>מודל</th><th>יחידה</th><th>לבד</th><th>Shapley</th><th>רווח סמך 95%</th></tr>
+<tr><td>GRU</td><td>חיבור</td><td>+1.25</td><td>+0.52</td><td>−0.06 … +1.10</td></tr>
+<tr><td>GRU</td><td>כפל</td><td>+0.63</td><td>−0.10</td><td>−0.97 … +0.76</td></tr>
+<tr><td>Transformer</td><td>חיבור</td><td>+33.23</td><td>−0.52</td><td>−4.22 … +3.18</td></tr>
+<tr><td>Transformer</td><td>כפל</td><td>+30.63</td><td>−3.13</td><td>−7.75 … +1.50</td></tr></table></article>
+<p>בשינוי אחד בלבד נשמרו דוגמאות בשני הסדרים, והדיוק של ה־Transformer היה גבוה יותר. כששינינו את שניהם יחד, הדיוק ירד ב־3.65 נקודות אחוז ביחס לביקורת. כל רווחי הסמך של התרומות כוללים את האפס.</p>
+<small>מקורות מקומיים · <code>results/citation-study.json</code> · <code>results/language-impact.json</code></small></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function update(){
+ const gross=Math.round(el('gross').valueAsNumber*100),cost=Math.round(el('cost').valueAsNumber*100),pct=el('bps').valueAsNumber;
+ el('rate').textContent=pct+'%';
+ const valid=el('calc').checkValidity()&&Number.isFinite(gross+cost)&&cost<=gross;
+ const net=gross-cost,pool=Math.floor(net*pct/100),share=Math.floor(pool/2);
+ for(const [id,value] of Object.entries({creator:net-pool,direct:share,prior:share}))el(id).textContent=valid?usd(value):'—';
+ el('summary').textContent=valid?'רווח לחלוקה '+usd(net)+' · רזרבה '+usd(pool-2*share):'יש להזין סכומים תקינים. ההוצאות אינן יכולות לעלות על ההכנסה.';
+}
+el('calc').oninput=update;
+el('calc').onreset=()=>setTimeout(update,0);
+el('calc').onsubmit=e=>e.preventDefault();
+update();
+</script></html>

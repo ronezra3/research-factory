@@ -1,5 +1,4 @@
 from fractions import Fraction
-import pytest
 from royalties.citations import distribute
 
 
@@ -32,3 +31,36 @@ def test_negative_zero_and_fractional_utility():
     )
     assert out.balances() == {"red": 33, "blue": 66} and out.reserve == 1
     assert distribute(100, {"red": 0}, parents, owners, 3000).reserve == 100
+
+
+def test_end_to_end_lean_lineage_and_true_coalition_utility():
+    from citation_study import study
+
+    r = study()
+    assert r["evaluations"] == 32
+    assert r["lineage_table_lookups"] == 128
+    lineage = r["fixed_proof_availability"]
+    assert set(lineage) == {"commute", "shift", "first", "second"}
+    assert lineage["shift"]["shapley"] == lineage["second"]["shapley"]
+    assert r["credits"] == {"alice": 1500, "bob": 1500, "carol": 7000}
+    assert r["unit_impact"]["first"]["shapley"] < 0
+    assert r["unit_impact"]["second"]["shapley"] > 0
+    assert {row["distance"] for row in r["credits_detail"]} == {0, 1, 2}
+    assert r["profit"]["reserve"] == 0
+    assert all(row["source"] == "second" for row in r["credits_detail"])
+
+
+def test_authorization_binds_assessment_and_policy():
+    from dataclasses import replace
+    import pytest
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from confidential_worker.citations import Assessment
+    from royalties.profit import ProfitEvent
+
+    worker = Ed25519PrivateKey.generate()
+    report = Assessment("a" * 64, None, {"u": 1}, {"u": ()}, {"u": "owner"}, 3000)
+    sale = ProfitEvent("id", "USD", 120, 20, report.basis, 3000)
+    for wrong in (replace(sale, basis="b" * 64), replace(sale, bps=0)):
+        with pytest.raises(ValueError, match="assessment"):
+            report.authorize(wrong, worker)
+    assert report.authorize(sale, worker)[0].balances() == {"owner": 100}

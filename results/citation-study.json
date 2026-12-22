@@ -1,0 +1,121 @@
+{
+  "cost": 2000,
+  "credits": {
+    "alice": 1500,
+    "bob": 1500,
+    "carol": 7000
+  },
+  "credits_detail": [
+    {
+      "amount": 7000,
+      "citation": "second",
+      "distance": 0,
+      "recipient": "carol",
+      "source": "second"
+    },
+    {
+      "amount": 1500,
+      "citation": "commute",
+      "distance": 2,
+      "recipient": "alice",
+      "source": "second"
+    },
+    {
+      "amount": 1500,
+      "citation": "shift",
+      "distance": 1,
+      "recipient": "bob",
+      "source": "second"
+    }
+  ],
+  "currency": "USD cents",
+  "delta": 25.238564375,
+  "evaluations": 32,
+  "example_only": true,
+  "fixed_proof_availability": {
+    "commute": {
+      "exact_micro_mse": "74876969/96",
+      "leave_one_out": 25.238564375,
+      "shapley": 0.7799684270833334,
+      "standard_error": 1.0058049667434905
+    },
+    "first": {
+      "exact_micro_mse": "-202764977/32",
+      "leave_one_out": 3.8894425,
+      "shapley": -6.33640553125,
+      "standard_error": 0.4001572988484565
+    },
+    "second": {
+      "exact_micro_mse": "1478160071/96",
+      "leave_one_out": 54.473629,
+      "shapley": 15.397500739583334,
+      "standard_error": 1.1431181186784647
+    },
+    "shift": {
+      "exact_micro_mse": "1478160071/96",
+      "leave_one_out": 54.473629,
+      "shapley": 15.397500739583334,
+      "standard_error": 1.1431181186784647
+    }
+  },
+  "gross": 12000,
+  "interactions": {
+    "first + second": 33.124507125
+  },
+  "lineage_table_lookups": 128,
+  "metric": "reduction of mean squared error",
+  "profit": {
+    "creator": 7000,
+    "profit": 10000,
+    "reserve": 0,
+    "royalty": 3000
+  },
+  "unit_impact": {
+    "first": {
+      "alone": -29.235064625,
+      "exact_micro_mse": "-202764977/16",
+      "leave_one_out": 3.8894425,
+      "per_seed": [
+        -10.259664,
+        -16.353413,
+        -10.3410825,
+        -15.630784,
+        -12.780653,
+        -12.732366,
+        -11.348761,
+        -11.935765
+      ],
+      "shapley": -12.6728110625,
+      "standard_error": 0.800314597696913
+    },
+    "second": {
+      "alone": 21.349121875,
+      "exact_micro_mse": "606582007/16",
+      "leave_one_out": 54.473629,
+      "per_seed": [
+        28.96332,
+        58.42685,
+        29.3797465,
+        47.424154,
+        36.053614,
+        36.945687,
+        32.404854,
+        33.692778
+      ],
+      "shapley": 37.9113754375,
+      "standard_error": 3.5775495787265794
+    }
+  },
+  "verified_graph": {
+    "commute": [],
+    "first": [
+      "commute"
+    ],
+    "second": [
+      "shift"
+    ],
+    "shift": [
+      "commute"
+    ]
+  }
+}

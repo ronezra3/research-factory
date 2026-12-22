@@ -43,3 +43,9 @@ The primary endpoint is complete greedy proof match for 32 prompts per block wit
 ## Targeted adaptation diagnostic
 
 The v3 primary score was zero across all arms. As a post-hoc diagnostic, v4 replaces 16 of 48 balanced adaptation rows per block with middle-position examples for the same training numbers. Retain all eight original splits, verify the 128 additional targets in Lean, and require identical frozen reference digests and exact reproduction of each balanced control. Compare middle-position completion as the primary diagnostic and report changes in both familiar positions. This reuses an inspected test split and cannot confirm a general improvement. Run `python targeted_study.py` in the same CPU environment.
+
+## Position test results
+
+In [v3](../results/proof-lm-v3.json) every arm scored 0/256 on the unseen middle position. On familiar positions the balanced arm scored 25.00%, first-only 23.44% and last-only 20.90%. The paired advantage over their mean was 2.83 percentage points (95% interval −5.00 to 10.66).
+
+In [v4](../results/proof-lm-v4.json) targeted exposure produced 6/256 middle completions, a change of 2.34 points (−0.70 to 5.39). Familiar accuracy fell to 10.94%, a change of −14.06 points (−26.44 to −1.69). These results show a cost on familiar prompts and leave the gain on the target uncertain. The diagnostic reused the earlier test set.

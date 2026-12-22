@@ -51,3 +51,7 @@ Two independent test keys submit public arithmetic examples. The script creates 
 For the separate customer workflow, run `python -m pytest -q tests/test_market.py`. A test signing key supplies a synthetic payment confirmation. A training-only grant must reject download attempts and return only aggregate metrics. No money changes hands.
 
 [Hebrew experiment report](docs/language-report.he.html) · Download the HTML file and open it locally.
+
+## Trace knowledge and revenue
+
+Run `python citation_study.py` for a three-epoch Lean example with matched training, per-unit Data Shapley, historical proof dependencies and signed synthetic sale reconciliation. Run `python impact_report.py` for the language-model attribution replay. See the [method and limitations](docs/citations.md) and [interactive Hebrew report](docs/citations.he.html).

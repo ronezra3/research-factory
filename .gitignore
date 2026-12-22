@@ -22,3 +22,6 @@ __pycache__/
 !docs/language-report.he.html
 !results/proof-lm-v3.json
 !results/proof-lm-v4.json
+!results/citation-study.json
+!docs/citations.he.html
+!results/language-impact.json

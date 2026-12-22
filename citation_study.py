@@ -10,6 +10,7 @@ from attribution.impact import lineage_impact
 from confidential_worker.citations import assess
 from miner import submit
 from protocol import Package, Unit, Policy
+from royalties.citations import Beneficiaries
 from royalties.profit import ProfitBook, ProfitEvent
 from storage.disk import DiskVault
 from verifier.archive import Archive
@@ -57,7 +58,18 @@ def _run(path):
         Unit("controlB", "4 + 6 = 10", "rfl", "4 + 6 = 10"),
     ]
     hidden = generate(b"local" * 8, 3, 16)[1]
-    report = assess(archive, obj, p, controls, hidden)
+    registry = Key.generate()
+    snapshot = Beneficiaries(p.epoch, tuple((s, s) for s in ("alice", "bob", "carol")))
+    report = assess(
+        archive,
+        obj,
+        p,
+        controls,
+        hidden,
+        snapshot=snapshot,
+        signature=registry.sign(snapshot.message()),
+        authority=registry.public_key(),
+    )
     issuer, worker = Key.generate(), Key.generate()
     event = ProfitEvent(
         "synthetic-order", "USD", 12000, 2000, report.basis, p.royalty_bps

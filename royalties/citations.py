@@ -82,3 +82,34 @@ def distribute(budget, weights, parents, owners, bps=3000):
     if reserve < 0:
         raise ArithmeticError("budget exceeded")
     return Distribution(budget, bps, tuple(lines), reserve)
+
+
+@dataclass(frozen=True)
+class Beneficiaries:
+    """Local registry authority asserts the canonical payee for each known alias."""
+
+    epoch: int
+    links: tuple[tuple[str, str], ...]
+
+    def message(self):
+        from protocol import encode
+
+        return b"rf.beneficiaries.v1" + encode(self)
+
+    def resolve(self, epoch, owners, signature, authority):
+        authority.verify(signature, self.message())
+        index = dict(self.links)
+        if (
+            type(self.epoch) is not int
+            or self.epoch != epoch
+            or tuple(sorted(index.items())) != self.links
+            or not set(owners.values()) <= index.keys()
+            or any(
+                not isinstance(s, str) or not s.strip()
+                for pair in self.links
+                for s in pair
+            )
+            or any(index.get(v, v) != v for v in index.values())
+        ):
+            raise ValueError("invalid beneficiary snapshot")
+        return {uid: index[owner] for uid, owner in owners.items()}

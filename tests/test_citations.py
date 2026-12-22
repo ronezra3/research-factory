@@ -64,3 +64,35 @@ def test_authorization_binds_assessment_and_policy():
         with pytest.raises(ValueError, match="assessment"):
             report.authorize(wrong, worker)
     assert report.authorize(sale, worker)[0].balances() == {"owner": 100}
+
+
+def test_sale_requires_authenticated_epoch_links_when_grouping_aliases():
+    import pytest
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from royalties.citations import Beneficiaries
+
+    key = Ed25519PrivateKey.generate()
+    owners = {"new": "miner", "a": "retired", "b": "backup", "c": "second"}
+    links = Beneficiaries(
+        4,
+        (
+            ("backup", "retired"),
+            ("miner", "miner"),
+            ("retired", "retired"),
+            ("second", "miner"),
+        ),
+    )
+    signature = key.sign(links.message())
+
+    def resolve(epoch, pub):
+        return links.resolve(epoch, owners, signature, pub)
+
+    assigned = resolve(4, key.public_key())
+    assert distribute(
+        100, {"new": 1}, {"new": ("a", "b", "c"), "a": (), "b": (), "c": ()}, assigned
+    ).balances() == {"miner": 70, "retired": 30}
+    with pytest.raises(ValueError):
+        resolve(5, key.public_key())
+    with pytest.raises(InvalidSignature):
+        resolve(4, Ed25519PrivateKey.generate().public_key())

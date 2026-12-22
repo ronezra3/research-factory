@@ -40,7 +40,18 @@ class Assessment:
         return distribute(amount, self.weights, self.graph, self.owners, self.bps)
 
 
-def assess(archive, manifest, policy, controls, holdout, repeats=8):
+def assess(
+    archive,
+    manifest,
+    policy,
+    controls,
+    holdout,
+    repeats=8,
+    *,
+    snapshot,
+    signature,
+    authority,
+):
     data = decode(archive.vault.read(manifest))
     graph, owners = archive.graph()
     raw = list(data.units)
@@ -49,6 +60,7 @@ def assess(archive, manifest, policy, controls, holdout, repeats=8):
     if not set(ids) <= graph.keys() or any(owners[i] != data.miner for i in ids):
         raise ValueError("unregistered package")
     validate(data, policy, set(graph) - set(ids))
+    owners = snapshot.resolve(policy.epoch, owners, signature, authority)
     if (
         not holdout
         or len(controls) != len(raw)
@@ -80,7 +92,9 @@ def assess(archive, manifest, policy, controls, holdout, repeats=8):
     }
     # Bind the private input snapshot and exact measurements to the revenue authorization.
     record = {
-        "class": "rf.mse.v1",
+        "class": "rf.mse.v2",
+        "snapshot": sha256(snapshot.message()).hexdigest(),
+        "authority": authority.public_bytes_raw().hex(),
         "manifest": sha256(encode(manifest)).hexdigest(),
         "policy": sha256(policy.message()).hexdigest(),
         "owners": owners,

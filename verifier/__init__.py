@@ -15,6 +15,8 @@ VARIABLES = "abckmnxyz"
 ALLOWED = {
     *VARIABLES,
     "And.intro",
+    "Nat.dvd_mul_right",
+    "words",
     "Nat.add_le_add_right",
     "Nat.add_le_add_left",
     "Nat.le_refl",
@@ -105,6 +107,8 @@ def render(u):
     if len(parts) == 2:
         hypothesis = parts[0].strip()
         left, op, right = relation(hypothesis)
+        if op == "∣":
+            raise ValueError("divisibility premises unsupported")
         if hypothesis.replace(" ", "").replace("<=", "≤") == goal.replace(
             " ", ""
         ).replace("<=", "≤") or (
@@ -140,8 +144,8 @@ def render(u):
 
 
 def relation(statement):
-    side = r"[0-9abckmnxyz +*^()\-]+"
-    match = re.fullmatch(f"({side})(<=|≤|<|=)({side})", statement)
+    side = r"(?:[0-9abckmnxyz +*^()\-]|\bwords\b)+"
+    match = re.fullmatch(f"({side})(<=|≤|<|=|∣)({side})", statement)
     if not match:
         raise ValueError("unsupported statement")
     left, op, right = match.groups()

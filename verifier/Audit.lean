@@ -6,6 +6,8 @@ set_option autoImplicit false
 set_option maxHeartbeats 200000
 set_option warningAsError true
 
+def words (n : Nat) : Nat := 2 ^ n
+
 open Lean.Meta
 
 def instanceOfRF (target pattern : Expr) : MetaM Bool := withNewMCtxDepth do

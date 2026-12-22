@@ -72,6 +72,7 @@ class Result:
     canonical: str
     bonus: bool
     library_matches: tuple
+    instances: tuple = ()
     axioms: tuple = ()
 
 
@@ -243,7 +244,7 @@ def verify(units, seconds=30):
     output = run(source, seconds)
     records = [json.loads(s[3:]) for s in output.splitlines() if s.startswith("RF:")]
     results = {}
-    for u, (name, (constants, (statement, matches))) in zip(
+    for u, (name, (constants, (statement, (matches, instances)))) in zip(
         batch, records, strict=True
     ):
         if name != "RF." + u.name:
@@ -255,6 +256,7 @@ def verify(units, seconds=30):
             statement,
             deps == tuple(sorted(u.dependencies)),
             tuple(matches),
+            tuple(sorted(instances)),
         )
     return results
 

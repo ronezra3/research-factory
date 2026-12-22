@@ -6,6 +6,17 @@ set_option autoImplicit false
 set_option maxHeartbeats 200000
 set_option warningAsError true
 
+open Lean.Meta
+
+def instanceOfRF (target pattern : Expr) : MetaM Bool := withNewMCtxDepth do
+  forallTelescope target fun _ goal => do
+    let (args, _, body) ← forallMetaTelescope pattern
+    if args.isEmpty then return false
+    unless ← isDefEq body goal do return false
+    for arg in args do
+      if (← instantiateMVars arg).hasExprMVar then return false
+    return true
+
 -- Build only the requested slice of the library index, once per batch.
 def auditRF (names : Array Name) : MetaM Unit := do
   let env ← getEnv
@@ -24,4 +35,10 @@ def auditRF (names : Array Name) : MetaM Unit := do
     let cs := info.value.getUsedConstants.map toString
     let statement := toString (← PrettyPrinter.ppExpr info.type)
     let hits := index[info.type]?.getD #[]
-    IO.println ("RF:" ++ (toJson (toString nm, cs, statement, hits.qsort (· < ·))).compress)
+    let mut instances := #[]
+    for used in info.value.getUsedConstants do
+      if let some (.thmInfo candidate) := env.find? used then
+        if !(`RF).isPrefixOf used && candidate.type != info.type then
+          if ← instanceOfRF info.type candidate.type then
+            instances := instances.push used.toString
+    IO.println ("RF:" ++ (toJson (toString nm, cs, statement, hits.qsort (· < ·), instances)).compress)

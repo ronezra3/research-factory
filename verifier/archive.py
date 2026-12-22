@@ -112,6 +112,8 @@ class Archive:
                     if known[key] == alpha(u.proof)
                     else "alternate-proof candidate"
                 )
+            elif r.instances:
+                label = "library specialization"
             elif r.library_matches:
                 label = "library match"
             elif r.dependencies:
@@ -123,7 +125,7 @@ class Archive:
                 Entry(
                     u.name,
                     label,
-                    bool(r.library_matches),
+                    bool(r.library_matches or r.instances),
                     r.bonus,
                     r.dependencies,
                     package.miner,

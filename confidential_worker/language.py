@@ -96,7 +96,10 @@ def _evaluate(p, obj, vault, secret):
         sha256(seed).hexdigest(),
         trials[0]["reference"],
         sha256(json.dumps(VOCAB).encode()).hexdigest(),
-        sum(bool(proofs[u.name].library_matches) for u in units),
+        sum(
+            bool(proofs[u.name].library_matches or proofs[u.name].instances)
+            for u in units
+        ),
         trials[0]["arms"]["both"]["tokens"],
         control * 2,
         candidate * 2,

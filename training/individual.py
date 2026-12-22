@@ -16,6 +16,10 @@ def corpus(block):
     Random(301727).shuffle(old)
     numbers = sorted(old[640:])
     Random(521406).shuffle(numbers)
+    return make_block(numbers, block)
+
+
+def make_block(numbers, block):
     start = 8 + 68 * block
     part = numbers[start : start + 68]
 
@@ -43,6 +47,11 @@ def trial(data, block, architecture, warmup=200, steps=16):
     validate(data)
     if data != corpus(block):
         raise ValueError("unexpected protocol inputs")
+    return paired_fits(data, block, architecture, warmup, steps)
+
+
+def paired_fits(data, block, architecture, warmup, steps):
+    validate(data)
     torch.set_num_threads(1)
     torch.manual_seed(8500 + block)
     model = MODELS[architecture]()

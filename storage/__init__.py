@@ -31,14 +31,19 @@ class Vault:
         self._inventory = {}
 
     def put(self, uid, data):
-        if not uid or uid in self._inventory or uid in self.objects:
+        if not uid or uid in self._inventory:
             raise ValueError("immutable object")
         key, salt = token_bytes(32), token_bytes(32)
         blob = seal(AESGCM(key), salt + data, uid)
         manifest = Manifest(
             uid, sha256(salt + data).hexdigest(), sha256(blob).hexdigest()
         )
-        self.objects[uid] = blob
+        if hasattr(self.objects, "put_once"):
+            self.objects.put_once(uid, blob)
+        elif uid in self.objects:
+            raise ValueError("immutable object")
+        else:
+            self.objects[uid] = blob
         self._keys[uid] = seal(self._master, key, uid)
         self._inventory[uid] = manifest
         return manifest

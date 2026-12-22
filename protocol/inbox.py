@@ -11,6 +11,7 @@ from secrets import token_hex
 
 from protocol import Queue, decode, encode, validate
 from storage import Manifest
+from protocol.epoch import Cutoff, Member, fingerprint
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,7 @@ class Inbox:
     ):
         self.clock = clock
         self.path = path
+        self.authority = authority
         self.policy = Queue(policy, signature, authority).policy
         self.known = tuple(known)
         self.miners = MappingProxyType(dict(miners))
@@ -53,6 +55,8 @@ class Inbox:
             raise ValueError("one identity per key")
         with closing(sqlite3.connect(path)) as db, db:
             db.executescript("""
+            CREATE TABLE IF NOT EXISTS cutoffs(epoch INTEGER PRIMARY KEY, data BLOB, signature BLOB);
+            CREATE TABLE IF NOT EXISTS authorities(epoch INTEGER PRIMARY KEY, key BLOB);
             CREATE TABLE IF NOT EXISTS enrollments(epoch INTEGER PRIMARY KEY, digest BLOB);
             CREATE TABLE IF NOT EXISTS leases(job INTEGER PRIMARY KEY, token TEXT, expiry REAL, tries INTEGER);
             CREATE TABLE IF NOT EXISTS policies(epoch INTEGER PRIMARY KEY, digest BLOB);
@@ -60,6 +64,14 @@ class Inbox:
             CREATE TABLE IF NOT EXISTS seen(epoch INTEGER, uid TEXT, UNIQUE(epoch,uid));
             CREATE TABLE IF NOT EXISTS attempts(epoch INTEGER, miner TEXT, minute INTEGER, n INTEGER, PRIMARY KEY(epoch,miner));
             """)
+            public = authority.public_bytes_raw()
+            db.execute(
+                "INSERT OR IGNORE INTO authorities VALUES (?,?)", (policy.epoch, public)
+            )
+            if db.execute(
+                "SELECT key FROM authorities WHERE epoch=?", (policy.epoch,)
+            ).fetchone() != (public,):
+                raise ValueError("conflicting policy authority")
             snapshot = sorted(
                 (name, k.public_bytes_raw().hex()) for name, k in self.miners.items()
             )
@@ -103,6 +115,8 @@ class Inbox:
                 raise ValueError("rate limited")
             db.commit()
             db.execute("BEGIN IMMEDIATE")
+            if db.execute("SELECT 1 FROM cutoffs WHERE epoch=?", (p.epoch,)).fetchone():
+                raise ValueError("epoch closed")
             if db.execute(
                 "SELECT 1 FROM jobs WHERE epoch=? AND miner=?", args
             ).fetchone():
@@ -187,3 +201,34 @@ class Inbox:
         lease = self.claim()
         self.complete(lease)
         return lease.manifest
+
+    def close(self, signer):
+        if signer.public_key().public_bytes_raw() != self.authority.public_bytes_raw():
+            raise ValueError("wrong closing authority")
+        epoch = self.policy.epoch
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            members = tuple(
+                Member(name, fingerprint(Manifest(**json.loads(raw))))
+                for name, raw in db.execute(
+                    "SELECT miner,manifest FROM jobs WHERE epoch=? ORDER BY miner",
+                    (epoch,),
+                )
+            )
+            roster = db.execute(
+                "SELECT digest FROM enrollments WHERE epoch=?", (epoch,)
+            ).fetchone()[0]
+            cutoff = Cutoff(
+                epoch, sha256(self.policy.message()).hexdigest(), roster.hex(), members
+            )
+            sig = signer.sign(cutoff.message())
+            cutoff.verify(sig, self.authority, self.policy)
+            db.execute(
+                "INSERT OR IGNORE INTO cutoffs VALUES (?,?,?)",
+                (epoch, encode(cutoff), sig),
+            )
+            if db.execute(
+                "SELECT data,signature FROM cutoffs WHERE epoch=?", (epoch,)
+            ).fetchone() != (encode(cutoff), sig):
+                raise ValueError("cutoff changed")
+            return cutoff, sig

@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 import sqlite3
 import time
+from secrets import token_hex
 
 from protocol import Queue, decode, encode, validate
 from storage import Manifest
@@ -32,8 +33,18 @@ def sign(policy, manifest, miner, key):
     return Submission(manifest, miner, key.sign(message(policy, manifest, miner)))
 
 
+@dataclass(frozen=True)
+class Lease:
+    row: int
+    token: str
+    manifest: Manifest
+
+
 class Inbox:
-    def __init__(self, path, policy, signature, authority, miners, known=()):
+    def __init__(
+        self, path, policy, signature, authority, miners, known=(), *, clock=time.time
+    ):
+        self.clock = clock
         self.path = path
         self.policy = Queue(policy, signature, authority).policy
         self.known = tuple(known)
@@ -43,6 +54,7 @@ class Inbox:
         with closing(sqlite3.connect(path)) as db, db:
             db.executescript("""
             CREATE TABLE IF NOT EXISTS enrollments(epoch INTEGER PRIMARY KEY, digest BLOB);
+            CREATE TABLE IF NOT EXISTS leases(job INTEGER PRIMARY KEY, token TEXT, expiry REAL, tries INTEGER);
             CREATE TABLE IF NOT EXISTS policies(epoch INTEGER PRIMARY KEY, digest BLOB);
             CREATE TABLE IF NOT EXISTS jobs(epoch INTEGER, miner TEXT, manifest BLOB, pending INTEGER, UNIQUE(epoch,miner));
             CREATE TABLE IF NOT EXISTS seen(epoch INTEGER, uid TEXT, UNIQUE(epoch,uid));
@@ -80,7 +92,7 @@ class Inbox:
             db.execute(
                 """INSERT INTO attempts VALUES (?,?,?,1)
             ON CONFLICT(epoch,miner) DO UPDATE SET n=CASE WHEN minute=excluded.minute THEN n+1 ELSE 1 END,minute=excluded.minute""",
-                (*args, int(time.time() // 60)),
+                (*args, int(self.clock() // 60)),
             )
             if (
                 db.execute(
@@ -120,14 +132,58 @@ class Inbox:
             except sqlite3.IntegrityError as e:
                 raise ValueError("duplicate") from e
 
-    def take(self):
+    def claim(self):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            db.execute(
+                "UPDATE jobs SET pending=-1 WHERE epoch=? AND pending=1 AND rowid IN (SELECT job FROM leases WHERE expiry<=? AND tries>=3)",
+                (self.policy.epoch, self.clock()),
+            )
             row = db.execute(
-                "SELECT rowid,manifest FROM jobs WHERE epoch=? AND pending=1 ORDER BY rowid LIMIT 1",
-                (self.policy.epoch,),
+                "SELECT rowid,manifest FROM jobs WHERE epoch=? AND pending=1 AND rowid NOT IN (SELECT job FROM leases WHERE expiry>?) ORDER BY rowid LIMIT 1",
+                (self.policy.epoch, self.clock()),
             ).fetchone()
             if not row:
                 raise IndexError("empty")
-            db.execute("UPDATE jobs SET pending=0 WHERE rowid=?", (row[0],))
-            return Manifest(**json.loads(row[1]))
+            token = token_hex(24)
+            db.execute(
+                """INSERT INTO leases VALUES(?,?,?,1)
+                ON CONFLICT(job) DO UPDATE SET token=excluded.token, expiry=excluded.expiry, tries=tries+1""",
+                (row[0], token, self.clock() + 4 * self.policy.seconds + 60),
+            )
+            return Lease(row[0], token, Manifest(**json.loads(row[1])))
+
+    def complete(self, lease, *, failed=False):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            changed = db.execute(
+                """UPDATE jobs SET pending=? WHERE rowid=? AND epoch=? AND pending=1 AND manifest=?
+            AND rowid IN (SELECT job FROM leases WHERE token=? AND expiry>?)""",
+                (
+                    -1 if failed else 0,
+                    lease.row,
+                    self.policy.epoch,
+                    encode(lease.manifest),
+                    lease.token,
+                    self.clock(),
+                ),
+            )
+            if changed.rowcount != 1:
+                raise ValueError("expired or stale lease")
+            db.execute("DELETE FROM leases WHERE job=?", (lease.row,))
+
+    def stats(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            counts = db.execute(
+                """SELECT CASE WHEN pending=0 THEN 'done' WHEN pending=-1 THEN 'failed'
+            WHEN expiry>? THEN 'leased' WHEN tries>=3 THEN 'failed' ELSE 'pending' END AS state,count(*)
+            FROM jobs LEFT JOIN leases ON leases.job=jobs.rowid WHERE epoch=? GROUP BY state""",
+                (self.clock(), self.policy.epoch),
+            ).fetchall()
+            return dict.fromkeys(("pending", "leased", "done", "failed"), 0) | dict(
+                counts
+            )
+
+    def take(self):
+        lease = self.claim()
+        self.complete(lease)
+        return lease.manifest

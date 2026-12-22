@@ -22,10 +22,26 @@ class PrivateResult:
 
 
 def run(inbox, vault, worker, controls, secret, registry=None):
-    policy = inbox.policy
-    manifest = inbox.take()
+    lease = inbox.claim()
+    target = registry if registry is not None else Registry()
+    staged = Registry()
+    staged.units = target.units
+    staged.statements = set(target.statements)
+    try:
+        result = _evaluate(
+            inbox.policy, lease.manifest, vault, worker, controls, secret, staged
+        )
+    except ValueError:
+        inbox.complete(lease, failed=True)
+        raise
+    inbox.complete(lease)
+    target.units = staged.units
+    target.statements = staged.statements
+    return result
+
+
+def _evaluate(policy, manifest, vault, worker, controls, secret, registry):
     package = decode(vault.read(manifest))
-    registry = registry if registry is not None else Registry()
     units = validate(package, policy, [u.name for u in registry.units])
     comparisons = tuple(
         compare(u, registry.units + units[:j], registry.corpus)
@@ -33,10 +49,7 @@ def run(inbox, vault, worker, controls, secret, registry=None):
     )
     holdout = generate(secret, policy.epoch, min(policy.benchmark_steps, 8))[1]
     verify(list(controls) + holdout, policy.seconds)
-    staged = Registry()
-    staged.units = registry.units
-    staged.statements = set(registry.statements)
-    results = staged.accept(units, policy.seconds)
+    results = registry.accept(units, policy.seconds)
     report = experiment(units, controls, holdout, policy.training_steps, 8)
     receipt = Receipt(
         sha256(policy.message()).hexdigest(),
@@ -57,8 +70,6 @@ def run(inbox, vault, worker, controls, secret, registry=None):
         for u in units
     )
     signatures = tuple(attest(policy, r, worker) for r in entries)
-    registry.units = staged.units
-    registry.statements = staged.statements
     return PrivateResult(
         receipt,
         worker.sign(receipt.message()),

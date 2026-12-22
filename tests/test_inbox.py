@@ -53,3 +53,35 @@ def test_enrollment_pinned_across_restarts(tmp_path):
     init({"alice": k})
     with pytest.raises(ValueError, match="conflicting"):
         init({"alice": Ed25519PrivateKey.generate().public_key()})
+
+
+def test_lease_survives_restart_and_fences_stale_worker(tmp_path):
+    clock = [100]
+    k = Ed25519PrivateKey.generate()
+
+    def connect():
+        return Inbox(
+            tmp_path / "recover",
+            p,
+            p.sign(key),
+            key.public_key(),
+            {"alice": k.public_key()},
+            clock=lambda: clock[0],
+        )
+
+    v = Vault({})
+    obj = submit(v, pkg)
+    q = connect()
+    q.admit(sign(p, obj, "alice", k), v)
+    lease = q.claim()
+    with pytest.raises(IndexError):
+        connect().claim()
+    clock[0] += 1000
+    replacement = connect().claim()
+    assert replacement.manifest == obj and replacement.token != lease.token
+    with pytest.raises(ValueError):
+        q.complete(lease)
+    connect().complete(replacement)
+    assert q.stats() == {"pending": 0, "leased": 0, "done": 1, "failed": 0}
+    with pytest.raises(IndexError):
+        q.claim()

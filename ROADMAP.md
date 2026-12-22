@@ -1,19 +1,15 @@
 # Delivery gates
 
-| Phase | Exit evidence still required |
-|---|---|
-| 1 Protocol | Persistent replay protection across concurrent workers, signed identity binding, calibrated budgets |
-| 2 Verification | Isolated hostile-input trials, larger Mathlib corpus, semantic and literature comparison |
-| 3 Utility | Freeze model and tokenizer, match control compute, rotate verified hidden holdouts, estimate uncertainty and compare permutation estimates to exact Shapley |
-| 4 Confidentiality | Attest CPU and GPU measurements, deny stale key requests, demonstrate key rotation and log redaction |
-| 5 Release | Freeze signed inventory, enforce 90-day default embargo and threshold approvals, test replay and partial publication failures |
-| 6 Testnet | Review Affine SN120 history and current code, pin Bittensor SDK, replay signed results and test Sybil incentives before deployment |
-| 7 Commercial | Enforce licensed access, settle inactive authors, audit monitoring and irreversible public releases |
+The local macOS suite passed 42 tests, including a signed submission through Lean and paired training. The original [27-test hosted baseline](https://github.com/ronezra3/research-factory/actions/runs/50945248799) predates these changes. Check [Actions](https://github.com/ronezra3/research-factory/actions) for remote status.
 
-Phases 3–7 are proposed. See SPEC.md for full requirements.
+| Phase | Local evidence | Required before deployment |
+|---|---|---|
+| 1 Protocol | Signed policies and miner envelopes, concurrent SQLite replay tests, key rotation, conditional S3 request | Distributed recovery, registered identity snapshot, external KMS, real object-store trials and calibrated budgets |
+| 2 Verification | Restricted Lean kernel checks, direct proof references, imported types and polynomial comparison | Disposable worker VM, larger proof grammar, alternate proof review, persistent global IDs, semantic and literature corpus |
+| 3 Utility | Two-parameter model, matched training, rotating arithmetic splits, six attribution approaches | Frozen language model and tokenizer, diverse hidden tasks, independent replication, contamination audit and power analysis |
+| 4 Confidentiality | Challenge-bound signed verdict contract, replay rejection, aggregate receipts | Attested CPU and GPU, independently certified key broker, hardware measurement allowlist and log audit |
+| 5 Release | Signed freeze, default 90-day embargo, threshold signatures, complete local bundle and salt checks | Complete accepted inventory from independent ledger, durable approval and rollback protection, atomic publication target |
+| 6 Testnet | [Affine review](docs/affine.md), SDK 11.3.16 offline commitment and weight intents | Designated testnet subnet and registered wallets, finality handling, Sybil trials and independently replayed validator decisions |
+| 7 Commercial | Signed download license, customer challenge, local royalty accrual | Purchase and entitlement service, confidential training API, payment reconciliation and production monitoring |
 
-## Local baseline
-
-Phase 1 has an executable single-process simulator. Phase 2 verifies a restricted Lean fragment and compares proof dependencies and imported theorem types. Both phases remain open for the gates above. The local macOS run passed 27 tests and a two-unit demo. The [first hosted macOS run](https://github.com/ronezra3/research-factory/actions/runs/50945248799) passed the suite and demo on commit 4d713ea.
-
-[Task breakdown and acceptance criteria](docs/issues.md)
+All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. The pilot withholds novelty automatically. Never substitute a manually invented score for a measured result.

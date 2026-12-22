@@ -8,4 +8,10 @@ Residual risks include timing and size leakage, hidden benchmark inference, roll
 
 ## Current isolation limits
 
-The macOS subprocess has CPU and wall-clock limits, a Lean heartbeat budget and a sandbox profile that permits file reads and Mach lookups. It does not enforce a hard memory cap. Linux adds an address space limit and bubblewrap, with the host mounted read-only. Neither environment is suitable for hostile code or private data. Use a dedicated disposable VM with minimal read mounts, bounded output, audited resource quotas and external key authorization before opening admission. The simulated vault combines encrypt and decrypt capabilities in one process. Its in-memory revocation cannot erase prior copies.
+The macOS subprocess has CPU and wall-clock limits, a Lean heartbeat budget and a sandbox profile that restricts content reads to system, toolchain and Lake paths but permits metadata reads and Mach lookups. It does not enforce a hard memory cap. Linux adds an address space limit and bubblewrap, with selected runtime and library directories mounted read-only. Neither environment is suitable for hostile code or private data. Use a dedicated disposable VM with minimal read mounts, bounded output, audited resource quotas and external key authorization before opening admission. The simulated vault combines encrypt and decrypt capabilities in one process. Its in-memory revocation cannot erase prior copies.
+
+## External dependencies
+
+The local broker consumes a signed verdict from an assumed trusted verifier. It does not validate vendor hardware certificates or establish a protected channel. Nonce consumption and grant revocation live in process memory. Disk key rotation cannot erase old backups. S3 conditional upload was exercised against the SDK stub only. The object adapter alone does not persist the in-memory vault's key map.
+
+Release approval assumes a trusted operator, a reliable clock, a complete upstream inventory and a single running coordinator. A signed hash chain allows detection of edits to an exported bundle but cannot prevent rollback across processes. The release method returns a local bundle. It has no external publication target. The downloadable license mode cannot prevent redistribution by the recipient.

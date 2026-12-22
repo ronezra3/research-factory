@@ -25,6 +25,11 @@ The demo submits two public equalities. Expect two verified units, two matching 
 
 * **Implemented locally** — signed policies, bounded queue, encrypted in-memory objects, dependency ordering, integer royalty allocation and aggregate verification receipts.
 * **Experimental** — Lean 4.19 with Mathlib.Data.Nat.Basic accepts equalities over natural numerals and optionally one variable n. Proofs are restricted term applications from the allowlist in verifier. The checker requires zero axioms, compares direct proof constants to declared references and flags some trivial statements. The local registry rechecks its full history. It blocks repeated canonical statements, including alternative proofs. A library match is a review flag. Absence of a match cannot establish novelty.
-* **Proposed** — network identity, broad novelty review, model utility, historical settlement, hardware isolation, licensing, threshold release and a live Bittensor subnet.
+* **CPU research pilot** — [the integration test](tests/test_pilot.py) signs a miner submission, reopens an encrypted SQLite vault, checks the theorem, trains paired control and candidate models, then verifies an aggregate receipt. Unreviewed novelty blocks payments.
+* **Separate local components** — conditional S3 storage, offline SDK intents, challenge-bound licenses, an accrual ledger, a threshold-controlled release rehearsal and independent plaintext verification.
 
-See [protocol details](docs/protocol.md) for exact assumptions. Empty packages reserve future module boundaries.
+## Reproduce the measurement experiment
+
+Run `python study.py` with the environment above. Each split requires 32 small model fits. A positive number means lower mean squared error than the matched control. The model learns two coefficients for addition. Results say nothing about language-model reasoning, scientific originality or commercial pricing. Each execution uses a new secret for the synthetic splits. Pass a fixed private seed to `study(secret, epoch)` to reproduce an experiment locally.
+
+Read [protocol details](docs/protocol.md) and [the SN120 review](docs/affine.md). See [remaining deployment requirements](ROADMAP.md) before using any external service.

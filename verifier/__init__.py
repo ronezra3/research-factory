@@ -14,6 +14,7 @@ HEADER = Path(__file__).with_name("Audit.lean")
 VARIABLES = "abckmnxyz"
 ALLOWED = {
     *VARIABLES,
+    "And.intro",
     "Nat.add_le_add_right",
     "Nat.add_le_add_left",
     "Nat.le_refl",
@@ -93,7 +94,13 @@ def render(u):
     if len(parts) > 2:
         raise ValueError("single hypothesis only")
     goal = parts[-1].strip()
-    relation(goal)
+    clauses = goal.split("∧")
+    if len(clauses) > 2 or (
+        len(clauses) == 2 and (len(parts) != 1 or u.proof.startswith("induct "))
+    ):
+        raise ValueError("unsupported conjunction")
+    for clause in clauses:
+        relation(clause.strip())
     premise = ""
     if len(parts) == 2:
         hypothesis = parts[0].strip()

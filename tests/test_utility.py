@@ -31,3 +31,16 @@ def test_matched_compute_and_contamination():
     assert len(r.costs) == 16
     with pytest.raises(ValueError, match="contamination"):
         experiment([a, b], controls, [a], 12, 4)
+
+
+def test_hierarchical_and_first_order_screening():
+    from attribution import hierarchical, gradient_scores, influence_scores
+
+    scores = hierarchical(
+        {"lab": ["a", "b"], "other": ["c"]},
+        lambda s: 8 * ({"a", "b"} <= s) - 3 * ("c" in s),
+    )
+    assert scores == {"a": 4, "b": 4, "c": -3}
+    gradients = {"a": (2, 1), "b": (-1, 0)}
+    assert gradient_scores(gradients, (2, 0)) == {"a": 4, "b": -2}
+    assert influence_scores(gradients, (2, 0), (2, 4)) == {"a": 2, "b": -1}

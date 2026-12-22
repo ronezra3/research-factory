@@ -12,11 +12,15 @@ PLAYERS = ("add_forward", "add_reverse", "mul_forward", "mul_reverse")
 def corpus(block):
     if block not in range(16):
         raise ValueError("block")
+    return make_block(shuffle(), block)
+
+
+def shuffle():
     old = list(range(1000, 10000))
     Random(301727).shuffle(old)
     numbers = sorted(old[640:])
     Random(521406).shuffle(numbers)
-    return make_block(numbers, block)
+    return numbers
 
 
 def make_block(numbers, block):

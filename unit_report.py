@@ -8,11 +8,12 @@ from attribution.impact import measure
 from training.individual import PLAYERS, MODELS, corpus
 
 
-def summarize(rows):
-    if len(rows) != 32 or len({t["reference"] for t in rows}) != 32:
+def summarize(rows, models=MODELS):
+    count = 16 * len(models)
+    if len(rows) != count or len({t["reference"] for t in rows}) != count:
         raise ValueError("missing or repeated blocks")
     out = {}
-    for model in MODELS:
+    for model in models:
         trials = sorted(
             (t for t in rows if t["architecture"] == model), key=lambda t: t["block"]
         )

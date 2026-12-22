@@ -31,3 +31,15 @@ def test_replay_saved_fits_and_detect_corrupted_budget():
     data["trials"][0]["arms"][3]["tokens"] -= 1
     with pytest.raises(ValueError, match="unmatched"):
         report(data["trials"])
+
+
+def test_rotating_controls_retain_candidates_but_share_no_other_numbers():
+    from replication import fresh
+
+    seen = {r.number for i in range(16) for rows in corpus(i).values() for r in rows}
+    for i in range(16):
+        d = fresh(i)
+        assert d.pop("candidates") == corpus(0)["candidates"]
+        ids = {r.number for rows in d.values() for r in rows}
+        assert len(ids) == 72 and not ids & seen
+        seen.update(ids)

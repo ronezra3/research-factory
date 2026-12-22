@@ -37,3 +37,6 @@ __pycache__/
 !results/free.json
 !results/free-terms.jsonl
 !docs/free.he.html
+!results/tactics.jsonl
+!results/tactics.json
+!docs/tactics.he.html

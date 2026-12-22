@@ -28,3 +28,40 @@ def test_replay_refuses_duplicate_or_missing_shards():
 
     with pytest.raises(ValueError, match="incomplete"):
         unpack([])
+
+
+def test_replay_archived_decisions_and_validate_seed_commitment():
+    import json
+    from hashlib import sha256
+    from pathlib import Path
+    from frontier.tactic_report import summarize, unpack
+    import pytest
+
+    root = Path(__file__).resolve().parents[1]
+    records = [
+        json.loads(line)
+        for line in (root / "results/tactics.jsonl").read_text().splitlines()
+    ]
+    report = json.loads((root / "results/tactics.json").read_text())
+    assert (
+        sha256(report["seed"].encode()).hexdigest()
+        in (root / "docs/tactics.md").read_text()
+    )
+    assert (
+        summarize(records, {k: v["mask"] for k, v in report["arms"].items()}) == report
+    )
+    with pytest.raises(ValueError):
+        unpack(records[:-1] + records[:1])
+    assert not report["settlement"]["rewards"]["payouts"]
+
+
+def test_permutation_distribution_against_full_enumeration():
+    from itertools import product
+    from frontier.inference import contrast
+
+    after = "1111100011000000" + "0000" * 44
+    before = "0000000000001110" + "0000" * 44
+    outcomes = [
+        4 * c[0] + c[1] + 2 * c[2] + 3 * c[3] for c in product((-1, 1), repeat=4)
+    ]
+    assert contrast(after, before)["p"] == sum(abs(t) >= 4 for t in outcomes) / 16

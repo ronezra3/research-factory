@@ -4,6 +4,12 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Research Frontier 3 · Lean tactics
+
+[Paired study and replay](docs/tactics.md) · [Hebrew proof explorer](docs/tactics.he.html) · [Machine-readable results](results/tactics.json)
+
+Qwen generated 2,496 tactic scripts across 192 questions and 13 contexts. Lean accepted 92 solutions with research demonstrations and five with repeated examples. Four of eight conditional removal effects passed Holm correction. No context solved a conjunction. This synthetic evaluation grants no rewards.
+
 ## Free Lean proofs
 
 [Generation protocol and results](docs/free.md) · [Interactive Hebrew proof comparison](docs/free.he.html) · [Net rewards](royalties/net.py)

@@ -34,3 +34,6 @@ __pycache__/
 !results/frontier-repeat.json
 !results/frontier-sensitivity.json
 !docs/frontier.he.html
+!results/free.json
+!results/free-terms.jsonl
+!docs/free.he.html

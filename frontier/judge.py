@@ -4,6 +4,25 @@ from dataclasses import replace
 from verifier import HEADER, render, run, verify
 
 
+def audited(batch):
+    # Lean can install a declaration while also issuing an error. The
+    # preliminary screen cannot authorize a proof. Isolate failed declarations.
+    try:
+        checks = verify(batch, 120)
+    except ValueError as error:
+        if str(error) != "Lean rejected proof":
+            raise
+        if len(batch) == 1:
+            return set()
+        mid = len(batch) // 2
+        return audited(batch[:mid]) | audited(batch[mid:])
+    if set(checks) != {u.name for u in batch} or any(
+        c.dependencies for c in checks.values()
+    ):
+        raise RuntimeError("audit mismatch")
+    return set(checks)
+
+
 def accepted(pairs):
     candidates = {}
     for i, (unit, text) in enumerate(pairs):
@@ -36,7 +55,5 @@ run_cmd Lean.Elab.Command.liftTermElabM do
             raise RuntimeError("screen incomplete")
         passed = {s.removeprefix("PASS RF.") for s in lines if s.startswith("PASS RF.")}
         if passed:
-            checks = verify([u for k, u in candidates.items() if k in passed], 120)
-            if set(checks) != passed or any(c.dependencies for c in checks.values()):
-                raise RuntimeError("audit mismatch")
+            passed = audited([u for k, u in candidates.items() if k in passed])
     return [f"trial{i}" in passed for i in range(len(pairs))]

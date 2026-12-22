@@ -4,6 +4,12 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Free Lean proofs
+
+[Generation protocol and results](docs/free.md) · [Interactive Hebrew proof comparison](docs/free.he.html) · [Net rewards](royalties/net.py)
+
+Qwen2.5-Coder-0.5B generated complete single-line proof terms for 24 new statements per context. Lean accepted six with composite examples, two with repetitive examples and eight with diverse elementary examples. Confidence and novelty gates withheld all rewards. This free-generation study supersedes the answer menu for new comparisons.
+
 ## Research Frontier
 
 [Local two-miner contest](docs/frontier.md) · [Interactive Hebrew report](docs/frontier.he.html) · [Primary results](results/frontier.json) · [Sensitivity results](results/frontier-sensitivity.json)

@@ -63,9 +63,11 @@ def schedule(units, seed):
             raise ValueError("unsupported example")
         chosen.append(n)
     pool = sorted(
-        set(range(1000, 10000)) - set(chosen),
+        range(1000, 10000),
         key=lambda x: hmac.digest(seed, str(x).encode(), "sha256"),
     )
+    if set(chosen).intersection(pool[:140]):
+        raise ValueError("overlap with fixed evaluation schedule")
     return [x for pair in zip(chosen, pool[:4], strict=True) for x in pair] + pool[4:]
 
 

@@ -42,3 +42,16 @@ def test_miner_to_validator_keeps_private_attribution_and_rejects_tampering(tmp_
             policy,
             obj,
         )
+
+
+def test_miner_cannot_move_a_hidden_example_out_of_the_evaluation_set():
+    from confidential_worker.individual import schedule
+
+    rows = corpus(0)["candidates"]
+    rows[0] = replace(rows[0], number=6823)
+    units = tuple(
+        Unit(f"unit{i}", r.statement, r.proof, r.statement + " := " + r.proof)
+        for i, r in enumerate(rows)
+    )
+    with pytest.raises(ValueError, match="overlap"):
+        schedule(units, b"z" * 32)

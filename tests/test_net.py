@@ -60,3 +60,46 @@ def test_sparse_or_negative_effect_and_mismatched_benchmark_never_pay():
     sig = key.sign(message(p, [a, b], parents, owners, 100))
     with pytest.raises(ValueError, match="unmatched"):
         evaluate_net(p, [a, b], sig, key.public_key(), 100, parents, owners)
+
+
+def test_large_contest_requires_holm_significance_and_separate_signature():
+    from royalties.net import (
+        PackageRun,
+        Removal,
+        evaluate_tactics,
+        tactic_message,
+        message,
+    )
+
+    policy = replace(p, benchmark_steps=192)
+    owners = {f"u{i}": str(i // 4) for i in range(8)}
+    parents = {u: () for u in owners}
+    zero = "0000" * 48
+    full = "1000" * 48
+
+    def package(start):
+        return PackageRun(
+            zero,
+            full,
+            tuple(
+                Removal(
+                    f"u{i}",
+                    zero if i == 0 else "0000" * 7 + "1000" * 41,
+                    True,
+                    True,
+                    True,
+                )
+                for i in range(start, start + 4)
+            ),
+        )
+
+    runs = [package(0), package(4)]
+
+    def evaluate(s):
+        return evaluate_tactics(policy, runs, s, key.public_key(), 100, parents, owners)
+
+    with pytest.raises(InvalidSignature):
+        evaluate(key.sign(message(policy, runs, parents, owners, 100)))
+    out = evaluate(key.sign(tactic_message(policy, runs, parents, owners, 100)))
+    assert out.rewards.payouts == {"0": 100}
+    assert out.units["u1"].lower_micro > 0 and "u1" not in out.rewards.weights

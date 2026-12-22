@@ -77,12 +77,43 @@ def summarize(records, masks):
     for name, u in units.items():
         u.update(holm=adjusted[name], significant=adjusted[name] <= 0.05)
     return dict(
+        settlement=settle(masks),
         protocol="rf.tactics.v1",
         seed=records[0]["seed"],
         device=records[0]["device"],
         arms=scores,
         units=units,
         comparison=contrast(masks["research"], masks["volume"]),
+    )
+
+
+def settle(masks):
+    from royalties.net import PackageRun, Removal, tactic_message, evaluate_tactics
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from protocol import Policy
+    from dataclasses import asdict
+
+    policy = Policy(3, benchmark_steps=192)
+    key = Ed25519PrivateKey.generate()
+    runs = []
+    owners = {}
+    examples = demos()
+    for name in ("research", "volume"):
+        group = []
+        for i in arms()[name]:
+            uid = examples[i].uid
+            owners[uid] = name
+            group.append(Removal(uid, masks[f"without{i}"], True, False, True))
+        runs.append(PackageRun(masks["base"], masks[name], tuple(group)))
+    graph = {u: () for u in owners}
+    sig = key.sign(tactic_message(policy, runs, graph, owners, 10000))
+    evaluation = evaluate_tactics(
+        policy, runs, sig, key.public_key(), 10000, graph, owners
+    )
+    return dict(
+        eligibility="novelty unreviewed",
+        rewards=asdict(evaluation.rewards),
+        lower_micro={k: v.lower_micro for k, v in evaluation.units.items()},
     )
 
 

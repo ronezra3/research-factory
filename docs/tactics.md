@@ -1,0 +1,9 @@
+# Research Frontier 3 · registered design
+
+Freeze Qwen2.5-Coder-0.5B at the local checkpoint used for Frontier 2. Keep the 12 submitted statements. Express their proofs as tactic demonstrations. Use the same 13 contexts and order, including two common formatting examples. Give only the declaration through the by keyword. Greedily generate one line of tactics with a 32-token cap and no repair. Unknown tactics count as failures. Check submitted and reference proofs in the isolated Lean environment.
+
+Draw 192 distinct unused three-digit literals relative to Frontier 2. Use 48 paired blocks, four goals each (commutation, distribution, powers, order). Cycle through four strata with 12 blocks each. Lift the core relation through an outer addition, substitute a composite expression then lift, combine the core with a second proposition, or lift twice. Vary the outer operands and contexts. Share all questions across arms. Do not stop on significance, add prompts or select a best seed. One fixed model and demonstration order limit inference to this task distribution.
+
+Primary family of eight tests compares each full miner package against the same ordered package with one unit removed. Within each block compute gains minus losses. Perform two-sided exact paired sign-flip tests of the block totals under sign exchangeability, using the eight-test Holm correction at 0.05. Report absolute counts, percentage points, descriptive paired t intervals across blocks (47 df) and nonzero block counts. At least nine nonzero equal-sized blocks in one direction are needed to pass the strictest Holm threshold. There is no guaranteed power for rare effects. Treat strata, package comparisons and quality-control arms as descriptive. Keep novelty review and no live payments. Any public test set is retired after use.
+
+Seed SHA-256 commitment `881b4720f196d4b61eb8ebffbdba5010db48831cafd0115a9738a8f9c2945ee7`.

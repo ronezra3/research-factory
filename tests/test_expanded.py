@@ -35,3 +35,33 @@ def test_transitive_propext_rejected():
 def test_reject_unsupported_input(s):
     with pytest.raises(ValueError):
         verify([Unit("bad", s, "rfl", "bad")])
+
+
+def test_induction_and_bounded_hypothesis():
+    batch = [
+        Unit("ind", "0 + n = n", "induct n | rfl | congrArg Nat.succ ih", "induction"),
+        Unit(
+            "mono",
+            "a <= b -> a + c <= b + c",
+            "Nat.add_le_add_right h c",
+            "monotonicity",
+        ),
+        Unit(
+            "ref",
+            "x <= y -> x + 2 <= y + 2",
+            "RF.mono x y 2 h",
+            "application",
+            ("mono",),
+        ),
+    ]
+    result = verify(batch)
+    assert "Nat.rec" in result["ind"].constants
+    assert result["ref"].bonus and result["ref"].dependencies == ("mono",)
+
+
+@pytest.mark.parametrize(
+    "statement", ["2 < 1 -> n = n + 1", "x < x -> x = 1", "a <= b -> a <= b"]
+)
+def test_obvious_vacuity(statement):
+    with pytest.raises(ValueError, match="vacuous"):
+        verify([Unit("bad", statement, "h", "not useful")])

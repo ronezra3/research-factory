@@ -1,4 +1,4 @@
-"""Restricted natural-number equalities, checked by a pinned Lean subprocess."""
+"""Restricted natural-number propositions, checked by a pinned Lean subprocess."""
 
 import json
 import re
@@ -14,6 +14,11 @@ HEADER = Path(__file__).with_name("Audit.lean")
 VARIABLES = "abckmnxyz"
 ALLOWED = {
     *VARIABLES,
+    "Nat.add_le_add_right",
+    "Nat.add_le_add_left",
+    "Nat.le_refl",
+    "ih",
+    "h",
     "Nat.mul_add",
     "Nat.add_mul",
     "Nat.pow_two",
@@ -81,21 +86,70 @@ def render(u):
                 raise ValueError("term budget")
         if depth:
             raise ValueError("unbalanced parentheses")
-    side = r"[0-9abckmnxyz +*^()\-]+"
-    match = re.fullmatch(f"({side})(<=|≤|<|=)({side})", u.statement)
-    if not match or "--" in u.statement or "--" in u.proof:
-        raise ValueError("unsupported statement")
-    if not re.fullmatch(r"[A-Za-z0-9_. +*()^=>-]+", u.proof):
-        raise ValueError("unsupported proof")
-    for t in u.proof.replace("(", " ( ").replace(")", " ) ").split():
-        if t not in ALLOWED and not re.fullmatch(r"RF\.[a-z][A-Za-z0-9_]*|[0-9]+", t):
-            raise ValueError("unsupported term")
-    left, relation, right = match.groups()
-    if left.replace(" ", "") == right.replace(" ", ""):
-        raise ValueError("vacuous identity")
+    if "--" in u.statement or "--" in u.proof:
+        raise ValueError("unsupported input")
+    parts = re.split(r"->|→", u.statement)
+    if len(parts) > 2:
+        raise ValueError("single hypothesis only")
+    goal = parts[-1].strip()
+    relation(goal)
+    premise = ""
+    if len(parts) == 2:
+        hypothesis = parts[0].strip()
+        left, op, right = relation(hypothesis)
+        if hypothesis.replace(" ", "").replace("<=", "≤") == goal.replace(
+            " ", ""
+        ).replace("<=", "≤") or (
+            left.isdecimal()
+            and right.isdecimal()
+            and not {
+                "=": int(left) == int(right),
+                "<": int(left) < int(right),
+                "≤": int(left) <= int(right),
+            }[op]
+        ):
+            raise ValueError("vacuous implication")
+        premise = f"(h : {hypothesis})"
     variables = " ".join(v for v in VARIABLES if v in u.statement)
     binder = f"({variables} : Nat)" if variables else ""
-    return f"theorem RF.{u.name} {binder} : ({u.statement}) := ({u.proof})\n"
+    if u.proof.startswith("induct "):
+        if premise or "k" in variables:
+            raise ValueError("induction binder collision")
+        fields = u.proof.split("|")
+        if len(fields) != 3 or fields[0].strip() not in {
+            f"induct {v}" for v in variables.split()
+        }:
+            raise ValueError("induction syntax")
+        v = fields[0].strip()[-1]
+        base, step = map(term, fields[1:])
+        index = "k" if "k" in step.replace("(", " ").replace(")", " ").split() else "_k"
+        proof = f"Nat.rec (motive := fun {v} => {goal}) ({base}) (fun {index} ih => {step}) {v}"
+    else:
+        proof = term(u.proof)
+    return f"theorem RF.{u.name} {binder} {premise} : ({goal}) := ({proof})\n"
+
+
+def relation(statement):
+    side = r"[0-9abckmnxyz +*^()\-]+"
+    match = re.fullmatch(f"({side})(<=|≤|<|=)({side})", statement)
+    if not match:
+        raise ValueError("unsupported statement")
+    left, op, right = match.groups()
+    left, right = left.replace(" ", ""), right.replace(" ", "")
+    if left == right:
+        raise ValueError("vacuous identity")
+    return left, op.replace("<=", "≤"), right
+
+
+def term(proof):
+    if proof.count("(") != proof.count(")"):
+        raise ValueError("unbalanced term")
+    if not re.fullmatch(r"[A-Za-z0-9_. +*()^=>-]+", proof):
+        raise ValueError("unsupported proof")
+    for t in proof.replace("(", " ( ").replace(")", " ) ").split():
+        if t not in ALLOWED and not re.fullmatch(r"RF\.[a-z][A-Za-z0-9_]*|[0-9]+", t):
+            raise ValueError("unsupported term")
+    return proof
 
 
 def run(source, seconds):

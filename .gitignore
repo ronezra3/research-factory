@@ -31,3 +31,6 @@ __pycache__/
 
 !results/frontier-predictions.json
 !results/frontier.json
+!results/frontier-repeat.json
+!results/frontier-sensitivity.json
+!docs/frontier.he.html

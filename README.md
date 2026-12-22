@@ -4,6 +4,12 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Research Frontier
+
+[Local two-miner contest](docs/frontier.md) · [Interactive Hebrew report](docs/frontier.he.html) · [Primary results](results/frontier.json) · [Sensitivity results](results/frontier-sensitivity.json)
+
+On 192 fresh goals with balanced answer positions, Qwen2.5-Coder-0.5B averaged 60.375 correct rule selections after composite examples versus 48 with repetitive examples. A third, diverse elementary control scored 70.3125. These are constrained rule choices for Lean-verified proofs.
+
 ## Individual knowledge impact
 
 Read the [four-example study](docs/unit-study.md) and download the [interactive Hebrew report](docs/unit-impact.he.html). Two Transformer runs changed exact completion by +0.29 and +0.83 percentage points. Every individual accuracy interval includes zero. A separate [signed private simulation](tests/test_individual_worker.py) verifies submitted examples and keeps per-unit attribution inside the worker.

@@ -46,3 +46,33 @@ def test_rotating_lemma_menu_preserves_reference_and_fresh_numbers():
         for shift in range(4):
             example = rotate(r, shift)
             assert "ABCD"[example.label] + ": " + RULES[r.label] in example.prompt()
+
+
+def test_missing_menu_or_duplicate_view_blocks_conclusion():
+    import pytest
+    from frontier.rotation import aggregate
+
+    with pytest.raises(ValueError, match="views"):
+        aggregate("old", {"seed": "new", "results": [{"shift": 0, "init": 173}] * 16})
+
+
+def test_published_contest_replays_and_rejects_incomplete_predictions():
+    import json
+    import pytest
+    from pathlib import Path
+    from frontier.report import summarize
+
+    root = Path(__file__).parents[1] / "results"
+    data = json.loads((root / "frontier-predictions.json").read_text())
+    assert summarize(data) == json.loads((root / "frontier.json").read_text())
+    data["predictions"].pop()
+    with pytest.raises(ValueError):
+        summarize(data)
+
+
+def test_public_miner_proofs_and_downstream_graph():
+    from frontier.tasks import generate, certify
+
+    flags = certify(generate(19))
+    assert len(flags) == 12
+    assert all(flags[4:])

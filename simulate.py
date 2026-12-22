@@ -14,6 +14,8 @@ from confidential_worker.pilot import run
 from miner import submit
 from verifier import Registry
 from validator import check
+from validator.epoch import replay as recompute, quorum, endorse
+from protocol.epoch import Verdict, fingerprint
 from royalties.rewards import evaluate, Ledger
 
 
@@ -55,6 +57,10 @@ def _epoch(path):
         if str(e) != "quota":
             raise
         replay = True
+    boundary = inbox.close(authority)
+    validators = [Ed25519PrivateKey.generate() for _ in range(3)]
+    registration = {name: i for i, name in enumerate(sorted(roster))}
+    records = []
     entries = []
     signatures = []
     authors = {}
@@ -73,6 +79,17 @@ def _epoch(path):
         receipts += 1
         verified += result.receipt.verified
         fits += result.fits
+        (evidence,) = result.entries
+        verdict = Verdict(
+            fingerprint(boundary[0]),
+            fingerprint(obj),
+            evidence.verified,
+            evidence.novel,
+            evidence.marginal,
+            evidence.error,
+            evidence.graph,
+        )
+        records.append((verdict, worker.sign(verdict.message())))
         entries.extend(result.entries)
         signatures.extend(result.signatures)
         authors.update({e.uid: name for e in result.entries})
@@ -85,10 +102,28 @@ def _epoch(path):
         {uid: () for uid in authors},
         authors,
     )
+    votes = []
+    for i, validator in enumerate(validators):
+        decision = recompute(
+            p,
+            boundary,
+            authority.public_key(),
+            worker.public_key(),
+            records[i:] + records[:i],
+            registration,
+        )
+        votes.append(endorse(decision, validator))
+    quorum(decision, votes, [k.public_key() for k in validators], 2)
+    expected = {registration[authors[u]]: w for u, w in rewards.weights.items()}
+    if dict((uid, w) for uid, w in decision.allocations if w) != expected:
+        raise ValueError("validator and private ledger disagree")
     ledger = Ledger(path / "ledger")
     ledger.post(p.epoch, rewards)
     return dict(
         labs=len(miners),
+        validator_votes=len(votes),
+        admitted=len(boundary[0].members),
+        accepted_objects=len(decision.accepted),
         commitment_intents=len(intents),
         verified_receipts=receipts,
         verified_units=verified,

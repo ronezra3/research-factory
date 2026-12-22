@@ -49,3 +49,5 @@ python simulate.py
 Two independent test keys submit public arithmetic examples. The script creates temporary private databases, constructs offline Bittensor commitments, retries a submission, reopens the queue, checks proofs, fits the models and verifies worker receipts. Expect two verified units and 32 fits. The unreviewed novelty flag keeps credits at zero. The temporary databases are removed when the command exits. No wallet or cloud account is required.
 
 For the separate customer workflow, run `python -m pytest -q tests/test_market.py`. A test signing key supplies a synthetic payment confirmation. A training-only grant must reject download attempts and return only aggregate metrics. No money changes hands.
+
+[Hebrew experiment report](docs/language-report.he.html) · Download the HTML file and open it locally.

@@ -33,3 +33,16 @@ def test_frontier_counts_new_solutions_separately_from_regressions():
     result = contrast(after, base)
     assert (result["new"], result["lost"], result["net"]) == (32, 16, 16)
     assert result["pp"] == 25
+
+
+def test_rotating_lemma_menu_preserves_reference_and_fresh_numbers():
+    from frontier.rotation import fresh, rotate
+    from frontier.tasks import generate, RULES
+
+    old = generate("one")
+    rows = fresh("one", "two")
+    assert not {r.number for r in old} & {r.number for r in rows}
+    for r in rows:
+        for shift in range(4):
+            example = rotate(r, shift)
+            assert "ABCD"[example.label] + ": " + RULES[r.label] in example.prompt()

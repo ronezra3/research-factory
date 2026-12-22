@@ -4,12 +4,12 @@ import math
 import torch
 
 
-def adapt(x, logits, labels, mask):
+def adapt(x, logits, labels, mask, seed=173):
     if len(labels) != 8 or not 0 <= mask < 256:
         raise ValueError("expected eight slots")
     active = torch.tensor([(mask >> j) & 1 for j in range(8)])
     a = (
-        torch.randn(x.size(1), 2, generator=torch.Generator().manual_seed(173))
+        torch.randn(x.size(1), 2, generator=torch.Generator().manual_seed(seed))
         / math.sqrt(x.size(1))
     ).requires_grad_()
     b = torch.zeros(2, 4, requires_grad=True)

@@ -7,3 +7,9 @@ Freeze the submitted proofs before drawing the benchmark seed. Generate 16 disjo
 The model sees only the goal and the same four-rule menu. It ranks one rule. A deterministic renderer supplies argument instantiation and structural scaffolding. The successful action must recover the exact reference rule and the corresponding complete reference proof must pass Lean. No free-form theorem discovery is claimed. Use a rank-2 LoRA update restricted to four vocabulary output rows, 16 full-batch Adam steps at 0.01 with seed 173, normalized final hidden features (unit RMS), zero initial up projection. All coalitions use the same eight slots, masked for absent units. Compare the untouched model, either submission, both and the diverse simple control. Evaluate all 256 subsets of the main eight examples to calculate exact Shapley. Use paired block t intervals (15 df) for the primary difference in solve rate and descriptive per-unit effects. Blocks vary goals, not training seeds or miners. Do not award tokens. Check overlap and library specializations, never infer world novelty.
 
 Evaluation seed commitment (SHA-256 over hex text) `c6aa668c113f44b3736f852f36e5cb70c5f35f93be4a0073ef569fc1205f0fd9`.
+
+## Planned sensitivity check after the first run
+
+The untouched model scored only on the fourth rule. Repeat on 192 disjoint literals, cycling through all four menu rotations for each goal and submission. For each menu train with seeds 173, 274, 375 and 476. Reuse frozen model features within each rotation. Score the same five arms as before. Average the 16 paired views of each question before comparing blocks, never count them as independent goals. Report per-menu differences and sensitivity to initialization. No new miner examples. This diagnostic was chosen after inspecting the first experiment.
+
+Second seed commitment `af9438c1894f0fd24500aef55105ee4ec6ad1c39dfa82697026fbcf4ab23ec4a`.

@@ -41,3 +41,31 @@ def test_embargo_approval_replay_and_all_or_nothing():
     assert len(bundle["packages"]) == 2 and c.state == "PUBLISHED"
     with pytest.raises(ValueError):
         c.publish(v)
+
+
+def test_independent_bundle_verification():
+    from release import verify_bundle
+
+    keys = [Ed25519PrivateKey.generate() for _ in range(3)]
+    now = [10]
+    signers = [k.public_key() for k in keys[1:]]
+    c = Cohort("research", keys[0], signers, 2, lambda: now[0])
+    v = Vault({})
+    c.add(submit(v, pkg))
+    c.close()
+    c.freeze()
+    now[0] += 90 * 86400
+    msg = c.propose()
+    for k in keys[1:]:
+        c.approve(k.sign(msg))
+    bundle = c.publish(v)
+    args = (keys[0].public_key(), signers, 2, "research", now[0])
+    assert verify_bundle(bundle, *args)
+    for change in (
+        {"packages": ()},
+        {"salts": (b"0" * 32,)},
+        {"approvals": {}},
+        {"audit": ()},
+    ):
+        with pytest.raises(ValueError):
+            verify_bundle(bundle | change, *args)

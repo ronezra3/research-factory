@@ -115,12 +115,62 @@ class Cohort:
             if name not in self.inventory.signers:
                 raise ValueError("unknown signer")
             self.keys[name].verify(sig, payload)
-        packages = tuple(decode(vault.read(m)) for m in self.inventory.objects)
+        opened = tuple(vault.open_for_release(m) for m in self.inventory.objects)
+        packages = tuple(decode(raw) for _, raw in opened)
+        salts = tuple(salt for salt, _ in opened)
         self.transition("PUBLISHED")
         return dict(
             manifest=self.inventory,
             signature=self.signature,
             approvals=dict(self.signatures),
             packages=packages,
+            salts=salts,
+            seal=self.authority.sign(
+                b"rf.public.v1" + self.signature + self.audit[-1][0]
+            ),
             audit=tuple(self.audit),
         )
+
+
+def verify_bundle(bundle, authority, signers, threshold, cohort, now):
+    manifest = bundle["manifest"]
+    data = encode(manifest)
+    signed = bundle["signature"]
+    authority.verify(signed, b"rf.freeze.v1" + data)
+    trusted = {k.public_bytes_raw().hex(): k for k in signers}
+    if (
+        manifest.cohort != cohort
+        or now < manifest.expires
+        or threshold < 2
+        or manifest.threshold != threshold
+        or manifest.signers != tuple(sorted(trusted))
+        or len(bundle["approvals"]) < threshold
+        or not manifest.objects
+    ):
+        raise ValueError("release policy")
+    for name, sig in bundle["approvals"].items():
+        if name not in trusted:
+            raise ValueError("unknown signer")
+        trusted[name].verify(sig, b"rf.approval.v1" + sha256(data + signed).digest())
+    for obj, salt, package in zip(
+        manifest.objects, bundle["salts"], bundle["packages"], strict=True
+    ):
+        if (
+            len(salt) != 32
+            or sha256(salt + encode(package)).hexdigest() != obj.commitment
+        ):
+            raise ValueError("wrong plaintext")
+    previous = b""
+    states = (
+        "OPEN CLOSED FROZEN EMBARGOED RELEASE_READY MANUAL_APPROVAL PUBLISHED".split()
+    )
+    for state, (digest, event, sig) in zip(states, bundle["audit"], strict=True):
+        if (
+            not event.startswith(f"{cohort}/{state}/".encode())
+            or sha256(previous + event).digest() != digest
+        ):
+            raise ValueError("invalid audit")
+        authority.verify(sig, b"rf.audit.v1" + digest)
+        previous = digest
+    authority.verify(bundle["seal"], b"rf.public.v1" + signed + previous)
+    return True

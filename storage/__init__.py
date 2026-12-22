@@ -49,6 +49,9 @@ class Vault:
         return manifest
 
     def read(self, manifest):
+        return self.open_for_release(manifest)[1]
+
+    def open_for_release(self, manifest):
         uid = manifest.uid
         blob = self.objects[uid]
         if (
@@ -60,7 +63,7 @@ class Vault:
         payload = unseal(AESGCM(key), blob, uid)
         if sha256(payload).hexdigest() != manifest.commitment:
             raise ValueError("commitment mismatch")
-        return payload[32:]
+        return payload[:32], payload[32:]
 
     def rotate(self):
         new = AESGCM(token_bytes(32))

@@ -47,6 +47,9 @@ class DiskVault:
         return m
 
     def read(self, m):
+        return self.open_for_release(m)[1]
+
+    def open_for_release(self, m):
         with closing(sqlite3.connect(self.path)) as db:
             row = db.execute(
                 "SELECT wrapped,blob FROM objects WHERE uid=?", (m.uid,)
@@ -59,7 +62,7 @@ class DiskVault:
         raw = unseal(AESGCM(unseal(self.key, wrapped, m.uid)), blob, m.uid)
         if sha256(raw).hexdigest() != m.commitment:
             raise ValueError("commitment mismatch")
-        return raw[32:]
+        return raw[:32], raw[32:]
 
     def revoke(self, uid):
         with closing(sqlite3.connect(self.path)) as db, db:

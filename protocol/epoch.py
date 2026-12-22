@@ -34,3 +34,17 @@ class Cutoff:
             or len({m.object_hash for m in self.members}) != len(self.members)
         ):
             raise ValueError("invalid cutoff")
+
+
+@dataclass(frozen=True)
+class Verdict:
+    cutoff_hash: str
+    object_hash: str
+    verified: bool
+    novel: bool
+    score: int
+    error: int
+    graph: bool
+
+    def message(self):
+        return b"rf.verdict.epoch.v1" + encode(self)

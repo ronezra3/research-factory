@@ -51,3 +51,54 @@ def test_close_blocks_late_admission_and_binds_every_object(tmp_path):
         connect().admit(items[2], vault)
     assert connect().close(key) == (cutoff, sig)
     assert q.take() == items[0].manifest
+
+
+def test_replay_requires_exact_coverage_and_independent_agreement(tmp_path):
+    from protocol.epoch import Verdict, fingerprint
+    from validator.epoch import replay, endorse, quorum
+    from fractions import Fraction
+
+    connect, items, _ = prepare(tmp_path / "q")
+    boundary = connect().close(key)
+    worker = Key.generate()
+    validators = [Key.generate() for _ in range(3)]
+    keys = [k.public_key() for k in validators]
+
+    def signed(i, score):
+        v = Verdict(
+            fingerprint(boundary[0]),
+            fingerprint(items[i].manifest),
+            True,
+            True,
+            score,
+            1,
+            True,
+        )
+        return v, worker.sign(v.message())
+
+    records = [signed(0, 5), signed(1, 11)]
+
+    def run(rows):
+        return replay(
+            p,
+            boundary,
+            key.public_key(),
+            worker.public_key(),
+            rows,
+            {"alice": 4, "bob": 8},
+        )
+
+    expected = run(records)
+    assert expected == run(records[::-1])
+    assert expected.shares() == {4: Fraction(1, 4), 8: Fraction(3, 4)}
+    for bad in (records[:1], [records[0]] * 2, records + [signed(2, 5)]):
+        with pytest.raises(ValueError):
+            run(bad)
+    with pytest.raises(InvalidSignature):
+        run([(replace(records[0][0], score=999), records[0][1]), records[1]])
+    votes = [endorse(expected, k) for k in validators]
+    assert quorum(expected, votes[:2], keys, 2)
+    with pytest.raises(ValueError):
+        quorum(expected, [votes[0], votes[0]], keys, 2)
+    with pytest.raises(InvalidSignature):
+        quorum(run([signed(0, 6), records[1]]), votes, keys, 2)

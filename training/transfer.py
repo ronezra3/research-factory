@@ -106,7 +106,23 @@ def measure(model, rows):
     }
 
 
-def evaluate_block(data, block, warmup=200, steps=80):
+def adaptation(data, label):
+    selected = []
+    for j, row in enumerate(data["train"][::2]):
+        i = j // 2
+        pos = {
+            "first": 0,
+            "last": 2,
+            "balanced": 2 * (i % 2),
+            "targeted": 1 if i % 3 == 1 else 2 * (i % 2),
+        }[label]
+        selected.append(Example(row.number, pos, row.flip))
+    return selected
+
+
+def evaluate_block(
+    data, block, warmup=200, steps=80, labels=("first", "last", "balanced")
+):
     validate(data)
     torch.set_num_threads(1)
     torch.manual_seed(6100 + block)
@@ -117,13 +133,9 @@ def evaluate_block(data, block, warmup=200, steps=80):
         b"".join(v.numpy().tobytes() for v in frozen.values())
     ).hexdigest()
     arms = {}
-    for label, position in (("first", 0), ("last", 2), ("balanced", None)):
+    for label in labels:
         model.load_state_dict(frozen)
-        selected = [
-            r
-            for i, r in enumerate(data["train"])
-            if r.position == (position if position is not None else 2 * ((i // 4) % 2))
-        ]
+        selected = adaptation(data, label)
         tokens = train(model, selected, steps, 7100 + block)
         arms[label] = {
             "tokens": tokens,

@@ -20,3 +20,4 @@ __pycache__/
 !results/proof-lm-v1.json
 !results/proof-lm-v2.json
 !docs/language-report.he.html
+!results/proof-lm-v3.json

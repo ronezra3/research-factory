@@ -25,3 +25,4 @@ __pycache__/
 !results/citation-study.json
 !docs/citations.he.html
 !results/language-impact.json
+!results/proof-lm-v5.json

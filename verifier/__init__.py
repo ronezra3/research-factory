@@ -42,6 +42,16 @@ class Result:
 
 
 def render(u):
+    for field in (u.statement, u.proof):
+        if len(field) > 4096 or re.search(r"[0-9]{65}", field):
+            raise ValueError("term budget")
+        depth = 0
+        for c in field:
+            depth += (c == "(") - (c == ")")
+            if not 0 <= depth <= 64:
+                raise ValueError("term budget")
+        if depth:
+            raise ValueError("unbalanced parentheses")
     if not re.fullmatch(r"[0-9n +*()]+=[0-9n +*()]+", u.statement):
         raise ValueError("unsupported statement")
     if not re.fullmatch(r"[A-Za-z0-9_. +*()]+", u.proof):
@@ -70,23 +80,51 @@ def run(source, seconds):
     args = [lean, "-j1", "--stdin"]
     if sys.platform == "darwin":
         profile = """(version 1)(deny default)
-        (allow process-exec sysctl-read mach-lookup file-read* file-map-executable)
+        (allow sysctl-read mach-lookup file-read-metadata)
+        (allow process-exec file-map-executable)
+        (allow file-read* file-map-executable
+          (subpath (param "TOOLCHAIN")) (subpath (param "LAKE"))
+          (subpath "/usr") (subpath "/System") (subpath "/dev") (subpath "/private/etc") (subpath "/Library")
+          (subpath "/private/preboot") (subpath "/private/var/db/dyld") (literal "/") (literal "/dev/null"))
         (allow file-write* (literal "/dev/null"))"""
-        args = ["/usr/bin/sandbox-exec", "-p", profile, *args]
+        args = [
+            "/usr/bin/sandbox-exec",
+            "-D",
+            f"LEAN={Path(lean).resolve()}",
+            "-D",
+            f"TOOLCHAIN={Path(lean).resolve().parents[1]}",
+            "-D",
+            f"LAKE={ROOT / '.lake'}",
+            "-p",
+            profile,
+            *args,
+        ]
     elif sys.platform == "linux":
         args = [
             "/usr/bin/bwrap",
             "--die-with-parent",
             "--unshare-all",
             "--ro-bind",
-            "/",
-            "/",
+            "/usr",
+            "/usr",
+            "--ro-bind-try",
+            "/lib",
+            "/lib",
+            "--ro-bind-try",
+            "/lib64",
+            "/lib64",
+            "--ro-bind",
+            str(ROOT / ".lake"),
+            str(ROOT / ".lake"),
+            "--ro-bind",
+            str(Path(lean).resolve().parents[1]),
+            str(Path(lean).resolve().parents[1]),
+            "--chdir",
+            str(ROOT),
             "--dev",
             "/dev",
             "--proc",
             "/proc",
-            "--tmpfs",
-            "/tmp",
             *args,
         ]
     else:
@@ -108,7 +146,7 @@ def run(source, seconds):
         timeout=seconds,
     )
     if proc.returncode:
-        if proc.stderr:
+        if proc.stderr or proc.returncode < 0:
             raise RuntimeError("Lean execution failed")
         raise ValueError("Lean rejected proof")
     return proc.stdout

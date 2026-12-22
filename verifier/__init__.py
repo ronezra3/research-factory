@@ -1,6 +1,7 @@
 """Restricted natural-number propositions, checked by a pinned Lean subprocess."""
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -172,8 +173,32 @@ def run(source, seconds):
             ["lake", "env", *args], cwd=ROOT, text=True, timeout=15
         ).strip()
 
-    lean = lake("which", "lean")
-    env = {"LEAN_PATH": lake("printenv", "LEAN_PATH")}
+    lean = os.environ.get("RF_LEAN_BINARY")
+    if lean:
+        binary = Path(lean)
+        if not binary.is_absolute() or binary.name != "lean":
+            raise ValueError("expected a trusted absolute Lean binary path")
+        version = (ROOT / "lean-toolchain").read_text().strip().split(":v")[-1]
+        if f"version {version}," not in subprocess.check_output(
+            [lean, "--version"], text=True, timeout=15
+        ):
+            raise ValueError("unexpected Lean version")
+        manifest = json.loads((ROOT / "lake-manifest.json").read_text())
+        libs = [
+            ROOT
+            / ".lake"
+            / "packages"
+            / dep["name"]
+            / ".lake"
+            / "build"
+            / "lib"
+            / "lean"
+            for dep in reversed(manifest["packages"])
+        ]
+        env = {"LEAN_PATH": os.pathsep.join(str(d) for d in libs if d.is_dir())}
+    else:
+        lean = lake("which", "lean")
+        env = {"LEAN_PATH": lake("printenv", "LEAN_PATH")}
     args = [lean, "-j1", "--stdin"]
     if sys.platform == "darwin":
         profile = """(version 1)(deny default)

@@ -1,0 +1,41 @@
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+import pytest
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from protocol.inbox import Inbox, sign
+from tests.test_protocol import pkg, p, key
+from storage import Vault
+from miner import submit
+
+
+def test_signed_admission_is_atomic_and_durable(tmp_path):
+    path = tmp_path / "inbox"
+    vault = Vault({})
+    miner = Ed25519PrivateKey.generate()
+    manifest = submit(vault, pkg)
+
+    def open_queue():
+        return Inbox(
+            path, p, p.sign(key), key.public_key(), {"alice": miner.public_key()}
+        )
+
+    signed = sign(p, manifest, "alice", miner)
+    q = open_queue()
+    with pytest.raises(InvalidSignature):
+        q.admit(replace(signed, manifest=replace(manifest, uid="x")), vault)
+
+    def race(_):
+        try:
+            open_queue().admit(signed, vault)
+            return 1
+        except ValueError:
+            return 0
+
+    with ThreadPoolExecutor(4) as pool:
+        assert sum(pool.map(race, range(8))) == 1
+    assert open_queue().take() == manifest
+    with pytest.raises(ValueError):
+        q.admit(signed, vault)
+    with pytest.raises(IndexError):
+        q.take()

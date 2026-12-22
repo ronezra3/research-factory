@@ -4,6 +4,12 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Local language experiments
+
+[Study design and measured results](docs/language-study.md) · [First experiment](results/proof-lm-v1.json) · [Independent follow-up](results/proof-lm-v2.json)
+
+Run `python language_study.py` to compare GRU and Transformer proof completion from scratch. Run `python confirmation.py` to test balanced argument order on new three-digit inputs. Both use synthetic, kernel-verified references and require no online inference, wallet or GPU. Results measure completion of two templates. No novelty or reward follows from those scores.
+
 ## Run locally
 
 Tested with Python 3.13 and the pinned Lean toolchain on Apple Silicon. Install Python and elan, then run these commands from the repository root. Lake fetches the pinned Mathlib dependencies. Only the required subset of compiled modules is downloaded.
@@ -24,7 +30,7 @@ The demo submits two public equalities. Expect two verified units, two matching 
 ## Scope
 
 * **Implemented locally** — signed policies, bounded queue, encrypted in-memory objects, dependency ordering, integer royalty allocation and aggregate verification receipts.
-* **Experimental** — Lean 4.19 with Mathlib.Data.Nat.Basic accepts equalities over natural numerals and optionally one variable n. Proofs are restricted term applications from the allowlist in verifier. The checker requires zero axioms, compares direct proof constants to declared references and flags some trivial statements. The local registry rechecks its full history. It blocks repeated canonical statements, including alternative proofs. A library match is a review flag. Absence of a match cannot establish novelty.
+* **Experimental** — Lean 4.19 with Mathlib.Data.Nat.Basic accepts natural-number equalities, inequalities, one hypothesis and explicit induction. See [accepted Lean forms](docs/lean.md). Proofs are restricted term applications from the allowlist in verifier. The checker requires zero axioms, compares direct proof constants to declared references and flags some trivial statements. The local registry rechecks its full history. It blocks repeated canonical statements, including alternative proofs. A library match is a review flag. Absence of a match cannot establish novelty.
 * **CPU research pilot** — [the integration test](tests/test_pilot.py) signs a miner submission, reopens an encrypted SQLite vault, checks the theorem, trains paired control and candidate models, then verifies an aggregate receipt. Unreviewed novelty blocks payments.
 * **Separate local components** — conditional S3 storage, offline SDK intents, challenge-bound licenses, an accrual ledger, a threshold-controlled release rehearsal and independent plaintext verification.
 

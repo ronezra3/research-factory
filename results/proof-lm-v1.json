@@ -1,0 +1,995 @@
+{
+  "protocol": "rf.proof-lm.v1",
+  "torch": "2.11.0",
+  "split_seed": 61027,
+  "tokenizer_hash": "62e9f43b3276e60c4c67b3ac4eb19316f48753eb51bc52678afd4896b4b9857e",
+  "lean_verified": 360,
+  "models": {
+    "gru": {
+      "trials": [
+        {
+          "seed": 0,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 2,
+              "proof_nll": 1.6122658252716064,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "add": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 0,
+              "proof_nll": 1.3651365041732788,
+              "head_correct": 117,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "mul": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.3630132675170898,
+              "head_correct": 114,
+              "tokens": 19200,
+              "dev": 2
+            },
+            "both": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 0,
+              "proof_nll": 1.434920072555542,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            }
+          },
+          "shapley": {
+            "add": 0.5,
+            "mul": -0.5
+          }
+        },
+        {
+          "seed": 1,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 2,
+              "proof_nll": 1.5639129877090454,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "add": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 1,
+              "proof_nll": 1.3529982566833496,
+              "head_correct": 94,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "mul": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.2598729133605957,
+              "head_correct": 109,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "both": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 0,
+              "proof_nll": 1.4236963987350464,
+              "head_correct": 119,
+              "tokens": 19200,
+              "dev": 1
+            }
+          },
+          "shapley": {
+            "add": 0.0,
+            "mul": -1.0
+          }
+        },
+        {
+          "seed": 2,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 3,
+              "proof_nll": 1.630000352859497,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "add": {
+              "correct": 5,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 3,
+              "proof_nll": 1.380211353302002,
+              "head_correct": 107,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "mul": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 1,
+              "proof_nll": 1.3956925868988037,
+              "head_correct": 111,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "both": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 0,
+              "proof_nll": 1.5399991273880005,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            }
+          },
+          "shapley": {
+            "add": 1.5,
+            "mul": -2.5
+          }
+        },
+        {
+          "seed": 3,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.6709541082382202,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "add": {
+              "correct": 4,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 3,
+              "proof_nll": 1.3366501331329346,
+              "head_correct": 108,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "mul": {
+              "correct": 4,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 2,
+              "proof_nll": 1.2856663465499878,
+              "head_correct": 111,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "both": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 1,
+              "proof_nll": 1.47287118434906,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            }
+          },
+          "shapley": {
+            "add": 0.5,
+            "mul": 0.5
+          }
+        },
+        {
+          "seed": 4,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.5108119249343872,
+              "head_correct": 118,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "add": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.3297523260116577,
+              "head_correct": 105,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "mul": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 2,
+              "proof_nll": 1.2914761304855347,
+              "head_correct": 110,
+              "tokens": 19200,
+              "dev": 2
+            },
+            "both": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 0,
+              "proof_nll": 1.4247277975082397,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 3
+            }
+          },
+          "shapley": {
+            "add": -0.5,
+            "mul": 1.5
+          }
+        },
+        {
+          "seed": 5,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 1,
+              "proof_nll": 1.693170189857483,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "add": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 3,
+              "proof_nll": 1.3913037776947021,
+              "head_correct": 116,
+              "tokens": 19200,
+              "dev": 3
+            },
+            "mul": {
+              "correct": 1,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 0,
+              "proof_nll": 1.420721173286438,
+              "head_correct": 105,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "both": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 3,
+              "reverse": 0,
+              "proof_nll": 1.478244423866272,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            }
+          },
+          "shapley": {
+            "add": 2.0,
+            "mul": 0.0
+          }
+        },
+        {
+          "seed": 6,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.6639244556427002,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "add": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 1,
+              "proof_nll": 1.3701869249343872,
+              "head_correct": 118,
+              "tokens": 19200,
+              "dev": 1
+            },
+            "mul": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 2,
+              "proof_nll": 1.3965154886245728,
+              "head_correct": 107,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "both": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.5178173780441284,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 2
+            }
+          },
+          "shapley": {
+            "add": 0.0,
+            "mul": 0.0
+          }
+        },
+        {
+          "seed": 7,
+          "reference": "dede1f9eae6d0a13f0a11d1b2b3e1462ada18df6ba619e55eed1ba3c6906d242",
+          "parameters": 20756,
+          "baseline": {
+            "correct": 0,
+            "examples": 120,
+            "forward": 0,
+            "reverse": 0,
+            "proof_nll": 1.7707453966140747,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 0,
+              "examples": 120,
+              "forward": 0,
+              "reverse": 0,
+              "proof_nll": 1.6219509840011597,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "add": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 2,
+              "proof_nll": 1.2893991470336914,
+              "head_correct": 106,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "mul": {
+              "correct": 3,
+              "examples": 120,
+              "forward": 2,
+              "reverse": 1,
+              "proof_nll": 1.342699408531189,
+              "head_correct": 117,
+              "tokens": 19200,
+              "dev": 0
+            },
+            "both": {
+              "correct": 2,
+              "examples": 120,
+              "forward": 1,
+              "reverse": 1,
+              "proof_nll": 1.4118088483810425,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 1
+            }
+          },
+          "shapley": {
+            "add": 1.0,
+            "mul": 1.0
+          }
+        }
+      ],
+      "summary": {
+        "delta_pp": 0.4166666666666667,
+        "paired_t95_pp": [
+          -0.41603001434715153,
+          1.2493633476804848
+        ],
+        "mean_correct": {
+          "control": 1,
+          "add": 2.5,
+          "mul": 1.75,
+          "both": 1.5
+        },
+        "attribution_pp": {
+          "add": 0.5208333333333334,
+          "mul": -0.10416666666666667
+        }
+      }
+    },
+    "transformer": {
+      "trials": [
+        {
+          "seed": 0,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 62,
+              "examples": 120,
+              "forward": 14,
+              "reverse": 48,
+              "proof_nll": 0.46468207240104675,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 31
+            },
+            "add": {
+              "correct": 111,
+              "examples": 120,
+              "forward": 57,
+              "reverse": 54,
+              "proof_nll": 0.06362389773130417,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 42
+            },
+            "mul": {
+              "correct": 85,
+              "examples": 120,
+              "forward": 46,
+              "reverse": 39,
+              "proof_nll": 0.22853225469589233,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 36
+            },
+            "both": {
+              "correct": 55,
+              "examples": 120,
+              "forward": 54,
+              "reverse": 1,
+              "proof_nll": 0.8819329738616943,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 21
+            }
+          },
+          "shapley": {
+            "add": 9.5,
+            "mul": -16.5
+          }
+        },
+        {
+          "seed": 1,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 63,
+              "examples": 120,
+              "forward": 11,
+              "reverse": 52,
+              "proof_nll": 0.42935359477996826,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 28
+            },
+            "add": {
+              "correct": 101,
+              "examples": 120,
+              "forward": 49,
+              "reverse": 52,
+              "proof_nll": 0.10208127647638321,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 35
+            },
+            "mul": {
+              "correct": 101,
+              "examples": 120,
+              "forward": 51,
+              "reverse": 50,
+              "proof_nll": 0.12109125405550003,
+              "head_correct": 119,
+              "tokens": 19200,
+              "dev": 37
+            },
+            "both": {
+              "correct": 58,
+              "examples": 120,
+              "forward": 58,
+              "reverse": 0,
+              "proof_nll": 0.9198449850082397,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 26
+            }
+          },
+          "shapley": {
+            "add": -2.5,
+            "mul": -2.5
+          }
+        },
+        {
+          "seed": 2,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 60,
+              "examples": 120,
+              "forward": 15,
+              "reverse": 45,
+              "proof_nll": 0.4033627510070801,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 27
+            },
+            "add": {
+              "correct": 106,
+              "examples": 120,
+              "forward": 57,
+              "reverse": 49,
+              "proof_nll": 0.08060766011476517,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 43
+            },
+            "mul": {
+              "correct": 106,
+              "examples": 120,
+              "forward": 58,
+              "reverse": 48,
+              "proof_nll": 0.09666700661182404,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 38
+            },
+            "both": {
+              "correct": 60,
+              "examples": 120,
+              "forward": 60,
+              "reverse": 0,
+              "proof_nll": 0.9756569266319275,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 25
+            }
+          },
+          "shapley": {
+            "add": 0.0,
+            "mul": 0.0
+          }
+        },
+        {
+          "seed": 3,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 54,
+              "examples": 120,
+              "forward": 7,
+              "reverse": 47,
+              "proof_nll": 0.5536320209503174,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 24
+            },
+            "add": {
+              "correct": 101,
+              "examples": 120,
+              "forward": 54,
+              "reverse": 47,
+              "proof_nll": 0.1081501916050911,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 37
+            },
+            "mul": {
+              "correct": 105,
+              "examples": 120,
+              "forward": 53,
+              "reverse": 52,
+              "proof_nll": 0.09811688959598541,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 45
+            },
+            "both": {
+              "correct": 56,
+              "examples": 120,
+              "forward": 56,
+              "reverse": 0,
+              "proof_nll": 0.8761250972747803,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 25
+            }
+          },
+          "shapley": {
+            "add": -1.0,
+            "mul": 3.0
+          }
+        },
+        {
+          "seed": 4,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 57,
+              "examples": 120,
+              "forward": 13,
+              "reverse": 44,
+              "proof_nll": 0.3830763101577759,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 26
+            },
+            "add": {
+              "correct": 108,
+              "examples": 120,
+              "forward": 58,
+              "reverse": 50,
+              "proof_nll": 0.07191654294729233,
+              "head_correct": 119,
+              "tokens": 19200,
+              "dev": 42
+            },
+            "mul": {
+              "correct": 104,
+              "examples": 120,
+              "forward": 53,
+              "reverse": 51,
+              "proof_nll": 0.08480828255414963,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 40
+            },
+            "both": {
+              "correct": 62,
+              "examples": 120,
+              "forward": 60,
+              "reverse": 2,
+              "proof_nll": 0.8210261464118958,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 24
+            }
+          },
+          "shapley": {
+            "add": 4.5,
+            "mul": 0.5
+          }
+        },
+        {
+          "seed": 5,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 74,
+              "examples": 120,
+              "forward": 24,
+              "reverse": 50,
+              "proof_nll": 0.3287334740161896,
+              "head_correct": 119,
+              "tokens": 19200,
+              "dev": 31
+            },
+            "add": {
+              "correct": 98,
+              "examples": 120,
+              "forward": 52,
+              "reverse": 46,
+              "proof_nll": 0.08901238441467285,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 39
+            },
+            "mul": {
+              "correct": 92,
+              "examples": 120,
+              "forward": 47,
+              "reverse": 45,
+              "proof_nll": 0.13350069522857666,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 35
+            },
+            "both": {
+              "correct": 58,
+              "examples": 120,
+              "forward": 58,
+              "reverse": 0,
+              "proof_nll": 0.940529465675354,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 25
+            }
+          },
+          "shapley": {
+            "add": -5.0,
+            "mul": -11.0
+          }
+        },
+        {
+          "seed": 6,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 63,
+              "examples": 120,
+              "forward": 14,
+              "reverse": 49,
+              "proof_nll": 0.3597312867641449,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 30
+            },
+            "add": {
+              "correct": 99,
+              "examples": 120,
+              "forward": 54,
+              "reverse": 45,
+              "proof_nll": 0.11896273493766785,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 40
+            },
+            "mul": {
+              "correct": 103,
+              "examples": 120,
+              "forward": 55,
+              "reverse": 48,
+              "proof_nll": 0.10446610301733017,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 44
+            },
+            "both": {
+              "correct": 59,
+              "examples": 120,
+              "forward": 59,
+              "reverse": 0,
+              "proof_nll": 0.9385989308357239,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 25
+            }
+          },
+          "shapley": {
+            "add": -4.0,
+            "mul": 0.0
+          }
+        },
+        {
+          "seed": 7,
+          "reference": "2f95e61d21d20129e9f0d55ff849db6d9f5b06021ba4e97c8ceb98e425fd2a9b",
+          "parameters": 41492,
+          "baseline": {
+            "correct": 53,
+            "examples": 120,
+            "forward": 27,
+            "reverse": 26,
+            "proof_nll": 0.5161543488502502,
+            "head_correct": 120
+          },
+          "arms": {
+            "control": {
+              "correct": 66,
+              "examples": 120,
+              "forward": 16,
+              "reverse": 50,
+              "proof_nll": 0.3299483358860016,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 33
+            },
+            "add": {
+              "correct": 94,
+              "examples": 120,
+              "forward": 46,
+              "reverse": 48,
+              "proof_nll": 0.11433867365121841,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 38
+            },
+            "mul": {
+              "correct": 97,
+              "examples": 120,
+              "forward": 49,
+              "reverse": 48,
+              "proof_nll": 0.11881203949451447,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 36
+            },
+            "both": {
+              "correct": 56,
+              "examples": 120,
+              "forward": 56,
+              "reverse": 0,
+              "proof_nll": 0.9636263847351074,
+              "head_correct": 120,
+              "tokens": 19200,
+              "dev": 24
+            }
+          },
+          "shapley": {
+            "add": -6.5,
+            "mul": -3.5
+          }
+        }
+      ],
+      "summary": {
+        "delta_pp": -3.6458333333333335,
+        "paired_t95_pp": [
+          -8.37005706403956,
+          1.078390397372893
+        ],
+        "mean_correct": {
+          "control": 62.375,
+          "add": 102.25,
+          "mul": 99.125,
+          "both": 58
+        },
+        "attribution_pp": {
+          "add": -0.5208333333333334,
+          "mul": -3.125
+        }
+      }
+    }
+  }
+}

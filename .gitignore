@@ -17,3 +17,5 @@ data/
 logs/
 __pycache__/
 .pytest_cache/
+!results/proof-lm-v1.json
+!results/proof-lm-v2.json

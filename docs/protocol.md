@@ -17,7 +17,7 @@ Only positive eligible weights participate. Divide the budget proportionally usi
 
 ## Durable private pilot
 
-The pilot uses Inbox and DiskVault. A locally pinned enrollment map binds Ed25519 public keys to names. The miner signs a policy digest, a manifest digest and its identity. SQLite serializes quota, replay and capacity checks. Each authenticated miner has ten admission attempts per minute. Unauthenticated traffic still requires edge throttling. Dequeue is at most once. A crash after dequeue needs operator recovery. DiskVault requires an external 32-byte wrapping key on restart. Protect both databases, including their backups. SQLite stores sensitive identifiers, manifest metadata and internal duplicate fingerprints.
+The pilot uses Inbox and DiskVault. A locally pinned enrollment map binds Ed25519 public keys to names. The miner signs a policy digest, a manifest digest and its identity. SQLite serializes quota, replay and capacity checks. Each authenticated miner has ten admission attempts per minute. Unauthenticated traffic still requires edge throttling. The pilot claims a time-limited lease. A later worker may reclaim an expired job. After three expired attempts the next claim moves the job to failed status. A stale completion is rejected. The legacy take method immediately acknowledges its claim. DiskVault requires an external 32-byte wrapping key on restart. Protect both databases, including their backups. SQLite stores sensitive identifiers, manifest metadata and internal duplicate fingerprints.
 
 ## Utility and reward experiments
 

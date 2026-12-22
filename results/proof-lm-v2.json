@@ -1,0 +1,280 @@
+{
+  "protocol": "rf.proof-lm.v2",
+  "trials": [
+    {
+      "seed": 110,
+      "arms": {
+        "forward": {
+          "correct": 41,
+          "examples": 120,
+          "forward": 40,
+          "reverse": 1,
+          "proof_nll": 0.7697870135307312,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 46,
+          "examples": 120,
+          "forward": 0,
+          "reverse": 46,
+          "proof_nll": 0.9276815056800842,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 52,
+          "examples": 120,
+          "forward": 21,
+          "reverse": 31,
+          "proof_nll": 0.3568492829799652,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "b343ec025a0d46bd06ebc07199decd2c4256591c5b415a829712aa1bfbad448e"
+    },
+    {
+      "seed": 111,
+      "arms": {
+        "forward": {
+          "correct": 42,
+          "examples": 120,
+          "forward": 40,
+          "reverse": 2,
+          "proof_nll": 0.7124047875404358,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 43,
+          "examples": 120,
+          "forward": 2,
+          "reverse": 41,
+          "proof_nll": 0.9625494480133057,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 47,
+          "examples": 120,
+          "forward": 19,
+          "reverse": 28,
+          "proof_nll": 0.6155535578727722,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "8ad52d93bfd30be219e9ea49fea07d2b19d33755c7847fa6c91e5872e13b5dd5"
+    },
+    {
+      "seed": 112,
+      "arms": {
+        "forward": {
+          "correct": 51,
+          "examples": 120,
+          "forward": 51,
+          "reverse": 0,
+          "proof_nll": 1.0585763454437256,
+          "head_correct": 118,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 46,
+          "examples": 120,
+          "forward": 0,
+          "reverse": 46,
+          "proof_nll": 1.0270392894744873,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 67,
+          "examples": 120,
+          "forward": 36,
+          "reverse": 31,
+          "proof_nll": 0.36253008246421814,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "a95432aa138a29040c33d3ba4b9138408ea891ed7215ff7e8b4f0bab110784a5"
+    },
+    {
+      "seed": 113,
+      "arms": {
+        "forward": {
+          "correct": 51,
+          "examples": 120,
+          "forward": 49,
+          "reverse": 2,
+          "proof_nll": 1.030341386795044,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 32,
+          "examples": 120,
+          "forward": 0,
+          "reverse": 32,
+          "proof_nll": 1.0608102083206177,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 51,
+          "examples": 120,
+          "forward": 26,
+          "reverse": 25,
+          "proof_nll": 0.46414172649383545,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "ab32e301f4195ed9273ea3f575ed0c96894a258096666131c7b6dd654e1e323e"
+    },
+    {
+      "seed": 114,
+      "arms": {
+        "forward": {
+          "correct": 54,
+          "examples": 120,
+          "forward": 53,
+          "reverse": 1,
+          "proof_nll": 0.861674427986145,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 50,
+          "examples": 120,
+          "forward": 0,
+          "reverse": 50,
+          "proof_nll": 0.8618168234825134,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 65,
+          "examples": 120,
+          "forward": 26,
+          "reverse": 39,
+          "proof_nll": 0.40391141176223755,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "720937ff507b1b27b184d0416d95b41480d48a91e287ad8376703c839975ff36"
+    },
+    {
+      "seed": 115,
+      "arms": {
+        "forward": {
+          "correct": 43,
+          "examples": 120,
+          "forward": 41,
+          "reverse": 2,
+          "proof_nll": 1.0144978761672974,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 47,
+          "examples": 120,
+          "forward": 7,
+          "reverse": 40,
+          "proof_nll": 0.848909854888916,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 62,
+          "examples": 120,
+          "forward": 33,
+          "reverse": 29,
+          "proof_nll": 0.35583633184432983,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "7cbf10681f788054c5339a126a07516b47d72e1122ab085642841ca195ff53a7"
+    },
+    {
+      "seed": 116,
+      "arms": {
+        "forward": {
+          "correct": 49,
+          "examples": 120,
+          "forward": 49,
+          "reverse": 0,
+          "proof_nll": 1.0891562700271606,
+          "head_correct": 118,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 22,
+          "examples": 120,
+          "forward": 3,
+          "reverse": 19,
+          "proof_nll": 1.1779886484146118,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 36,
+          "examples": 120,
+          "forward": 30,
+          "reverse": 6,
+          "proof_nll": 0.7713759541511536,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "7d171c2fb00dfcc06d80ba7fec1a30758e3aa0f620b441c86eb66ced4968cae2"
+    },
+    {
+      "seed": 117,
+      "arms": {
+        "forward": {
+          "correct": 49,
+          "examples": 120,
+          "forward": 46,
+          "reverse": 3,
+          "proof_nll": 0.6993539929389954,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "reverse": {
+          "correct": 46,
+          "examples": 120,
+          "forward": 0,
+          "reverse": 46,
+          "proof_nll": 0.9580993056297302,
+          "head_correct": 120,
+          "tokens": 23040
+        },
+        "balanced": {
+          "correct": 71,
+          "examples": 120,
+          "forward": 34,
+          "reverse": 37,
+          "proof_nll": 0.2733968496322632,
+          "head_correct": 120,
+          "tokens": 23040
+        }
+      },
+      "reference": "9ff3837173c04d44f6537578ba77574d8a77bfce85f19415ad00e8b35fdc9ef8"
+    }
+  ],
+  "accuracy_pct": {
+    "forward": 39.583333333333336,
+    "reverse": 34.583333333333336,
+    "balanced": 46.979166666666664
+  },
+  "delta_pp": 9.895833333333334,
+  "paired_t95_pp": [
+    4.581068895679153,
+    15.210597770987516
+  ],
+  "lean_verified": 2880
+}

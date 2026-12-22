@@ -9,3 +9,27 @@ The primary endpoint is greedy exact match of all five proof tokens including th
 ## Independent follow-up
 
 Protocol rf.proof-lm.v2 tests the exploratory orientation effect on 720 distinct three-digit values from shuffled seed 90217. Each of eight disjoint blocks uses a new Transformer reference and a different initialization seed (110 through 117). Compare a balanced mix within each operation and variable against the average of forward-only and reverse-only training. The balanced condition switches orientation every two values. Each arm uses 23,040 next-token targets and 120 unseen examples, with six proof tokens. Confirm the effect only if the paired two-sided 95% t interval over the eight block differences excludes zero in the predicted direction. All other settings match the original experiment.
+
+## Observed results
+
+The [two-digit record](../results/proof-lm-v1.json) contains model hashes, exact-match counts, negative log likelihoods and exact Shapley values. The GRU has 20,756 parameters and the Transformer has 41,492. All runs used one CPU thread and PyTorch 2.11.0. Results below are percentages of complete reference proofs matched.
+
+| Model | Number first | Switch addition only | Switch multiplication only | Variable first | Paired difference, percentage points |
+|---|---:|---:|---:|---:|---:|
+| GRU | 0.83 | 2.08 | 1.46 | 1.25 | +0.42 [−0.42, 1.25] |
+| Transformer | 51.98 | 85.21 | 82.60 | 48.33 | −3.65 [−8.37, 1.08] |
+
+The primary comparison had no clear winner. The high intermediate scores motivated a separate experiment. The [three-digit record](../results/proof-lm-v2.json) contains 8 independently initialized blocks. The balanced condition matched 451 of 960 targets (46.98%). The forward-only condition matched 380 (39.58%) and the reverse-only condition matched 332 (34.58%). The paired gain against the mean of the two single-orientation conditions was 9.90 percentage points [4.58, 15.21]. The balanced arm exceeded the mean control in all eight blocks.
+
+These data support a narrow finding about the order of arguments in two proof templates. Each architecture predicts digits, operation-specific theorem tokens and argument order. Reusing the same theorem schema across splits is intentional. This tests within-template transfer only. The kernel checks target proofs, and scoring compares generated tokens with those targets. An unmatched generation is not necessarily mathematically false. No reference or generation establishes novelty or a commercial reward.
+
+## Reproduction
+
+Run from the repository root with the pinned environment. Use fresh output paths outside the repository. The recorded seeds are for public fixtures only.
+
+```sh
+python language_study.py > /tmp/rf-first.json
+python confirmation.py > /tmp/rf-second.json
+```
+
+The integration test in tests/test_lm_worker.py runs a separate signed class. A private epoch seed determines its number split. The worker checks the submitted templates, each reference proof and each instantiated application in Lean. For exact integer accounting it encodes counts and two-player marginals in half-example units summed across four paired runs. The standard error is in thousandths of a correct answer per run. The receipt exposes no raw proof. This class always withholds rewards.

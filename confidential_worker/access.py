@@ -59,7 +59,36 @@ class Broker:
             self.revoked.add(grant)
 
     def access(self, q, verdict, license_signature, proof):
+        return self._authorized("download", q, verdict, license_signature, proof)
+
+    def train(self, q, verdict, license_signature, proof):
+        from training import experiment
+        from protocol import decode, Unit
+        from secrets import token_bytes
+        from benchmarks import generate
+        from verifier import verify
+
+        data = self._authorized("train", q, verdict, license_signature, proof)
+        package = decode(data)
+        if not 1 <= len(package.units) <= 8:
+            raise ValueError("unsupported package")
+        controls = []
+        for i in range(len(package.units)):
+            statement = f"{i + 1} + 1 = {i + 2}"
+            controls.append(Unit(f"control{i}", statement, "rfl", statement))
+        bank = generate(token_bytes(32), package.epoch, 4)[1]
+        verify(package.units)
+        verify(controls + bank)
+        result = experiment(package.units, controls, bank, 24, 8)
+        return {
+            "fits": len(result.costs),
+            "paired_error_reduction": round(float(result.delta) / 1e6, 2),
+        }
+
+    def _authorized(self, mode, q, verdict, license_signature, proof):
         g = q.grant
+        if g.mode != mode:
+            raise ValueError("wrong license")
         self.attester.verify(verdict, q.message())
         self.issuer.verify(license_signature, g.message())
         Ed25519PublicKey.from_public_bytes(bytes.fromhex(g.customer)).verify(
@@ -77,7 +106,6 @@ class Broker:
                 or type(g.expires) is not int
                 or now >= g.expires
                 or g in self.revoked
-                or g.mode != "download"
             ):
                 raise ValueError("denied")
             return self.vault.read(g.manifest)

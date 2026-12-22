@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Frontier 04 | Proof reuse</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:4vw;background:#f6f6f1;color:#152d34;font:16px/1.55 system-ui}
+h1,h2{font:normal clamp(34px,5vw,64px)/1.05 Georgia;margin:18px 0}h2{font-size:32px}
+header,section{padding:26px 0;border-bottom:1px solid #c4d0cd}
+small,label{font-weight:650;letter-spacing:.06em;color:#306367}
+p{max-width:76ch}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid #d6ded9;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+article,select,button{background:white;color:inherit;border:1px solid #ced9d4;padding:12px;border-radius:8px;font:inherit}
+button,select,summary{cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#158074}
+code{display:block;overflow-wrap:anywhere;font-size:15px;padding:12px 0}strong,.yes{color:#00644e}.no{color:#993722}
+.scroll{overflow:auto}summary{padding:9px 0}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0}
+b.big{font:normal 38px Georgia;display:block}mark{background:#cbefda;padding:3px}
+</style>
+<header><small>RESEARCH FACTORY &nbsp; / &nbsp; FRONTIER 04 &nbsp; / &nbsp; LOCAL STUDY</small>
+<h1>Which examples help a model<br>reuse earlier proofs?</h1>
+<p>Four varied examples led to 47 more verified solutions than four variations of a single example. Both miners submitted valid Lean proofs. Each model saw the same 48 held-out questions.</p>
+<div class="grid"><article><small>RESEARCH · GENIUS</small><b class="big">84 / 144</b>58.3% with varied examples</article><article><small>VOLUME · SCAMMER</small><b class="big">37 / 144</b>25.7% with repeated examples</article><article><small>HISTORICAL ROYALTIES</small><b class="big">$3,630</b>Simulated across 121 sales</article></div></header>
+<section><h2>Results by checkpoint</h2>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Library only</th><th>Research</th><th>Volume</th><th>Both</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>Combining the miners reduced Coder’s score by 16 from research alone and improved Math’s by 5. Each score counts verified solutions using the required citation chain. The models share questions, so the pooled totals are descriptive.</p></section>
+<section><h2>Inspect the evidence</h2>
+<nav><label for="model">MODEL</label><select id="model"><option value="coder">Qwen2.5-Coder-0.5B</option><option value="math">Qwen2.5-Math-1.5B</option><option value="smol">SmolLM2-360M</option></select>
+<label for="goal">GOAL</label><select id="goal"></select><button id="next">Next difference →</button></nav>
+<code id="statement"></code><div id="pair" class="grid"></div>
+<details><summary>Compare library, combined and deletion runs</summary><div id="other"></div></details>
+<details><summary>Trace all six historical lemmas</summary><div id="history"></div></details>
+<p>Lean checks the generated first line. A failed check earns no credit. Arrows below a lemma list its direct references. Each distinct ancestor receives one share even when several paths reach it.</p></section>
+<section><h2>What changed when one example was removed?</h2>
+<p id="selected"></p><div class="scroll"><table><thead><tr><th>Example</th><th>Gained</th><th>Lost</th><th>Net</th><th>Holm p</th></tr></thead><tbody id="units"></tbody></table></div>
+<p>Positive net means the full miner package solved more goals than the same package without that example. Highlighted values pass the 5% threshold across 24 tests. Effects overlap and cannot be added.</p>
+<details><summary>Inspect the eight miner examples</summary><div id="examples"></div></details></section>
+<section><h2>Follow the money</h2><div class="grid" id="ledger"></div>
+<p>For each single-miner success, the simulation subtracts $20 in costs from $120, credits $70 to the solution creator and divides $30 among prior contributors. All 121 duplicate orders were rejected. No funds moved. These scenarios test accounting independently of the example deletion scores.</p></section>
+<footer><p>1,728 generations · 12 contexts · 3 frozen models · 48 goals. Divisibility and binary-string counting use four recurring templates. The study measures proof reuse on new instances. It cannot establish scientific novelty, training-data exclusion or real-world miner intent.</p></footer>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id), names=['split','group','pair','triple'], arms=['base','research','volume','joint'];
+const add=(parent,tag,t,cls='')=>{let el=document.createElement(tag);el.textContent=t;el.className=cls;parent.appendChild(el);return el};
+const money=c=>'$'+(c/100).toLocaleString('en-US');
+const title=a=>({research:'Research',volume:'Volume',base:'Library only',joint:'Both'}[a]||'Without u'+a.slice(7));
+for(const m of ['smol','coder','math']){
+ const row=add($('scores'),'tr','');add(row,'td',Array.from($('model').options).find(x=>x.value===m).textContent);
+ for(const a of arms)add(row,'td',D.report.scores[m][a].qualified+' / 48');
+}
+D.goals.forEach((s,i)=>add($('goal'),'option',(i+1)+' · '+names[i%4]).value=i);
+D.examples.forEach((s,i)=>add($('examples'),'code','u'+i+' · '+s));
+for(const [k,v] of Object.entries(D.history)){
+ add($('history'),'b',k+' · '+D.owners[k]+' → '+(D.audit.graph[k].join(', ')||'no earlier lemma'));
+ add($('history'),'code',v);
+}
+function closure(edges,seen=new Set()){
+ for(const e of edges||[])if(!seen.has(e)){seen.add(e);closure(D.audit.graph[e],seen)}
+ return seen;
+}
+function draw(){
+ const m=$('model').value,i=Number($('goal').value);
+ for(const id of ['pair','other','units','ledger'])$(id).textContent='';
+ $('selected').textContent=$('model').selectedOptions[0].textContent+' · 48 paired goals per comparison';
+ $('statement').textContent=D.goals[i];
+ for(const a of [...arms,...D.examples.map((_,j)=>'without'+j)]){
+  const key=m+'.'+a,edges=D.audit.dependencies[key][i],refs=closure(edges),ok=refs.has(names[i%4]);
+  const main=a==='research'||a==='volume', box=add($(main?'pair':'other'),'article','');
+  add(box,'b',title(a)+' · '+(ok?'Verified chain':edges?'Valid bypass':'Failed check'),ok?'yes':'no');
+  add(box,'code',D.terms[key][i]);
+  if(edges)add(box,'div','Direct references · '+(edges.join(', ')||'none'));
+  if(main&&ok)add(box,'p','Creator $70 · '+[...refs].map(e=>D.owners[e]+' ('+e+') '+money(3000/refs.size)).join(' · '));
+  if(main){
+   const sale=D.report.synthetic_usd_cents[key],card=add($('ledger'),'article','');
+   add(card,'b',title(a)+' · '+sale.orders+' sales · '+m);
+   for(const [person,c] of Object.entries(sale.balances))add(card,'div',person+'  '+money(c));
+  }
+ }
+ D.examples.forEach((s,j)=>{
+  const u=D.report.units[m+'.u'+j],row=add($('units'),'tr','');
+  add(row,'td','u'+j+' · '+(j<4?'Research':'Volume')+' / '+names[j<4?j:0]);
+  for(const v of [u.new,u.lost,u.net])add(row,'td',v);
+  add(add(row,'td',''),u.holm<.05?'mark':'span',u.holm.toFixed(4));
+ });
+}
+$('next').onclick=()=>{
+ const m=$('model').value;
+ for(let j=1;j<=48;j++){
+  const i=(Number($('goal').value)+j)%48;
+  const [a,b]=['research','volume'].map(k=>closure(D.audit.dependencies[m+'.'+k][i]).has(names[i%4]));
+  if(a!==b){$('goal').value=i;draw();break}
+ }
+};
+$('goal').onchange=$('model').onchange=draw;draw();
+</script></html>

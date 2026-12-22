@@ -4,6 +4,12 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Research Frontier 4 · proof reuse and royalties
+
+[Study and replay](docs/chains.md) · [Download the English explorer](docs/chains.html) · [Scores and ledger](results/chain-study.json)
+
+Three frozen models attempted 48 goals in 12 contexts. Varied examples yielded 84 chain-qualified solutions against 37 for repeated examples. Three example effects survived Holm correction. The signed ledger simulation credited $3,630 to historical contributors across 121 hypothetical sales. No money moved.
+
 ## Research Frontier 3 · Lean tactics
 
 [Paired study and replay](docs/tactics.md) · [Hebrew proof explorer](docs/tactics.he.html) · [Machine-readable results](results/tactics.json)

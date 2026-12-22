@@ -1,0 +1,664 @@
+{
+  "scores": {
+    "smol": {
+      "base": {
+        "correct": 1,
+        "qualified": 1,
+        "by_rule": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "inputs": 16984
+      },
+      "research": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          4,
+          0,
+          4,
+          4
+        ],
+        "inputs": 25816
+      },
+      "volume": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "inputs": 23944
+      },
+      "joint": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          4,
+          0,
+          4,
+          4
+        ],
+        "inputs": 32728
+      },
+      "without0": {
+        "correct": 7,
+        "qualified": 7,
+        "by_rule": [
+          0,
+          0,
+          3,
+          4
+        ],
+        "inputs": 24088
+      },
+      "without1": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          4,
+          0,
+          4,
+          4
+        ],
+        "inputs": 23848
+      },
+      "without2": {
+        "correct": 8,
+        "qualified": 8,
+        "by_rule": [
+          4,
+          0,
+          0,
+          4
+        ],
+        "inputs": 23368
+      },
+      "without3": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "inputs": 23176
+      },
+      "without4": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "inputs": 22216
+      },
+      "without5": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "inputs": 22216
+      },
+      "without6": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "inputs": 22216
+      },
+      "without7": {
+        "correct": 4,
+        "qualified": 4,
+        "by_rule": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "inputs": 22216
+      }
+    },
+    "coder": {
+      "base": {
+        "correct": 0,
+        "qualified": 0,
+        "by_rule": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "inputs": 14856
+      },
+      "research": {
+        "correct": 37,
+        "qualified": 37,
+        "by_rule": [
+          12,
+          12,
+          9,
+          4
+        ],
+        "inputs": 23352
+      },
+      "volume": {
+        "correct": 9,
+        "qualified": 9,
+        "by_rule": [
+          9,
+          0,
+          0,
+          0
+        ],
+        "inputs": 21576
+      },
+      "joint": {
+        "correct": 21,
+        "qualified": 21,
+        "by_rule": [
+          7,
+          6,
+          4,
+          4
+        ],
+        "inputs": 30072
+      },
+      "without0": {
+        "correct": 26,
+        "qualified": 26,
+        "by_rule": [
+          0,
+          11,
+          11,
+          4
+        ],
+        "inputs": 21672
+      },
+      "without1": {
+        "correct": 29,
+        "qualified": 29,
+        "by_rule": [
+          12,
+          0,
+          12,
+          5
+        ],
+        "inputs": 21432
+      },
+      "without2": {
+        "correct": 28,
+        "qualified": 28,
+        "by_rule": [
+          12,
+          11,
+          0,
+          5
+        ],
+        "inputs": 21000
+      },
+      "without3": {
+        "correct": 9,
+        "qualified": 9,
+        "by_rule": [
+          3,
+          2,
+          0,
+          4
+        ],
+        "inputs": 20808
+      },
+      "without4": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "inputs": 19896
+      },
+      "without5": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "inputs": 19896
+      },
+      "without6": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "inputs": 19896
+      },
+      "without7": {
+        "correct": 12,
+        "qualified": 12,
+        "by_rule": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "inputs": 19896
+      }
+    },
+    "math": {
+      "base": {
+        "correct": 0,
+        "qualified": 0,
+        "by_rule": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "inputs": 14856
+      },
+      "research": {
+        "correct": 35,
+        "qualified": 35,
+        "by_rule": [
+          6,
+          6,
+          11,
+          12
+        ],
+        "inputs": 23352
+      },
+      "volume": {
+        "correct": 24,
+        "qualified": 24,
+        "by_rule": [
+          12,
+          0,
+          2,
+          10
+        ],
+        "inputs": 21576
+      },
+      "joint": {
+        "correct": 40,
+        "qualified": 40,
+        "by_rule": [
+          11,
+          5,
+          12,
+          12
+        ],
+        "inputs": 30072
+      },
+      "without0": {
+        "correct": 29,
+        "qualified": 29,
+        "by_rule": [
+          0,
+          6,
+          11,
+          12
+        ],
+        "inputs": 21672
+      },
+      "without1": {
+        "correct": 33,
+        "qualified": 33,
+        "by_rule": [
+          11,
+          0,
+          11,
+          11
+        ],
+        "inputs": 21432
+      },
+      "without2": {
+        "correct": 33,
+        "qualified": 33,
+        "by_rule": [
+          11,
+          6,
+          4,
+          12
+        ],
+        "inputs": 21000
+      },
+      "without3": {
+        "correct": 15,
+        "qualified": 15,
+        "by_rule": [
+          1,
+          1,
+          9,
+          4
+        ],
+        "inputs": 20808
+      },
+      "without4": {
+        "correct": 21,
+        "qualified": 21,
+        "by_rule": [
+          12,
+          0,
+          2,
+          7
+        ],
+        "inputs": 19896
+      },
+      "without5": {
+        "correct": 21,
+        "qualified": 21,
+        "by_rule": [
+          12,
+          0,
+          2,
+          7
+        ],
+        "inputs": 19896
+      },
+      "without6": {
+        "correct": 21,
+        "qualified": 21,
+        "by_rule": [
+          12,
+          0,
+          2,
+          7
+        ],
+        "inputs": 19896
+      },
+      "without7": {
+        "correct": 21,
+        "qualified": 21,
+        "by_rule": [
+          12,
+          0,
+          2,
+          7
+        ],
+        "inputs": 19896
+      }
+    }
+  },
+  "units": {
+    "smol.u0": {
+      "net": 5,
+      "new": 5,
+      "lost": 0,
+      "p": 0.125,
+      "holm": 1
+    },
+    "smol.u1": {
+      "net": 0,
+      "new": 0,
+      "lost": 0,
+      "p": 1.0,
+      "holm": 1
+    },
+    "smol.u2": {
+      "net": 4,
+      "new": 4,
+      "lost": 0,
+      "p": 0.125,
+      "holm": 1
+    },
+    "smol.u3": {
+      "net": 8,
+      "new": 8,
+      "lost": 0,
+      "p": 0.125,
+      "holm": 1
+    },
+    "smol.u4": {
+      "net": 0,
+      "new": 0,
+      "lost": 0,
+      "p": 1.0,
+      "holm": 1
+    },
+    "smol.u5": {
+      "net": 0,
+      "new": 0,
+      "lost": 0,
+      "p": 1.0,
+      "holm": 1
+    },
+    "smol.u6": {
+      "net": 0,
+      "new": 0,
+      "lost": 0,
+      "p": 1.0,
+      "holm": 1
+    },
+    "smol.u7": {
+      "net": 0,
+      "new": 0,
+      "lost": 0,
+      "p": 1.0,
+      "holm": 1
+    },
+    "coder.u0": {
+      "net": 11,
+      "new": 13,
+      "lost": 2,
+      "p": 0.001953125,
+      "holm": 0.04296875
+    },
+    "coder.u1": {
+      "net": 8,
+      "new": 12,
+      "lost": 4,
+      "p": 0.0078125,
+      "holm": 0.1640625
+    },
+    "coder.u2": {
+      "net": 9,
+      "new": 10,
+      "lost": 1,
+      "p": 0.0078125,
+      "holm": 0.1640625
+    },
+    "coder.u3": {
+      "net": 28,
+      "new": 28,
+      "lost": 0,
+      "p": 0.00048828125,
+      "holm": 0.01171875
+    },
+    "coder.u4": {
+      "net": -3,
+      "new": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 1
+    },
+    "coder.u5": {
+      "net": -3,
+      "new": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 1
+    },
+    "coder.u6": {
+      "net": -3,
+      "new": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 1
+    },
+    "coder.u7": {
+      "net": -3,
+      "new": 0,
+      "lost": 3,
+      "p": 0.25,
+      "holm": 1
+    },
+    "math.u0": {
+      "net": 6,
+      "new": 7,
+      "lost": 1,
+      "p": 0.0703125,
+      "holm": 1
+    },
+    "math.u1": {
+      "net": 2,
+      "new": 8,
+      "lost": 6,
+      "p": 0.78125,
+      "holm": 1
+    },
+    "math.u2": {
+      "net": 2,
+      "new": 7,
+      "lost": 5,
+      "p": 0.625,
+      "holm": 1
+    },
+    "math.u3": {
+      "net": 20,
+      "new": 20,
+      "lost": 0,
+      "p": 0.00048828125,
+      "holm": 0.01171875
+    },
+    "math.u4": {
+      "net": 3,
+      "new": 3,
+      "lost": 0,
+      "p": 0.25,
+      "holm": 1
+    },
+    "math.u5": {
+      "net": 3,
+      "new": 4,
+      "lost": 1,
+      "p": 0.375,
+      "holm": 1
+    },
+    "math.u6": {
+      "net": 3,
+      "new": 3,
+      "lost": 0,
+      "p": 0.25,
+      "holm": 1
+    },
+    "math.u7": {
+      "net": 3,
+      "new": 3,
+      "lost": 0,
+      "p": 0.25,
+      "holm": 1
+    }
+  },
+  "synthetic_usd_cents": {
+    "smol.research": {
+      "orders": 12,
+      "replays_blocked": 12,
+      "balances": {
+        "Ada": 6000,
+        "Ben": 6000,
+        "Dina": 10000,
+        "Eli": 10000,
+        "Faye": 4000,
+        "research": 84000
+      },
+      "creator": 84000,
+      "royalty": 36000,
+      "reserve": 0
+    },
+    "smol.volume": {
+      "orders": 4,
+      "replays_blocked": 4,
+      "balances": {
+        "Ada": 6000,
+        "Ben": 6000,
+        "volume": 28000
+      },
+      "creator": 28000,
+      "royalty": 12000,
+      "reserve": 0
+    },
+    "coder.research": {
+      "orders": 37,
+      "replays_blocked": 37,
+      "balances": {
+        "Ada": 30000,
+        "Ben": 30000,
+        "Cora": 12000,
+        "Dina": 17500,
+        "Eli": 17500,
+        "Faye": 4000,
+        "research": 259000
+      },
+      "creator": 259000,
+      "royalty": 111000,
+      "reserve": 0
+    },
+    "coder.volume": {
+      "orders": 9,
+      "replays_blocked": 9,
+      "balances": {
+        "Ada": 13500,
+        "Ben": 13500,
+        "volume": 63000
+      },
+      "creator": 63000,
+      "royalty": 27000,
+      "reserve": 0
+    },
+    "math.research": {
+      "orders": 35,
+      "replays_blocked": 35,
+      "balances": {
+        "Ada": 15000,
+        "Ben": 15000,
+        "Cora": 6000,
+        "Dina": 28500,
+        "Eli": 28500,
+        "Faye": 12000,
+        "research": 245000
+      },
+      "creator": 245000,
+      "royalty": 105000,
+      "reserve": 0
+    },
+    "math.volume": {
+      "orders": 24,
+      "replays_blocked": 24,
+      "balances": {
+        "Ada": 18000,
+        "Ben": 18000,
+        "Dina": 13000,
+        "Eli": 13000,
+        "Faye": 10000,
+        "volume": 168000
+      },
+      "creator": 168000,
+      "royalty": 72000,
+      "reserve": 0
+    }
+  }
+}

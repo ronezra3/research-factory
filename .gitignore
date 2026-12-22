@@ -40,3 +40,9 @@ __pycache__/
 !results/tactics.jsonl
 !results/tactics.json
 !docs/tactics.he.html
+
+!results/chains.jsonl
+!results/chain-audit.json
+!results/chain-study.json
+!docs/chains.html
+!frontier/explorer.template

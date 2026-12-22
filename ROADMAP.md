@@ -13,3 +13,7 @@ The local macOS suite exercises a signed submission through Lean and paired trai
 | 7 Commercial | Versioned local catalog, signed payment fixture, download and training grants, signed per-order net-profit reconciliation, persistent access counters | External payment provider, service isolation, reconciliation and production monitoring |
 
 All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. The pilot withholds novelty automatically. Never substitute a manually invented score for a measured result.
+
+## Frontier 4 · local evidence
+
+[Three frozen models and two new task families](docs/chains.md) now exercise checked proof reuse, paired deletions, shared ancestors and signed synthetic royalty reconciliation. Independent task authors, token-matched randomized prompts, blind replication and evidence of genuine novelty remain open. No production payouts are enabled.

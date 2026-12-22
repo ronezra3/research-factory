@@ -17,3 +17,7 @@ All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. T
 ## Frontier 4 · local evidence
 
 [Three frozen models and two new task families](docs/chains.md) now exercise checked proof reuse, paired deletions, shared ancestors and signed synthetic royalty reconciliation. Independent task authors, token-matched randomized prompts, blind replication and evidence of genuine novelty remain open. No production payouts are enabled.
+
+## Operator pilot
+
+[Integration notes and limits](docs/operations.md) cover the live read-only testnet preview, local signed peer load, operator console, simulated Checkout and Connect responses and recipient-bound KMS adapter. Subnet registration, live broadcasts, independent hosts, hardware attestation and real payments remain open.

@@ -46,3 +46,5 @@ __pycache__/
 !results/chain-study.json
 !docs/chains.html
 !frontier/explorer.template
+
+!docs/console.html

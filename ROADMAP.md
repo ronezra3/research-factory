@@ -11,3 +11,9 @@
 | 7 Commercial | Enforce licensed access, settle inactive authors, audit monitoring and irreversible public releases |
 
 Phases 3–7 are proposed. See SPEC.md for full requirements.
+
+## Local baseline
+
+Phase 1 has an executable single-process simulator. Phase 2 verifies a restricted Lean fragment and compares proof dependencies and imported theorem types. Both phases remain open for the gates above. The local macOS run passed 27 tests and a two-unit demo. GitHub Actions requires a separate hosted run.
+
+[Task breakdown and acceptance criteria](docs/issues.md)

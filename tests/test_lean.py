@@ -53,3 +53,8 @@ def test_wrong_proposition():
 def test_vacuous():
     with pytest.raises(ValueError):
         verify((replace(a, statement="n = n", proof="rfl"),))
+
+
+def test_known_library_statement():
+    found = verify((Unit("zero", "n + 0 = n", "Nat.add_zero n", "zero"),))
+    assert "Nat.add_zero" in found["zero"].library_matches

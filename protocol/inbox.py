@@ -1,6 +1,7 @@
 """Private SQLite queue. Accept only commitments signed by enrolled miners."""
 
 from contextlib import closing
+from types import MappingProxyType
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -36,16 +37,30 @@ class Inbox:
         self.path = path
         self.policy = Queue(policy, signature, authority).policy
         self.known = tuple(known)
-        self.miners = dict(miners)
+        self.miners = MappingProxyType(dict(miners))
         if len({k.public_bytes_raw() for k in miners.values()}) != len(miners):
             raise ValueError("one identity per key")
         with closing(sqlite3.connect(path)) as db, db:
             db.executescript("""
+            CREATE TABLE IF NOT EXISTS enrollments(epoch INTEGER PRIMARY KEY, digest BLOB);
             CREATE TABLE IF NOT EXISTS policies(epoch INTEGER PRIMARY KEY, digest BLOB);
             CREATE TABLE IF NOT EXISTS jobs(epoch INTEGER, miner TEXT, manifest BLOB, pending INTEGER, UNIQUE(epoch,miner));
             CREATE TABLE IF NOT EXISTS seen(epoch INTEGER, uid TEXT, UNIQUE(epoch,uid));
             CREATE TABLE IF NOT EXISTS attempts(epoch INTEGER, miner TEXT, minute INTEGER, n INTEGER, PRIMARY KEY(epoch,miner));
             """)
+            snapshot = sorted(
+                (name, k.public_bytes_raw().hex()) for name, k in self.miners.items()
+            )
+            roster = sha256(
+                json.dumps(snapshot, separators=(",", ":")).encode()
+            ).digest()
+            db.execute(
+                "INSERT OR IGNORE INTO enrollments VALUES (?,?)", (policy.epoch, roster)
+            )
+            if db.execute(
+                "SELECT digest FROM enrollments WHERE epoch=?", (policy.epoch,)
+            ).fetchone() != (roster,):
+                raise ValueError("conflicting roster")
             digest = sha256(policy.message()).digest()
             db.execute(
                 "INSERT OR IGNORE INTO policies VALUES (?,?)", (policy.epoch, digest)

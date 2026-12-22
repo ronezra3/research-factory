@@ -39,3 +39,17 @@ def test_signed_admission_is_atomic_and_durable(tmp_path):
         q.admit(signed, vault)
     with pytest.raises(IndexError):
         q.take()
+
+
+def test_enrollment_pinned_across_restarts(tmp_path):
+    path = tmp_path / "worker"
+
+    def init(miners):
+        return Inbox(path, p, p.sign(key), key.public_key(), miners)
+
+    k = Ed25519PrivateKey.generate().public_key()
+    with pytest.raises(ValueError, match="identity"):
+        init({"alice": k, "bob": k})
+    init({"alice": k})
+    with pytest.raises(ValueError, match="conflicting"):
+        init({"alice": Ed25519PrivateKey.generate().public_key()})

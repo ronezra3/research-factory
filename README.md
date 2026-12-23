@@ -1,5 +1,11 @@
 # Research Factory
 
+## Computationally Verifiable Science (v2 experimental branch)
+
+[Architecture and experiment report](docs/science-v2.md) · [attack results](results/science-v2.json) · [miner study](results/science-v2-miners.json) · [model utility](results/science-v2-uplift.json)
+
+The proposed successor to the mathematics-only submission contract is an open typed scientific claim envelope with checker dispatch, conditional verification, independent reference eligibility and confidential signed receipts. Run `python -m unittest discover -s tests -p test_science.py`, `python -m science.experiment`, `python -m science.miner_study`, and `python -m science.uplift`. The latter two use NumPy. The v1 Lean pipeline remains unchanged; no production weights or royalties are enabled for v2. Subsequent experimental stages add reusable-rule discovery, generalized novelty, proof-trace citations, empirical claims and structured-knowledge transfer. See the architecture notes for reproduction commands.
+
 [Operator console](docs/console.html) · [Testnet preview and deployment limits](docs/operations.md)
 
 Local Python reference implementation for a proposed mathematical research subnet. Each miner chooses their own topic. The initial experiment tests whether a submitted theorem can be checked and its dependencies accounted for without exposing its proof in the validator receipt.

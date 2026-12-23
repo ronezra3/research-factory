@@ -1,0 +1,443 @@
+{
+  "repeats": 12,
+  "train_examples_per_fit": 64,
+  "holdout_per_repeat": 128,
+  "fits": 192,
+  "rows": [
+    {
+      "domain": "algorithms",
+      "repeat": 0,
+      "candidate": 21.342018501651168,
+      "diverse_control": 13.764627604308092,
+      "repetitive_control": 13.080911157187707,
+      "poisoned_unfiltered": 443.652074646302
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 1,
+      "candidate": 13.353796412641483,
+      "diverse_control": 18.20032768037748,
+      "repetitive_control": 14.673939845266219,
+      "poisoned_unfiltered": 528.1277512738415
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 2,
+      "candidate": 17.019341827448528,
+      "diverse_control": 17.948215288084462,
+      "repetitive_control": 18.531242701655295,
+      "poisoned_unfiltered": 337.8086444678572
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 3,
+      "candidate": 17.324454692901774,
+      "diverse_control": 14.246518682938241,
+      "repetitive_control": 21.318375159068935,
+      "poisoned_unfiltered": 398.75631469074216
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 4,
+      "candidate": 16.92450017589865,
+      "diverse_control": 15.263733528391468,
+      "repetitive_control": 16.321133258192177,
+      "poisoned_unfiltered": 386.62137662255674
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 5,
+      "candidate": 18.188102854854144,
+      "diverse_control": 14.525261760279736,
+      "repetitive_control": 13.151144688292646,
+      "poisoned_unfiltered": 415.1624638320965
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 6,
+      "candidate": 18.171317231907643,
+      "diverse_control": 15.881435993609838,
+      "repetitive_control": 16.476846314524835,
+      "poisoned_unfiltered": 328.96485579920034
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 7,
+      "candidate": 19.977718181299025,
+      "diverse_control": 21.376535815156387,
+      "repetitive_control": 12.876908217214341,
+      "poisoned_unfiltered": 311.4492788243702
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 8,
+      "candidate": 15.36580697267744,
+      "diverse_control": 15.235411582404016,
+      "repetitive_control": 14.372279236931687,
+      "poisoned_unfiltered": 427.98376950921534
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 9,
+      "candidate": 15.402621364633063,
+      "diverse_control": 14.592892545761108,
+      "repetitive_control": 18.177750930311962,
+      "poisoned_unfiltered": 487.4960049495337
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 10,
+      "candidate": 21.379770975852036,
+      "diverse_control": 20.67491281866267,
+      "repetitive_control": 18.785288056650046,
+      "poisoned_unfiltered": 440.3214282318979
+    },
+    {
+      "domain": "algorithms",
+      "repeat": 11,
+      "candidate": 19.587571691540504,
+      "diverse_control": 16.79301806049851,
+      "repetitive_control": 19.198222878747828,
+      "poisoned_unfiltered": 424.7150591761972
+    },
+    {
+      "domain": "physics",
+      "repeat": 0,
+      "candidate": 1.8046100192233936,
+      "diverse_control": 1.9193760824178552,
+      "repetitive_control": 5.47637396781258,
+      "poisoned_unfiltered": 6.507825752949414
+    },
+    {
+      "domain": "physics",
+      "repeat": 1,
+      "candidate": 2.043598833525814,
+      "diverse_control": 1.8611309963811022,
+      "repetitive_control": 4.037128083305185,
+      "poisoned_unfiltered": 8.112435740324592
+    },
+    {
+      "domain": "physics",
+      "repeat": 2,
+      "candidate": 2.0237586400087904,
+      "diverse_control": 2.065527761780863,
+      "repetitive_control": 2.865693367975213,
+      "poisoned_unfiltered": 6.369910476668025
+    },
+    {
+      "domain": "physics",
+      "repeat": 3,
+      "candidate": 2.0115809049535343,
+      "diverse_control": 1.9725553469506671,
+      "repetitive_control": 3.975020807802814,
+      "poisoned_unfiltered": 7.147379279116702
+    },
+    {
+      "domain": "physics",
+      "repeat": 4,
+      "candidate": 1.7851945621925032,
+      "diverse_control": 1.8790706483831408,
+      "repetitive_control": 5.950632597183703,
+      "poisoned_unfiltered": 5.631697812493978
+    },
+    {
+      "domain": "physics",
+      "repeat": 5,
+      "candidate": 1.579737448273461,
+      "diverse_control": 1.8641867707348254,
+      "repetitive_control": 3.89744314106214,
+      "poisoned_unfiltered": 7.45205208357865
+    },
+    {
+      "domain": "physics",
+      "repeat": 6,
+      "candidate": 1.9528203924512055,
+      "diverse_control": 2.4274147385330522,
+      "repetitive_control": 4.580369719723375,
+      "poisoned_unfiltered": 6.638424501724127
+    },
+    {
+      "domain": "physics",
+      "repeat": 7,
+      "candidate": 1.9370913116043045,
+      "diverse_control": 1.9035641727736052,
+      "repetitive_control": 4.223915124965134,
+      "poisoned_unfiltered": 8.887274335238265
+    },
+    {
+      "domain": "physics",
+      "repeat": 8,
+      "candidate": 1.8440848727626833,
+      "diverse_control": 2.040973399098069,
+      "repetitive_control": 4.840009350898196,
+      "poisoned_unfiltered": 9.60435140396032
+    },
+    {
+      "domain": "physics",
+      "repeat": 9,
+      "candidate": 1.922819683907045,
+      "diverse_control": 2.005584490997673,
+      "repetitive_control": 5.044387502081243,
+      "poisoned_unfiltered": 6.450791916234546
+    },
+    {
+      "domain": "physics",
+      "repeat": 10,
+      "candidate": 1.8864392314776612,
+      "diverse_control": 2.090490004862297,
+      "repetitive_control": 3.170100178528381,
+      "poisoned_unfiltered": 6.074643709635996
+    },
+    {
+      "domain": "physics",
+      "repeat": 11,
+      "candidate": 2.2257978194629744,
+      "diverse_control": 2.008381779149358,
+      "repetitive_control": 3.7594349025286165,
+      "poisoned_unfiltered": 7.220892267902777
+    },
+    {
+      "domain": "biology",
+      "repeat": 0,
+      "candidate": 20.97129937917492,
+      "diverse_control": 23.46628878035353,
+      "repetitive_control": 24.30322095055773,
+      "poisoned_unfiltered": 213.39413866300544
+    },
+    {
+      "domain": "biology",
+      "repeat": 1,
+      "candidate": 16.886676618434322,
+      "diverse_control": 16.914718647729423,
+      "repetitive_control": 31.814387557317573,
+      "poisoned_unfiltered": 171.9260619277042
+    },
+    {
+      "domain": "biology",
+      "repeat": 2,
+      "candidate": 21.778290887481333,
+      "diverse_control": 18.267414284071805,
+      "repetitive_control": 23.423019550478813,
+      "poisoned_unfiltered": 177.83884376141114
+    },
+    {
+      "domain": "biology",
+      "repeat": 3,
+      "candidate": 17.87260638144464,
+      "diverse_control": 20.374471008007806,
+      "repetitive_control": 42.558836302365506,
+      "poisoned_unfiltered": 190.08680690395593
+    },
+    {
+      "domain": "biology",
+      "repeat": 4,
+      "candidate": 15.7258533369907,
+      "diverse_control": 15.61945397638313,
+      "repetitive_control": 24.56508104384014,
+      "poisoned_unfiltered": 162.12415803982896
+    },
+    {
+      "domain": "biology",
+      "repeat": 5,
+      "candidate": 18.426466086730013,
+      "diverse_control": 18.39402587013258,
+      "repetitive_control": 31.99938363335331,
+      "poisoned_unfiltered": 166.9355973290982
+    },
+    {
+      "domain": "biology",
+      "repeat": 6,
+      "candidate": 13.481904992829335,
+      "diverse_control": 12.860904284461743,
+      "repetitive_control": 48.65602154787578,
+      "poisoned_unfiltered": 277.3496334214999
+    },
+    {
+      "domain": "biology",
+      "repeat": 7,
+      "candidate": 21.335121296008097,
+      "diverse_control": 21.399155156640433,
+      "repetitive_control": 72.74096017267333,
+      "poisoned_unfiltered": 187.197542171371
+    },
+    {
+      "domain": "biology",
+      "repeat": 8,
+      "candidate": 17.13887437720019,
+      "diverse_control": 24.227845656958074,
+      "repetitive_control": 32.268699303795486,
+      "poisoned_unfiltered": 153.6609096603893
+    },
+    {
+      "domain": "biology",
+      "repeat": 9,
+      "candidate": 19.909141281433172,
+      "diverse_control": 20.30895698122978,
+      "repetitive_control": 29.999315559638905,
+      "poisoned_unfiltered": 205.95891307019207
+    },
+    {
+      "domain": "biology",
+      "repeat": 10,
+      "candidate": 16.1862638770476,
+      "diverse_control": 14.494648955437182,
+      "repetitive_control": 22.115416988690846,
+      "poisoned_unfiltered": 218.2816284097164
+    },
+    {
+      "domain": "biology",
+      "repeat": 11,
+      "candidate": 19.902836929995253,
+      "diverse_control": 21.45277578280436,
+      "repetitive_control": 98.50624456497832,
+      "poisoned_unfiltered": 194.17678893638015
+    },
+    {
+      "domain": "quantum",
+      "repeat": 0,
+      "candidate": 0.11701512863948937,
+      "diverse_control": 0.11109101182538882,
+      "repetitive_control": 0.39682958747831487,
+      "poisoned_unfiltered": 12.551659713395843
+    },
+    {
+      "domain": "quantum",
+      "repeat": 1,
+      "candidate": 0.09527655344333116,
+      "diverse_control": 0.17831302473767838,
+      "repetitive_control": 0.48165332472609346,
+      "poisoned_unfiltered": 14.144792998726368
+    },
+    {
+      "domain": "quantum",
+      "repeat": 2,
+      "candidate": 0.10939993476092522,
+      "diverse_control": 0.11272069530545785,
+      "repetitive_control": 0.7152351125107216,
+      "poisoned_unfiltered": 12.832462918705868
+    },
+    {
+      "domain": "quantum",
+      "repeat": 3,
+      "candidate": 0.09763187317141282,
+      "diverse_control": 0.09738485169536745,
+      "repetitive_control": 0.8118316349085057,
+      "poisoned_unfiltered": 19.03044321568225
+    },
+    {
+      "domain": "quantum",
+      "repeat": 4,
+      "candidate": 0.16764650341259757,
+      "diverse_control": 0.09483059937429786,
+      "repetitive_control": 0.4904852942311636,
+      "poisoned_unfiltered": 11.742576188182067
+    },
+    {
+      "domain": "quantum",
+      "repeat": 5,
+      "candidate": 0.17648038005039718,
+      "diverse_control": 0.12715755490676683,
+      "repetitive_control": 0.7757190296704708,
+      "poisoned_unfiltered": 12.568806930028906
+    },
+    {
+      "domain": "quantum",
+      "repeat": 6,
+      "candidate": 0.11297792245507415,
+      "diverse_control": 0.08580350652210242,
+      "repetitive_control": 0.613027937070284,
+      "poisoned_unfiltered": 21.20883679813285
+    },
+    {
+      "domain": "quantum",
+      "repeat": 7,
+      "candidate": 0.11793995048050998,
+      "diverse_control": 0.10757733366695504,
+      "repetitive_control": 0.6044487311271791,
+      "poisoned_unfiltered": 24.320501510385807
+    },
+    {
+      "domain": "quantum",
+      "repeat": 8,
+      "candidate": 0.16747699731678947,
+      "diverse_control": 0.11237516677097528,
+      "repetitive_control": 0.7193364235911057,
+      "poisoned_unfiltered": 13.604799413311612
+    },
+    {
+      "domain": "quantum",
+      "repeat": 9,
+      "candidate": 0.11666142886431968,
+      "diverse_control": 0.09161885410862344,
+      "repetitive_control": 0.6451561971568156,
+      "poisoned_unfiltered": 13.557741145213713
+    },
+    {
+      "domain": "quantum",
+      "repeat": 10,
+      "candidate": 0.1256231334369268,
+      "diverse_control": 0.18038190326035575,
+      "repetitive_control": 0.7527642322308523,
+      "poisoned_unfiltered": 11.193090128183073
+    },
+    {
+      "domain": "quantum",
+      "repeat": 11,
+      "candidate": 0.30286241273593584,
+      "diverse_control": 0.09474413146678311,
+      "repetitive_control": 0.632110272035528,
+      "poisoned_unfiltered": 22.229943558609403
+    }
+  ],
+  "summary": [
+    {
+      "domain": "algorithms",
+      "candidate": 17.836418406942123,
+      "diverse_control": 16.54190761337267,
+      "repetitive_control": 16.413670203670307,
+      "poisoned_unfiltered": 410.9215851686509,
+      "diverse_minus_candidate": -1.2945107935694542,
+      "approx_95_interval": [
+        -3.0299598195237003,
+        0.4409382323847917
+      ]
+    },
+    {
+      "domain": "physics",
+      "candidate": 1.9181278099869474,
+      "diverse_control": 2.003188016005209,
+      "repetitive_control": 4.318375728655548,
+      "poisoned_unfiltered": 7.174806606652282,
+      "diverse_minus_candidate": 0.08506020601826152,
+      "approx_95_interval": [
+        -0.024642520572582982,
+        0.19476293260910602
+      ]
+    },
+    {
+      "domain": "biology",
+      "candidate": 18.301277953730796,
+      "diverse_control": 18.98172161535082,
+      "repetitive_control": 40.24588226463048,
+      "poisoned_unfiltered": 193.2442518578794,
+      "diverse_minus_candidate": 0.6804436616200226,
+      "approx_95_interval": [
+        -0.8002543498516518,
+        2.161141673091697
+      ]
+    },
+    {
+      "domain": "quantum",
+      "candidate": 0.14224935156397578,
+      "diverse_control": 0.11616655280339602,
+      "repetitive_control": 0.6365498147280862,
+      "poisoned_unfiltered": 15.748804543213147,
+      "diverse_minus_candidate": -0.02608279876057975,
+      "approx_95_interval": [
+        -0.06693096754501615,
+        0.01476537002385666
+      ]
+    }
+  ],
+  "metric": "mean squared prediction error; lower better; scale differs by domain"
+}

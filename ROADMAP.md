@@ -1,5 +1,9 @@
 # Delivery gates
 
+## Computationally Verifiable Science v2 — experimental
+
+[Local pilot and detailed results](docs/science-v2.md): bounded typed papers, four trusted claim checkers, malicious-miner stress grid, independent anchor gate, confidential worker adapter, matched-size ridge learning and baseline vs optimized search. Next gates: real independently curated academic tasks, independently authored adaptive attackers, external ground truth, formal Lean adapter and legacy migration, scientific novelty and nontrivial utility assessment, persistent signed admission/cutoff and audit logs, attestation and scorer/royalty integration. Keep production payments disabled.
+
 The local macOS suite exercises a signed submission through Lean and paired training. The original [27-test hosted baseline](https://github.com/ronezra3/research-factory/actions/runs/50945248799) predates these changes. Check [Actions](https://github.com/ronezra3/research-factory/actions) for remote status.
 
 | Phase | Local evidence | Required before deployment |

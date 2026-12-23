@@ -1,0 +1,26 @@
+{
+  "trials": 1500,
+  "candidates_each_trial": 256,
+  "hidden_examples": 128,
+  "true_effect": 0,
+  "false_discovery": {
+    "preregistered_one_hidden": {
+      "count": 78,
+      "rate": 0.052
+    },
+    "leaked_select_best_nominal": {
+      "count": 1500,
+      "rate": 1.0
+    },
+    "all_candidates_bonferroni": {
+      "count": 51,
+      "rate": 0.034
+    },
+    "leaked_select_best_effect_10pp": {
+      "count": 1444,
+      "rate": 0.9626666666666667
+    }
+  },
+  "mean_leaked_best_accuracy": 0.6246197916666667,
+  "mean_independent_selected_accuracy": 0.5013385416666667
+}

@@ -41,3 +41,17 @@ jobs:
           lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Nat.Basic
       - run: python -m pytest -q
       - run: python demo.py
+
+  science-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install cryptography==51.0.1 numpy==2.2.0 scikit-learn==1.8.0
+      - run: python -m unittest discover -s tests -p 'test_*science.py'
+      - run: python -m science.experiment --dev 5 --test 10 --output /tmp/science-v2.json

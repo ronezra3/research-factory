@@ -1,0 +1,52 @@
+{
+  "specialists": [
+    {
+      "domain": "algorithms",
+      "problems": 500,
+      "heuristic_optimal": 174,
+      "specialist_optimal": 500,
+      "specialist_verified": 500,
+      "median_heuristic_us": 2.444,
+      "median_specialist_us": 25.133,
+      "mean_claim_gain": 29.38,
+      "mean_heuristic_gap": 4.232
+    },
+    {
+      "domain": "physics",
+      "problems": 500,
+      "heuristic_optimal": 109,
+      "specialist_optimal": 500,
+      "specialist_verified": 500,
+      "median_heuristic_us": 7.0855,
+      "median_specialist_us": 198.5175,
+      "mean_claim_gain": 1,
+      "mean_heuristic_gap": null
+    },
+    {
+      "domain": "biology",
+      "problems": 500,
+      "heuristic_optimal": 17,
+      "specialist_optimal": 500,
+      "specialist_verified": 500,
+      "median_heuristic_us": 0.681,
+      "median_specialist_us": 5.168,
+      "mean_claim_gain": 22.254,
+      "mean_heuristic_gap": 16.742
+    },
+    {
+      "domain": "quantum",
+      "problems": 500,
+      "heuristic_optimal": 10,
+      "specialist_optimal": 500,
+      "specialist_verified": 500,
+      "median_heuristic_us": 15.108,
+      "median_specialist_us": 45.558,
+      "mean_claim_gain": 12.56,
+      "mean_heuristic_gap": 7.604
+    }
+  ],
+  "multidisciplinary_papers": 500,
+  "multi_all_four_verified": 500,
+  "multi_verified_claims": 2000,
+  "note": "Generalist is a dispatcher over specialist search engines, not an independently trained LLM. Heuristic is a genuine cheap search, not a malicious miner."
+}

@@ -1,0 +1,16 @@
+{
+  "quantum": {
+    "pairs": 2500,
+    "independent_true": 1319,
+    "independent_false": 1181,
+    "disagreements": 0,
+    "seconds": 0.09328251899933093
+  },
+  "algorithms": {
+    "pairs": 2500,
+    "independent_true": 1258,
+    "independent_false": 1242,
+    "disagreements": 0,
+    "seconds": 1.2409824440001103
+  }
+}

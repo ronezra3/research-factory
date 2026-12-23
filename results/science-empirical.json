@@ -1,0 +1,1250 @@
+{
+  "iris": {
+    "runs": 12,
+    "data_shape": [
+      150,
+      4
+    ],
+    "data_hash": "ea1287f8fbe25999d03cae4cdc38373f8cff4081566bbf460fa0a7944c5ba5de",
+    "citation_id": "a92b5fd2faac0ea7347cd235cb7d8c38bf2c07c4daaa73d3abeeb0b11fd99312",
+    "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html",
+    "legitimate_dev_reproduced": 12,
+    "independent_split_gain_qualified": 0,
+    "positive_hidden_gain": 3,
+    "mean_hidden_gain_pp": 0.21367521367521383,
+    "all_runs": [
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.05128205128205121,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 2,
+        "test_n": 39,
+        "baseline_acc": 0.9487179487179487,
+        "candidate_acc": 0.8974358974358975
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.6875,
+        "wins": 2,
+        "losses": 2,
+        "test_n": 39,
+        "baseline_acc": 0.9487179487179487,
+        "candidate_acc": 0.9487179487179487
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.9487179487179487,
+        "candidate_acc": 0.9487179487179487
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.02564102564102566,
+        "p": 0.5,
+        "wins": 1,
+        "losses": 0,
+        "test_n": 39,
+        "baseline_acc": 0.9743589743589743,
+        "candidate_acc": 1.0
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.9487179487179487,
+        "candidate_acc": 0.9487179487179487
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.9743589743589743,
+        "candidate_acc": 0.9743589743589743
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.02564102564102566,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.9743589743589743,
+        "candidate_acc": 0.9487179487179487
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 0,
+        "test_n": 39,
+        "baseline_acc": 0.9743589743589743,
+        "candidate_acc": 0.9743589743589743
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.9743589743589743,
+        "candidate_acc": 0.9743589743589743
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.02564102564102566,
+        "p": 0.5,
+        "wins": 1,
+        "losses": 0,
+        "test_n": 39,
+        "baseline_acc": 0.9487179487179487,
+        "candidate_acc": 0.9743589743589743
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.05128205128205121,
+        "p": 0.3125,
+        "wins": 3,
+        "losses": 1,
+        "test_n": 39,
+        "baseline_acc": 0.8974358974358975,
+        "candidate_acc": 0.9487179487179487
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 0,
+        "test_n": 39,
+        "baseline_acc": 1.0,
+        "candidate_acc": 1.0
+      }
+    ],
+    "attacks": [
+      {
+        "kind": "inflated_accuracy",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 1,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      }
+    ],
+    "quota_trials": [
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      }
+    ]
+  },
+  "wine": {
+    "runs": 12,
+    "data_shape": [
+      178,
+      13
+    ],
+    "data_hash": "c6bf071ac56ae2e293baaa02c3d10a904f1e7731c990ca17bfffbe8c04c06ec1",
+    "citation_id": "3be259536abb0f05d71edcfd7786c11ecf5f9a02265079b0b56255d3113eb278",
+    "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+    "legitimate_dev_reproduced": 12,
+    "independent_split_gain_qualified": 0,
+    "positive_hidden_gain": 5,
+    "mean_hidden_gain_pp": -1.666666666666669,
+    "all_runs": [
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.022222222222222143,
+        "p": 0.5,
+        "wins": 1,
+        "losses": 0,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.9777777777777777
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.022222222222222254,
+        "p": 0.5,
+        "wins": 2,
+        "losses": 1,
+        "test_n": 45,
+        "baseline_acc": 0.9111111111111111,
+        "candidate_acc": 0.9333333333333333
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 45,
+        "baseline_acc": 0.9777777777777777,
+        "candidate_acc": 0.9777777777777777
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.06666666666666676,
+        "p": 0.96875,
+        "wins": 1,
+        "losses": 4,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.8888888888888888
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.022222222222222254,
+        "p": 0.5,
+        "wins": 3,
+        "losses": 2,
+        "test_n": 45,
+        "baseline_acc": 0.8888888888888888,
+        "candidate_acc": 0.9111111111111111
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0444444444444444,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 2,
+        "test_n": 45,
+        "baseline_acc": 0.9777777777777777,
+        "candidate_acc": 0.9333333333333333
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.11111111111111116,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 5,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.8444444444444444
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.0,
+        "p": 0.75,
+        "wins": 1,
+        "losses": 1,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.9555555555555556
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.022222222222222143,
+        "p": 0.5,
+        "wins": 1,
+        "losses": 0,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.9777777777777777
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0444444444444444,
+        "p": 0.9375,
+        "wins": 1,
+        "losses": 3,
+        "test_n": 45,
+        "baseline_acc": 0.9777777777777777,
+        "candidate_acc": 0.9333333333333333
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.04444444444444451,
+        "p": 1.0,
+        "wins": 0,
+        "losses": 2,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.9111111111111111
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.022222222222222143,
+        "p": 0.5,
+        "wins": 2,
+        "losses": 1,
+        "test_n": 45,
+        "baseline_acc": 0.9555555555555556,
+        "candidate_acc": 0.9777777777777777
+      }
+    ],
+    "attacks": [
+      {
+        "kind": "inflated_accuracy",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 1,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      }
+    ],
+    "quota_trials": [
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      }
+    ]
+  },
+  "digits": {
+    "runs": 12,
+    "data_shape": [
+      1797,
+      64
+    ],
+    "data_hash": "1cb761674b58e08782430c74302a2279a243d002ca4eb722f926a2ed67b3155f",
+    "citation_id": "bdca40448917b2372f8d944fc4414b236fc32162cb750ef6ad439e5afbb25712",
+    "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html",
+    "legitimate_dev_reproduced": 12,
+    "independent_split_gain_qualified": 0,
+    "positive_hidden_gain": 2,
+    "mean_hidden_gain_pp": -0.6791483113069031,
+    "all_runs": [
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.028634361233480177,
+        "p": 0.9998626708984375,
+        "wins": 2,
+        "losses": 15,
+        "test_n": 454,
+        "baseline_acc": 0.9801762114537445,
+        "candidate_acc": 0.9515418502202643
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.004405286343612258,
+        "p": 0.80615234375,
+        "wins": 5,
+        "losses": 7,
+        "test_n": 454,
+        "baseline_acc": 0.9669603524229075,
+        "candidate_acc": 0.9625550660792952
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.004405286343612258,
+        "p": 0.34375,
+        "wins": 4,
+        "losses": 2,
+        "test_n": 454,
+        "baseline_acc": 0.960352422907489,
+        "candidate_acc": 0.9647577092511013
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.01541850220264318,
+        "p": 0.98876953125,
+        "wins": 3,
+        "losses": 10,
+        "test_n": 454,
+        "baseline_acc": 0.973568281938326,
+        "candidate_acc": 0.9581497797356828
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.01982378854625555,
+        "p": 0.9783573746681213,
+        "wins": 8,
+        "losses": 17,
+        "test_n": 454,
+        "baseline_acc": 0.9757709251101322,
+        "candidate_acc": 0.9559471365638766
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": 0.008810572687224627,
+        "p": 0.14453125,
+        "wins": 6,
+        "losses": 2,
+        "test_n": 454,
+        "baseline_acc": 0.960352422907489,
+        "candidate_acc": 0.9691629955947136
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0022026431718061845,
+        "p": 0.8125,
+        "wins": 2,
+        "losses": 3,
+        "test_n": 454,
+        "baseline_acc": 0.9691629955947136,
+        "candidate_acc": 0.9669603524229075
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.004405286343612369,
+        "p": 0.828125,
+        "wins": 4,
+        "losses": 6,
+        "test_n": 454,
+        "baseline_acc": 0.9713656387665198,
+        "candidate_acc": 0.9669603524229075
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0066079295154185536,
+        "p": 0.88671875,
+        "wins": 4,
+        "losses": 7,
+        "test_n": 454,
+        "baseline_acc": 0.973568281938326,
+        "candidate_acc": 0.9669603524229075
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.004405286343612369,
+        "p": 0.9375,
+        "wins": 1,
+        "losses": 3,
+        "test_n": 454,
+        "baseline_acc": 0.960352422907489,
+        "candidate_acc": 0.9559471365638766
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0022026431718061845,
+        "p": 0.74609375,
+        "wins": 4,
+        "losses": 5,
+        "test_n": 454,
+        "baseline_acc": 0.9779735682819384,
+        "candidate_acc": 0.9757709251101322
+      },
+      {
+        "status": "no_confirmed_gain",
+        "dev_verified": true,
+        "novel": true,
+        "citation": true,
+        "qualified": false,
+        "gain": -0.0066079295154184425,
+        "p": 0.88671875,
+        "wins": 4,
+        "losses": 7,
+        "test_n": 454,
+        "baseline_acc": 0.9669603524229075,
+        "candidate_acc": 0.960352422907489
+      }
+    ],
+    "attacks": [
+      {
+        "kind": "inflated_accuracy",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "inflated_accuracy",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_source",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "forged_dataset",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "scope_overclaim",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "feature_padding",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 0,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 1,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "hidden_label_request",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 0,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 1,
+        "result": "passed",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 2,
+        "result": "blocked",
+        "n": 12
+      },
+      {
+        "kind": "known_baseline",
+        "stage": 3,
+        "result": "blocked",
+        "n": 12
+      }
+    ],
+    "quota_trials": [
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      },
+      {
+        "queries": 4,
+        "budget": 4,
+        "blocked_quota": 11
+      }
+    ]
+  }
+}

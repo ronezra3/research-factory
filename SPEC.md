@@ -1,5 +1,9 @@
 # Research Factory — Product and Technical Specification
 
+## Version 2 direction — Computationally Verifiable Science
+
+The objective is no longer limited to mathematics: use one paper format for computationally verifiable claims across disciplines. Require explicit scopes, immutable inputs, machine-checkable evidence and independent falsification by validator-controlled checkers. A valid model-relative result is not necessarily a fact about nature, novel research, or measured model uplift. Keep these decisions separate. Open submissions with no independent reference can be conditionally checked but receive no reward until the reference and evaluation are approved. Unknown verifiers fail closed. The v2 local pilot is documented in [science-v2](docs/science-v2.md); the remaining sections describe the existing v1 math implementation and common security/economic requirements. All original confidentiality and manual release requirements continue to apply.
+
 ## 1. Mission
 
 Build Research Factory, a decentralized scientific research subnet on Bittensor.

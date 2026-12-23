@@ -1,0 +1,56 @@
+{
+  "quantum": {
+    "cases": 240,
+    "indexed_rules": 51,
+    "identical_optimal_length": 240,
+    "old_median_us": 262.324,
+    "new_median_us": 13.6355,
+    "old_mean_work": 693.8,
+    "new_mean_work": 68.36666666666666,
+    "budget_results": {
+      "30": {
+        "old_completed": 0,
+        "new_completed": 92
+      },
+      "100": {
+        "old_completed": 32,
+        "new_completed": 185
+      },
+      "300": {
+        "old_completed": 93,
+        "new_completed": 239
+      },
+      "1000": {
+        "old_completed": 180,
+        "new_completed": 240
+      }
+    }
+  },
+  "algorithms": {
+    "cases": 240,
+    "indexed_rules": 156,
+    "identical_optimal_length": 240,
+    "old_median_us": 859.1695,
+    "new_median_us": 12.779,
+    "old_mean_work": 1707.9375,
+    "new_mean_work": 51.80416666666667,
+    "budget_results": {
+      "30": {
+        "old_completed": 0,
+        "new_completed": 103
+      },
+      "100": {
+        "old_completed": 0,
+        "new_completed": 206
+      },
+      "300": {
+        "old_completed": 52,
+        "new_completed": 239
+      },
+      "1000": {
+        "old_completed": 112,
+        "new_completed": 240
+      }
+    }
+  }
+}

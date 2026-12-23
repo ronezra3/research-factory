@@ -1,5 +1,9 @@
 # Threat model
 
+## Science v2 extension
+
+Treat miner-controlled prose and certificates as untrusted data. V2 does not execute submissions. Bound JSON bytes, depth, nodes, integers, text, paper claims and checker work. Independent reference approval mitigates miner-invented baselines; it cannot itself establish scientific originality or experimental truth. The local worker signs aggregate status bound to the policy, miner and ciphertext manifest but shares the host address space; no production secrets, privacy guarantee, or weights. Its in-memory quota and registry are not durable and the reference registry is an assumed trusted input. Unknown claim types fail closed. Remaining attacks include semantic equivalence across models, malicious reference approval, consensus/worker compromise, adversarial LLM prose, distribution shift and real-world evidence fabrication.
+
 Miners can submit malicious proofs, aliases, forged edges or copied work. Treat syntax, time, memory and graph size as separate controls. Independent wallets may collude. Excluding direct self-payment cannot establish common ownership.
 
 An object administrator can delete or replay records. Bind a trusted manifest to the object and epoch. A compromised worker or host can read memory and manipulate scores. Local signatures authenticate a signer only. Ordinary validators must never run the worker in production. Require fresh attestation bound to the session and policy before unwrapping any keys.

@@ -29,7 +29,7 @@ def audit(records):
     history = library()
     goals = tasks(records[0]["seed"])
     checked = verify(history + miners() + goals, 120)
-    if any(not c.bonus for c in checked.values()):
+    if any(not c.graph_matches for c in checked.values()):
         raise ValueError("reference citation mismatch")
     pairs = dict.fromkeys(
         (i, t) for r in arms.values() for i, t in enumerate(r["terms"])

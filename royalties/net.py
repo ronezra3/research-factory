@@ -16,7 +16,7 @@ class Removal:
     solved: str
     verified: bool
     novel: bool
-    graph: bool
+    graph: bool  # Signed audit metadata, not a reward multiplier.
 
 
 @dataclass(frozen=True)
@@ -50,7 +50,7 @@ def message(policy, runs, parents, owners, budget):
         budget=budget,
     )
     return (
-        b"rf.free.net.v1"
+        b"rf.free.net.v2"
         + json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     )
 
@@ -80,7 +80,7 @@ def evaluate_net(policy, runs, signature, worker, budget, parents, owners):
 
 
 def tactic_message(policy, runs, parents, owners, budget):
-    return b"rf.tactics.holm.v1" + message(policy, runs, parents, owners, budget)
+    return b"rf.tactics.holm.v2" + message(policy, runs, parents, owners, budget)
 
 
 def evaluate_tactics(policy, runs, signature, worker, budget, parents, owners):
@@ -129,7 +129,7 @@ def _settle(policy, runs, budget, parents, owners, n, adjusted):
                 and e.lower_micro
                 and (adjusted is None or adjusted[r.uid] <= 0.05)
             ):
-                raw[r.uid] = e.lower_micro * (105 if r.graph else 100) // 100
+                raw[r.uid] = e.lower_micro
         total = sum(raw.values())
         cap = min(total, package.lower_micro)
         for uid, w in raw.items():

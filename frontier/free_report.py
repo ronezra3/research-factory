@@ -57,7 +57,7 @@ def report(seed, records):
             owners[u.uid] = name
             parents[u.uid] = checked[u.name].dependencies
             removed.append(
-                Removal(u.uid, bits[f"without{i}"], True, False, checked[u.name].bonus)
+                Removal(u.uid, bits[f"without{i}"], True, False, checked[u.name].graph_matches)
             )
         runs.append(PackageRun(bits["base"], bits[name], tuple(removed)))
     policy = Policy(2, benchmark_steps=24)
@@ -68,7 +68,7 @@ def report(seed, records):
     )
     return dict(
         seed=seed,
-        protocol="rf.free.net.v1",
+        protocol="rf.free.net.v2",
         arms=stats,
         primary=asdict(effect(bits["research"], bits["volume"])),
         units={

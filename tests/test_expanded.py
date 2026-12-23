@@ -56,7 +56,7 @@ def test_induction_and_bounded_hypothesis():
     ]
     result = verify(batch)
     assert "Nat.rec" in result["ind"].constants
-    assert result["ref"].bonus and result["ref"].dependencies == ("mono",)
+    assert result["ref"].graph_matches and result["ref"].dependencies == ("mono",)
 
 
 @pytest.mark.parametrize(

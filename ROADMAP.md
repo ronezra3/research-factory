@@ -12,7 +12,7 @@ The local macOS suite exercises a signed submission through Lean and paired trai
 | 6 Testnet | [Affine review](docs/affine.md), SDK 11.3.16 offline commitment and weight intents, epoch-signed beneficiary snapshots | Designated testnet subnet and registered wallets, finality handling, Sybil trials and independently replayed validator decisions |
 | 7 Commercial | Versioned local catalog, signed payment fixture, download and training grants, signed per-order net-profit reconciliation, persistent access counters | External payment provider, service isolation, reconciliation and production monitoring |
 
-All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. The pilot withholds novelty automatically. Never substitute a manually invented score for a measured result.
+Scoring update: all reward and sale-assessment paths use utility-only weights. Verified dependency graphs still determine royalties; graph-match flags remain audit metadata. Updated signing domains distinguish the new rules from legacy evidence. All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. The pilot withholds novelty automatically. Never substitute a manually invented score for a measured result.
 
 ## Frontier 4 · local evidence
 

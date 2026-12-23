@@ -15,7 +15,7 @@ class Evidence:
     error: int
     verified: bool
     novel: bool
-    graph: bool
+    graph: bool  # Signed audit metadata, not a reward multiplier.
 
 
 @dataclass(frozen=True)
@@ -27,7 +27,7 @@ class Rewards:
 
 
 def payload(policy, record):
-    return b"rf.evidence.v1" + sha256(policy.message()).digest() + encode(record)
+    return b"rf.evidence.v2" + sha256(policy.message()).digest() + encode(record)
 
 
 def attest(policy, record, signer):
@@ -51,7 +51,7 @@ def evaluate(policy, entries, signatures, worker_key, budget, parents, authors):
         seen.add(r.uid)
         lower = r.marginal - 2 * r.error
         if r.verified and r.novel and lower > 0:
-            weights[r.uid] = lower * (105 if r.graph else 100)
+            weights[r.uid] = lower
     return Rewards(
         weights,
         allocate(budget, weights, parents, authors, policy.royalty_bps),

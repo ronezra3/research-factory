@@ -34,7 +34,7 @@ def dependency_checks(pairs, history):
     allowed = {u.name for u in history}
     if history:
         checks = verify(history, 120)
-        if any(not r.bonus for r in checks.values()):
+        if any(not r.graph_matches for r in checks.values()):
             raise ValueError("unverified historical edge")
     candidates = {}
     for i, (unit, text) in enumerate(pairs):

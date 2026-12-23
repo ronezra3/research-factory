@@ -84,15 +84,10 @@ def assess(
         return score(rows, hidden, policy.training_steps, seed)
 
     impact = measure(ids, utility, repeats)
-    eligible = impact.weights()
-    weights = {
-        u.name: w * (105 if set(u.dependencies) == set(graph[u.name]) else 100)
-        for u in named
-        if (w := eligible.get(u.name))
-    }
+    weights = impact.weights()
     # Bind the private input snapshot and exact measurements to the revenue authorization.
     record = {
-        "class": "rf.mse.v2",
+        "class": "rf.mse.v3",
         "snapshot": sha256(snapshot.message()).hexdigest(),
         "authority": authority.public_bytes_raw().hex(),
         "manifest": sha256(encode(manifest)).hexdigest(),

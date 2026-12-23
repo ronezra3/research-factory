@@ -23,6 +23,9 @@ def test_signed_net_rewards_debit_regressions_and_cap_overlap():
     assert result.rewards.payouts == {"lab": 850, "retired": 150}
     assert result.units["z"].lost == 12 and result.units["z"].net == -12
     assert sum(result.rewards.weights.values()) == 6 * 1_000_000
+    # Audit metadata must not bias even capped weights or historical royalties.
+    mismatch = replace(a, removed=(replace(rows[0], graph=False), *rows[1:]))
+    assert evaluate(mismatch).rewards == result.rewards
     assert evaluate(replace(a, baseline="0011" * 6)).rewards.payouts == {}
     assert (
         evaluate(
@@ -102,4 +105,7 @@ def test_large_contest_requires_holm_significance_and_separate_signature():
         evaluate(key.sign(message(policy, runs, parents, owners, 100)))
     out = evaluate(key.sign(tactic_message(policy, runs, parents, owners, 100)))
     assert out.rewards.payouts == {"0": 100}
+    flipped = [replace(r, removed=tuple(replace(u, graph=False) for u in r.removed)) for r in runs]
+    sig = key.sign(tactic_message(policy, flipped, parents, owners, 100))
+    assert evaluate_tactics(policy, flipped, sig, key.public_key(), 100, parents, owners).rewards == out.rewards
     assert out.units["u1"].lower_micro > 0 and "u1" not in out.rewards.weights

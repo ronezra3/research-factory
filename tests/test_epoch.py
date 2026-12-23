@@ -64,7 +64,7 @@ def test_replay_requires_exact_coverage_and_independent_agreement(tmp_path):
     validators = [Key.generate() for _ in range(3)]
     keys = [k.public_key() for k in validators]
 
-    def signed(i, score):
+    def signed(i, score, graph=True):
         v = Verdict(
             fingerprint(boundary[0]),
             fingerprint(items[i].manifest),
@@ -72,7 +72,7 @@ def test_replay_requires_exact_coverage_and_independent_agreement(tmp_path):
             True,
             score,
             1,
-            True,
+            graph,
         )
         return v, worker.sign(v.message())
 
@@ -90,13 +90,18 @@ def test_replay_requires_exact_coverage_and_independent_agreement(tmp_path):
 
     expected = run(records)
     assert expected == run(records[::-1])
+    assert expected.allocations == ((4, 3), (8, 9))
     assert expected.shares() == {4: Fraction(1, 4), 8: Fraction(3, 4)}
+    assert run([signed(0, 5, False), records[1]]).allocations == expected.allocations
     for bad in (records[:1], [records[0]] * 2, records + [signed(2, 5)]):
         with pytest.raises(ValueError):
             run(bad)
     with pytest.raises(InvalidSignature):
         run([(replace(records[0][0], score=999), records[0][1]), records[1]])
     votes = [endorse(expected, k) for k in validators]
+    legacy = (votes[0][0], validators[0].sign(b"rf.decision.v1" + encode(expected)))
+    with pytest.raises(InvalidSignature):
+        quorum(expected, [legacy, votes[1]], keys, 2)
     assert quorum(expected, votes[:2], keys, 2)
     with pytest.raises(ValueError):
         quorum(expected, [votes[0], votes[0]], keys, 2)

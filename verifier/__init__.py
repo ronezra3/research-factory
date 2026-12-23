@@ -74,7 +74,7 @@ class Result:
     dependencies: tuple
     constants: tuple
     canonical: str
-    bonus: bool
+    graph_matches: bool
     library_matches: tuple
     instances: tuple = ()
     axioms: tuple = ()

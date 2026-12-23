@@ -20,7 +20,7 @@ class Decision:
         return {uid: Fraction(w, total) for uid, w in self.allocations if w}
 
     def message(self):
-        return b"rf.decision.v1" + encode(self)
+        return b"rf.decision.v2" + encode(self)
 
 
 def replay(policy, boundary, authority, worker, records, registration):
@@ -56,9 +56,7 @@ def replay(policy, boundary, authority, worker, records, registration):
         weight = 0
         if verdict.verified and verdict.novel:
             accepted.append(token)
-            weight = max(0, verdict.score - 2 * verdict.error) * (
-                105 if verdict.graph else 100
-            )
+            weight = max(0, verdict.score - 2 * verdict.error)
         allocations.append((registration[members[token]], weight))
     if seen.keys() != members.keys():
         raise ValueError("incomplete epoch")

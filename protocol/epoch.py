@@ -44,7 +44,7 @@ class Verdict:
     novel: bool
     score: int
     error: int
-    graph: bool
+    graph: bool  # Signed audit metadata, not a reward multiplier.
 
     def message(self):
-        return b"rf.verdict.epoch.v1" + encode(self)
+        return b"rf.verdict.epoch.v2" + encode(self)

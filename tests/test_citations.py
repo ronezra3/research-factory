@@ -33,10 +33,18 @@ def test_negative_zero_and_fractional_utility():
     assert distribute(100, {"red": 0}, parents, owners, 3000).reserve == 100
 
 
-def test_end_to_end_lean_lineage_and_true_coalition_utility():
-    from citation_study import study
+def test_end_to_end_lean_lineage_and_true_coalition_utility(monkeypatch):
+    import citation_study
 
-    r = study()
+    original = citation_study.assess
+
+    def check(*args, **kwargs):
+        report = original(*args, **kwargs)
+        assert report.weights == report.impact.weights()
+        return report
+
+    monkeypatch.setattr(citation_study, "assess", check)
+    r = citation_study.study()
     assert r["evaluations"] == 32
     assert r["lineage_table_lookups"] == 128
     lineage = r["fixed_proof_availability"]
@@ -96,3 +104,45 @@ def test_sale_requires_authenticated_epoch_links_when_grouping_aliases():
         resolve(5, key.public_key())
     with pytest.raises(InvalidSignature):
         resolve(4, Ed25519PrivateKey.generate().public_key())
+
+
+def test_sale_weights_ignore_declaration_match(monkeypatch):
+    """Synthetic accounting fixture; no claim of actual proof verification."""
+    from types import SimpleNamespace
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from confidential_worker import citations
+    from protocol import Unit, Package, Policy
+    from miner import submit
+    from storage import Vault
+    from verifier.archive import namespace
+    from royalties.citations import Beneficiaries
+
+    policy = Policy(42, training_steps=2, benchmark_steps=8)
+    first = Unit("first", "2 + 8 = 10", "rfl", "2 + 8 = 10")
+    second = Unit("second", "7 + 3 = 10", "rfl", "7 + 3 = 10", ("old",))
+    vault = Vault({})
+    obj = submit(vault, Package("lab", 42, "CC0", "lab", (first, second)))
+    a, b = [u.name for u in namespace(obj, [first, second])]
+    # Both proofs use old, but the first declaration omits that dependency.
+    graph = {a: ("old",), b: ("old",), "old": ()}
+    owners = {a: "lab", b: "lab", "old": "retired"}
+    archive = SimpleNamespace(vault=vault, graph=lambda: (graph, owners))
+    controls = [
+        Unit("controlA", "2 + 3 = 5", "rfl", "2 + 3 = 5"),
+        Unit("controlB", "4 + 6 = 10", "rfl", "4 + 6 = 10"),
+    ]
+    holdout = [Unit("hidden", "8 + 8 = 16", "rfl", "8 + 8 = 16")]
+    key = Ed25519PrivateKey.generate()
+    snapshot = Beneficiaries(42, (("lab", "lab"), ("retired", "retired")))
+    # Isolate accounting from Lean and training with deterministic test inputs.
+    monkeypatch.setattr(citations, "verify", lambda *args: None)
+    monkeypatch.setattr(
+        citations, "score",
+        lambda rows, *args: 100 * sum(row in ((2, 8, 10), (7, 3, 10)) for row in rows),
+    )
+    report = citations.assess(
+        archive, obj, policy, controls, holdout, snapshot=snapshot,
+        signature=key.sign(snapshot.message()), authority=key.public_key(),
+    )
+    assert report.weights == {a: 100, b: 100}
+    assert report.split(1000).balances() == {"lab": 700, "retired": 300}

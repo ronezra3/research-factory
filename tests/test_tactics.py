@@ -21,7 +21,7 @@ def test_certify_tactic_chains_and_dependencies():
     ]
     checks = verify(data)
     assert checks["lift"].dependencies == ("swap",)
-    assert all(r.bonus for r in checks.values())
+    assert all(r.graph_matches for r in checks.values())
 
 
 @pytest.mark.parametrize(

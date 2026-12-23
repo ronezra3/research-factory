@@ -86,7 +86,7 @@ def certify(rows):
                 )
             )
     checks = verify([r.unit for r in rows] + extensions, 120)
-    if len(checks) != 256 or any(not checks[u.name].bonus for u in extensions):
+    if len(checks) != 256 or any(not checks[u.name].graph_matches for u in extensions):
         raise ValueError("incomplete verification")
     return [
         bool(result[r.unit.name].instances or result[r.unit.name].library_matches)

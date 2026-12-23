@@ -2,7 +2,7 @@
 
 1. A policy authority signs an epoch and its finite budgets. The miner supplies a licensed package with named knowledge units and declares formal references separately from inspiration.
 2. Encrypt locally. An object store holds ciphertext. A local worker with access to separate keys decrypts and checks admission, orders the dependency DAG and asks Lean to check propositions.
-3. A private registry compares elaborated statements. Verified term references govern attribution. A discrepancy forfeits the bonus. Unknown or cyclic declarations are invalid inputs.
+3. A private registry compares elaborated statements. Verified term references govern attribution. Record declaration discrepancies for audit; use actual verified dependencies for attribution. Graph agreement does not change utility weight. Unknown or cyclic declarations are invalid inputs.
 4. The validator checks an aggregate signature against a pinned worker identity. Proof success alone authorizes no payment. A future evaluator must supply measured, confidence-adjusted utility and novelty eligibility before accounting.
 5. Settlement, licensing and public release operate on separate ledgers. Never reuse settlement authority as release authority.
 

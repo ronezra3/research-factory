@@ -139,9 +139,7 @@ Compare the miner's declared graph with dependencies automatically extracted fro
 
 Distinguish formally verifiable dependencies from intellectual inspiration and historical attribution, which cannot always be automatically proven.
 
-A miner submitting an incorrect dependency graph loses the dependency verification bonus.
-
-Confirmed fraudulent submissions may be disqualified completely.
+A miner's declared graph is audit metadata only. Correctable discrepancies do not adjust the utility score; use the graph extracted from verified proof terms for attribution and royalties. Unknown or cyclic declarations still fail admission. Review suspected fabricated or omitted dependencies. Confirmed fraudulent submissions may be disqualified completely.
 
 The global scientific dependency structure should be represented as a directed acyclic graph (DAG).
 
@@ -244,8 +242,7 @@ Reward computation must incorporate:
 - Novelty eligibility.
 - Measured marginal model uplift.
 - Statistical confidence.
-- Verified dependencies.
-- Dependency verification bonuses.
+- Verified dependencies for attribution and fraud review, not a score multiplier.
 - Historical research royalties.
 
 The primary reward signal should be measurable research utility.

@@ -55,7 +55,7 @@ def _evaluate(policy, manifest, vault, worker, controls, secret, registry):
         sha256(policy.message()).hexdigest(),
         sha256(encode(manifest)).hexdigest(),
         len(units),
-        sum(x.bonus for x in results.values()),
+        sum(x.graph_matches for x in results.values()),
         sum(bool(x.library_matches or x.instances) for x in results.values()),
     )
     entries = tuple(
@@ -65,7 +65,7 @@ def _evaluate(policy, manifest, vault, worker, controls, secret, registry):
             ceil(report.standard_errors[u.uid]),
             True,
             False,
-            results[u.name].bonus,
+            results[u.name].graph_matches,
         )
         for u in units
     )

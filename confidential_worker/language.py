@@ -76,7 +76,7 @@ def _evaluate(p, obj, vault, secret):
                     Unit(name + "app", row.statement, proof, "instance", (dep,))
                 )
     proofs = verify(list(units) + samples, p.seconds)
-    if not all(r.bonus for r in proofs.values()):
+    if not all(r.graph_matches for r in proofs.values()):
         raise ValueError("unexpected formal dependencies")
     trials = [
         run_trial(data, i, steps=p.training_steps, architecture="transformer")

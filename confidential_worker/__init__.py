@@ -33,7 +33,7 @@ class Worker:
             sha256(policy.message()).hexdigest(),
             sha256(encode(manifest)).hexdigest(),
             len(results),
-            sum(r.bonus for r in results.values()),
+            sum(r.graph_matches for r in results.values()),
             sum(bool(r.library_matches or r.instances) for r in results.values()),
         )
         return receipt, self.signer.sign(receipt.message())

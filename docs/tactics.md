@@ -22,7 +22,7 @@ diff results/tactics.json /tmp/rf-tactics-audit.json
 
 Use a fresh output path for new generations. The runner resumes a partial JSONL file at complete batch boundaries. Use the last two commands to reproduce the archived scores with Lean alone. The public dataset must be retired for future experiments. The score checks generated code against its statement, independent of reference text. Identical statement and answer pairs are verified once and reused across arms. All 52 batches must be present exactly once. A correct answer in a different arm cannot fill a missing prediction.
 
-The signed reward class rf.tactics.holm.v1 accepts two four-unit packages from distinct beneficiaries. Each package must beat the baseline after two block standard errors. Each individual weight requires verified correctness, reviewed novelty, a positive discounted removal effect and Holm-adjusted p at most 0.05. Graph bonuses and package caps still apply. The signed aggregate is a local simulation. The benchmark contains known mathematics and has no approved novelty. Negative effects cannot earn rewards. Actual payments are disabled.
+The signed reward class rf.tactics.holm.v2 accepts two four-unit packages from distinct beneficiaries. Each package must beat the baseline after two block standard errors. Each individual weight requires verified correctness, reviewed novelty, a positive discounted removal effect and Holm-adjusted p at most 0.05. Package caps still apply; dependency declaration agreement does not alter scores. The signed aggregate is a local simulation. The benchmark contains known mathematics and has no approved novelty. Negative effects cannot earn rewards. Actual payments are disabled.
 
 ## Measurements
 

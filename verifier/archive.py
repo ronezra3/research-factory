@@ -17,7 +17,7 @@ class Entry:
     uid: str
     classification: str
     library_match: bool
-    graph_bonus: bool
+    graph_matches: bool
     dependencies: tuple
     owner: str
     corpus: str
@@ -126,7 +126,7 @@ class Archive:
                     u.name,
                     label,
                     bool(r.library_matches or r.instances),
-                    r.bonus,
+                    r.graph_matches,
                     r.dependencies,
                     package.miner,
                     corpus,

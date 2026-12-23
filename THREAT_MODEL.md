@@ -6,6 +6,10 @@ An object administrator can delete or replay records. Bind a trusted manifest to
 
 Residual risks include timing and size leakage, hidden benchmark inference, rollback, compromised build dependencies, hardware side channels and redistribution by licensed buyers. Keep benchmarks and rejected work out of release inventories. Require independent review of the whole inventory before any irreversible publication.
 
+## Modular competition control plane
+
+The offline competition catalogue trusts a pinned release/budget authority and independently configured replay adapters. Signed manifests commit to artifact and configuration hashes but do not prove that those artifacts are executing. SQLite uniqueness and monotonic transitions prevent conflicting updates within one local registry, not equivocation across hosts or rollback from backups. Competition namespaces are metadata, not isolated compute, vaults or key permissions. Do not use the adapter interface to load arbitrary miner code. Before real budgets or confidential research, enforce isolated runtimes, independent artifact attestation, secure per-domain storage, distributed epoch finality, public-evidence disclosure policy and independent quorum on aggregate weights. Incomplete allocations abstain from generating chain weights rather than silently redistribute reserved shares.
+
 ## Current isolation limits
 
 The macOS subprocess has CPU and wall-clock limits, a Lean heartbeat budget and a sandbox profile that restricts content reads to system, toolchain and Lake paths but permits metadata reads and Mach lookups. It does not enforce a hard memory cap. Linux adds an address space limit and bubblewrap, with selected runtime and library directories mounted read-only. Neither environment is suitable for hostile code or private data. Use a dedicated disposable VM with minimal read mounts, bounded output, audited resource quotas and external key authorization before opening admission. The simulated vault combines encrypt and decrypt capabilities in one process. Its in-memory revocation cannot erase prior copies.

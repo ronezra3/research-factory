@@ -14,6 +14,10 @@ The local macOS suite exercises a signed submission through Lean and paired trai
 
 Scoring update: all reward and sale-assessment paths use utility-only weights. Verified dependency graphs still determine royalties; graph-match flags remain audit metadata. Updated signing domains distinguish the new rules from legacy evidence. All phases remain open. [Issue index](docs/issues.md) tracks individual tasks. The pilot withholds novelty automatically. Never substitute a manually invented score for a measured result.
 
+## Modular research competitions
+
+Offline scaffold implemented: signed release registry and independent revisions, pinned round contexts and rosters, explicit frozen per-competition budgets, trusted adapter dispatch and independent evidence replay, exact parent aggregation and no silent redistribution. The existing math competition has not yet been migrated to the new adapter; computational biology requires its own verifier and metric. Before production, implement isolated workers and namespace-aware data/access controls, distributed consensus and a new Bittensor weight-intent integration. See [competition design](docs/competitions.md).
+
 ## Frontier 4 · local evidence
 
 [Three frozen models and two new task families](docs/chains.md) now exercise checked proof reuse, paired deletions, shared ancestors and signed synthetic royalty reconciliation. Independent task authors, token-matched randomized prompts, blind replication and evidence of genuine novelty remain open. No production payouts are enabled.

@@ -10,6 +10,8 @@ The initial domain is mathematics, using formal mathematical proofs as the found
 
 The long-term vision is to build a decentralized, self-improving scientific research ecosystem.
 
+Research Factory should support independently operated, versioned research competitions (logical sub-networks) within a single parent Bittensor netuid. Each competition owns its discipline-specific submission schema, verification, benchmarks, utility and attribution policy. Its release can be created, upgraded, paused or resumed without changing other competitions. The parent freezes an explicit emission budget per competition and aggregates normalized scores, rather than comparing raw scores across disciplines. See the [modular competition design](docs/competitions.md). Mathematics remains the initial implementation; other scientific domains require validated adapters.
+
 ## 2. Core Principles
 
 - Open and permissionless research competition.

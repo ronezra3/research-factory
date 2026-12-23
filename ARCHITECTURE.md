@@ -1,5 +1,7 @@
 # Trust boundaries
 
+[Modular competition control plane](docs/competitions.md): a parent subnet coordinates independent, versioned research competitions. Each discipline owns its verification and utility adapter; its signed epoch context and allocation are separate. The common aggregator normalizes only within each competition, then combines budget-weighted shares. This offline scaffold does not establish process isolation or change the existing math worker.
+
 1. A policy authority signs an epoch and its finite budgets. The miner supplies a licensed package with named knowledge units and declares formal references separately from inspiration.
 2. Encrypt locally. An object store holds ciphertext. A local worker with access to separate keys decrypts and checks admission, orders the dependency DAG and asks Lean to check propositions.
 3. A private registry compares elaborated statements. Verified term references govern attribution. Record declaration discrepancies for audit; use actual verified dependencies for attribution. Graph agreement does not change utility weight. Unknown or cyclic declarations are invalid inputs.

@@ -6,6 +6,10 @@ Local Python reference implementation for a proposed mathematical research subne
 
 Read [the product specification](SPEC.md), [architecture](ARCHITECTURE.md), [limitations](THREAT_MODEL.md) and [implementation status](ROADMAP.md). Use only public examples. No live network, tokens or production privacy guarantees.
 
+## Modular competitions (offline scaffold)
+
+[Competition architecture and adapter contract](docs/competitions.md) establishes versioned, independently updatable research competitions within one parent netuid. Each receives a separately configured signed emission budget. The optional control plane pins each competition release and roster, checks signed results and domain-specific replay, and aggregates exact normalized weights. Existing mathematics and testnet paths are unchanged; new discipline adapters, real deployment and parent consensus remain open.
+
 ## Research Frontier 4 · proof reuse and royalties
 
 [Study and replay](docs/chains.md) · [Download the English explorer](docs/chains.html) · [Scores and ledger](results/chain-study.json)
